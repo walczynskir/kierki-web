@@ -23,13 +23,13 @@
 <link rel="stylesheet" href="./card-backs.css?v=deck-themes-2">
 <link rel="stylesheet" href="./style.css?v=1.11.15">
 <script defer src="./shared-victory.js"></script>
-<script type="module" src="./app.js?v=1.13.2"></script>
+<script type="module" src="./app.js?v=1.13.4"></script>
 <link rel="stylesheet" href="shared-footer.css?v=safari-install-guide-1">
 <script defer src="shared-footer.js?v=resume-game-1"></script>
 <script defer src="./game-update.js?v=2"></script>
 <script defer src="./game-install.js?v=safari-install-guide-1"></script>
 <link rel="stylesheet" href="shared-theme-components.css?v=1.11.10">
-<link rel="stylesheet" href="./player-avatars.css?v=1.13.3">
+<link rel="stylesheet" href="./player-avatars.css?v=1.13.4"><link rel="stylesheet" href="./shared-player-editor.css?v=1">
 </head>
 <body>
 <header class="masthead gc-theme-header">
@@ -346,34 +346,7 @@
   <ul id="game-picker-list" aria-labelledby="game-picker-title"></ul>
   <a class="all-games game-picker-link" href="https://games-chest.com/">Wszystkie gry</a>
 </dialog>
-<dialog id="avatar-dialog" aria-labelledby="avatar-title">
-  <form id="avatar-form">
-    <div class="dialog-heading"><h2 id="avatar-title"></h2><button type="button" id="avatar-close" data-avatar-label="Zamknij">×</button></div>
-    <label for="player-name-input" data-avatar-copy="Imię gracza"></label>
-    <input id="player-name-input" type="text" dir="auto" autocomplete="off" autofocus>
-    <div class="avatar-preview-wrap">
-      <div id="avatar-preview" aria-hidden="true"></div>
-      <button type="button" id="avatar-reset">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/>
-        </svg>
-      </button>
-    </div>
-    <div id="avatar-presets" role="group"></div>
-    <label for="avatar-file" data-avatar-copy="Wybierz zdjęcie"></label>
-    <input type="file" id="avatar-file" accept="image/*,.heic,.heif">
-    <div id="avatar-crop-controls" hidden>
-      <label><span data-avatar-copy="Powiększenie"></span><input id="avatar-zoom" type="range" min="100" max="250" value="100"></label>
-      <label><span data-avatar-copy="Poziomo"></span><input id="avatar-x" type="range" min="0" max="100" value="50"></label>
-      <label><span data-avatar-copy="Pionowo"></span><input id="avatar-y" type="range" min="0" max="100" value="50"></label>
-    </div>
-    <p id="avatar-error" role="status"></p>
-    <div class="actions">
-      <button type="button" id="avatar-cancel" data-avatar-copy="Anuluj"></button>
-      <button class="primary" type="submit" data-avatar-copy="Zapisz"></button>
-    </div>
-  </form>
-</dialog>
+
 </main>
 <footer class="game-footer">
   <section class="support-causes" aria-labelledby="support-title" translate="no">
@@ -387,7 +360,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="./credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.13.3</span>
+    <span id="footer-version" translate="no">v1.13.4</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>

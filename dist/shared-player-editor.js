@@ -1,6 +1,4 @@
-import { translate } from './locale.js';
-
-const avatarLanguages = ['en','de','es','fr','it','uk','ar','hi','zh-Hans'];
+const avatarLanguages = ['en','de','es','fr','it','uk','ar','hi','zh'];
 const avatarCopy = {
   'Imię gracza': ['Player name','Spielername','Nombre del jugador','Nom du joueur','Nome del giocatore','Ім’я гравця','اسم اللاعب','खिलाड़ी का नाम','玩家姓名'],
   'Edytuj gracza': ['Edit player','Spieler bearbeiten','Editar jugador','Modifier le joueur','Modifica giocatore','Редагувати гравця','تعديل اللاعب','खिलाड़ी संपादित करें','编辑玩家'],
@@ -25,12 +23,48 @@ const portraits = {
   astronaut: 'Astronauta', artist: 'Artysta', robot: 'Robot'
 };
 
-export function createAvatarEditor({ playerName, language, getName, defaultName, maxNameLength, saveName, onSave }) {
+const editorMarkup = `<dialog id="avatar-dialog" aria-labelledby="avatar-title">
+  <form id="avatar-form">
+    <div class="dialog-heading"><h2 id="avatar-title"></h2><button type="button" id="avatar-close" data-avatar-label="Zamknij">×</button></div>
+    <label for="player-name-input" data-avatar-copy="Imię gracza"></label>
+    <input id="player-name-input" type="text" dir="auto" autocomplete="off" autofocus>
+    <div class="avatar-preview-wrap">
+      <div id="avatar-preview" aria-hidden="true"></div>
+      <button type="button" id="avatar-reset">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/>
+        </svg>
+      </button>
+    </div>
+    <div id="avatar-presets" role="group"></div>
+    <label for="avatar-file" data-avatar-copy="Wybierz zdjęcie"></label>
+    <input type="file" id="avatar-file" accept="image/*,.heic,.heif">
+    <div id="avatar-crop-controls" hidden>
+      <label><span data-avatar-copy="Powiększenie"></span><input id="avatar-zoom" type="range" min="100" max="250" value="100"></label>
+      <label><span data-avatar-copy="Poziomo"></span><input id="avatar-x" type="range" min="0" max="100" value="50"></label>
+      <label><span data-avatar-copy="Pionowo"></span><input id="avatar-y" type="range" min="0" max="100" value="50"></label>
+    </div>
+    <p id="avatar-error" role="status"></p>
+    <div class="actions">
+      <button type="button" id="avatar-cancel" data-avatar-copy="Anuluj"></button>
+      <button class="primary" type="submit" data-avatar-copy="Zapisz"></button>
+    </div>
+  </form>
+</dialog>`;
+
+export function createAvatarEditor({
+  storageKey: key, playerName, language = () => 'pl', translate = value => value,
+  getName, defaultName, maxNameLength = 16, saveName, onSave, onOpen, onClose,
+  buttonPrefix = 'player-avatar-', legacyEmblems = []
+}) {
+  document.body.insertAdjacentHTML('beforeend', editorMarkup);
   const $ = id => document.getElementById(id);
-  const t = key => avatarCopy[key]?.[avatarLanguages.indexOf(language())] ?? translate(key, language());
-  const key = 'games-chest-kierki-avatars-v1';
+  const t = key => avatarCopy[key]?.[avatarLanguages.indexOf(language().split('-')[0])] ?? translate(key, language());
   let photos = [];
-  try { photos = JSON.parse(localStorage.getItem(key)) ?? []; } catch {}
+  try {
+    const stored = JSON.parse(localStorage.getItem(key));
+    photos = Array.isArray(stored) ? stored : typeof stored === 'string' ? [stored] : [];
+  } catch {}
   let avatarPlayer = 0;
   let returnFocus;
   let cropImage;
@@ -42,13 +76,15 @@ export function createAvatarEditor({ playerName, language, getName, defaultName,
 
   function face(player, photo) {
     const portrait = Object.hasOwn(portraits, photo);
-    const element = document.createElement(photo ? 'img' : 'span');
+    const image = portrait || photo?.startsWith('data:image/');
+    const element = document.createElement(image ? 'img' : 'span');
     element.setAttribute('aria-hidden', 'true');
-    if (photo) {
+    if (image) {
       element.src = portrait ? 'avatars/' + photo + '.png' : photo;
-      if (portrait) element.className = 'kierki-avatar-portrait';
+      if (portrait) element.className = 'player-avatar-portrait';
       element.alt = '';
-    } else element.textContent = Array.from(playerName(player))[0]?.toLocaleUpperCase(language()) ?? '';
+    } else if (legacyEmblems.includes(photo)) element.textContent = photo;
+    else element.textContent = Array.from(playerName(player))[0]?.toLocaleUpperCase(language()) ?? '';
     return element;
   }
 
@@ -58,7 +94,7 @@ export function createAvatarEditor({ playerName, language, getName, defaultName,
     $('avatar-reset').disabled = !draftPhoto && !cropImage;
     for (const choice of $('avatar-presets').children) {
       choice.setAttribute('aria-pressed', String(choice.dataset.preset === draftPhoto));
-      choice.setAttribute('aria-label', t(portraits[choice.dataset.preset]));
+      choice.setAttribute('aria-label', t(portraits[choice.dataset.preset] ?? choice.dataset.preset));
     }
     if (!cropImage) {
       $('avatar-preview').replaceChildren(face(avatarPlayer, draftPhoto));
@@ -148,7 +184,7 @@ export function createAvatarEditor({ playerName, language, getName, defaultName,
     }
   };
 
-  $('avatar-presets').replaceChildren(...Object.keys(portraits).map(preset => {
+  $('avatar-presets').replaceChildren(...[...Object.keys(portraits), ...legacyEmblems].map(preset => {
     const choice = document.createElement('button');
     choice.type = 'button';
     choice.dataset.preset = preset;
@@ -162,7 +198,7 @@ export function createAvatarEditor({ playerName, language, getName, defaultName,
     event.preventDefault();
     try {
       const photo = cropImage ? cropPreview.firstElementChild.toDataURL('image/webp', .82) : draftPhoto;
-      const next = Array.from({ length: 4 }, (_, index) => index === avatarPlayer ? photo : (photos[index] ?? ''));
+      const next = Array.from({ length: Math.max(photos.length, avatarPlayer + 1) }, (_, index) => index === avatarPlayer ? photo : (photos[index] ?? ''));
       const changed = photo !== (photos[avatarPlayer] ?? '');
       if (changed) localStorage.setItem(key, JSON.stringify(next));
       const name = $('player-name-input').value;
@@ -178,7 +214,8 @@ export function createAvatarEditor({ playerName, language, getName, defaultName,
   dialog.addEventListener('close', () => {
     photoRequest++;
     cropImage = cropDrag = null;
-    document.querySelector(returnFocus)?.focus({ preventScroll: true });
+    onClose?.();
+    if (returnFocus) document.querySelector(returnFocus)?.focus({ preventScroll: true });
   });
 
   const label = player => t('Edytuj gracza') + ' · ' + playerName(player);
@@ -197,6 +234,7 @@ export function createAvatarEditor({ playerName, language, getName, defaultName,
     $('avatar-reset').setAttribute('aria-label', t('Przywróć inicjał'));
     $('avatar-reset').title = t('Przywróć inicjał');
     resetDraft(photos[player] ?? '');
+    onOpen?.();
     dialog.showModal();
   }
 
@@ -204,7 +242,7 @@ export function createAvatarEditor({ playerName, language, getName, defaultName,
     open, label,
     thumbnail(player) {
       const thumbnail = document.createElement('span');
-      thumbnail.className = 'score-avatar';
+      thumbnail.className = 'player-avatar-thumbnail';
       thumbnail.setAttribute('aria-hidden', 'true');
       thumbnail.append(face(player, photos[player]));
       return thumbnail;
@@ -212,13 +250,13 @@ export function createAvatarEditor({ playerName, language, getName, defaultName,
     button(player) {
       const control = document.createElement('button');
       control.type = 'button';
-      control.id = 'kierki-avatar-' + player;
-      control.className = 'kierki-avatar';
+      control.id = buttonPrefix + player;
+      control.className = 'player-avatar-button';
       control.setAttribute('aria-label', label(player));
       control.setAttribute('aria-haspopup', 'dialog');
       control.setAttribute('aria-controls', 'avatar-dialog');
       const pencil = document.createElement('span');
-      pencil.className = 'kierki-avatar-pencil';
+      pencil.className = 'player-avatar-pencil';
       pencil.textContent = '✎';
       pencil.setAttribute('aria-hidden', 'true');
       control.append(face(player, photos[player]), pencil);

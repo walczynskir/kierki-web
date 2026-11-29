@@ -1,3 +1,7 @@
+# 1.13.4
+
+- Przeniesiono edytor gracza do wspólnego komponentu Games Chest.
+
 # 1.13.3
 
 - Zmniejszono kosz i osadzono go na górnej prawej krawędzi podglądu awatara.

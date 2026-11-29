@@ -1,4 +1,4 @@
-import { createAvatarEditor } from './player-avatars.js?v=1.13.2';
+import { createAvatarEditor } from './shared-player-editor.js?v=1';
 import { pointsRecord, completionOutcome, validPointsRecord, summarizePoints, completedMatchWeight, cyclePartRecords } from './points-statistics.js?v=variant-rewards-1';
 import { suits, suit, rank, setTrump, legalCards, play, advance, computerTrump, computerView, computerCard, dealFinished } from './engine.js?v=training-contracts-2';
 import { decideComputerCard } from './deciders.js?v=no-queens-last-seat-1';
@@ -82,7 +82,8 @@ const t = (key, value) => {
 };
 
 const avatarEditor = createAvatarEditor({
-  playerName, language: () => $('language').value,
+  storageKey: 'games-chest-kierki-avatars-v1', buttonPrefix: 'kierki-avatar-',
+  playerName, language: () => $('language').value, translate,
   getName: player => customNames[player], defaultName: player => t(seatNames[player]),
   maxNameLength: maxPlayerNameLength, onSave: render,
   saveName(player, value) {
