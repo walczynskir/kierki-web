@@ -1001,7 +1001,7 @@ body:has(.game-fullscreen) { overflow: hidden; }
 }
 .game-fullscreen > .game {
   display: grid;
-  grid-template: "context" minmax(0, calc(8.3rem - 34px))
+  grid-template: "context" minmax(min-content, calc(7.5rem - 34px))
     "felt" minmax(0, 1fr) "controls" minmax(0, 7.6rem) / minmax(0, 1fr);
   block-size: calc(100cqh - 86px);
   padding: 5px;

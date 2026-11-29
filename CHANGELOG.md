@@ -1,3 +1,7 @@
+# 1.11.15
+
+- W pełnym ekranie stół sięga bliżej komunikatu o rozgrywce.
+
 # 1.11.14
 
 - Awatar Północy w pełnym ekranie mieści się pod górną krawędzią stołu.
