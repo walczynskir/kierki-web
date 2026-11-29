@@ -80,3 +80,9 @@
 #avatar-presets button[aria-pressed="true"] { outline: 2px solid var(--accent, #36745a); outline-offset: 1px; }
 #avatar-presets img { display: block; inline-size: 100%; }
 .kierki-avatar img.kierki-avatar-portrait, #avatar-preview img.kierki-avatar-portrait { object-fit: contain; padding: 3px; }
+
+.game-fullscreen #table :is(.seat, .puzzle-player)[data-position="north"] {
+  align-self: start;
+  align-content: start;
+  margin-block-start: 4px;
+}
