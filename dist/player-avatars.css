@@ -157,3 +157,17 @@
   .score-player .score-history-button { min-inline-size: 0; }
   .score-player .score-edit-name { min-inline-size: 21px; }
 }
+
+#avatar-dialog .dialog-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-end: 10px;
+}
+#avatar-title {
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+#avatar-close { flex: none; min-inline-size: 44px; }

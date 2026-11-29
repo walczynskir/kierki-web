@@ -1,3 +1,7 @@
+# 1.13.1
+
+- Przycisk zamknięcia okna edycji gracza jest w górnym rogu nagłówka.
+
 # 1.13.0
 
 - Wspólne okno edycji imienia i awatara dostępne przy stole oraz w punktacji. Punktacja pokazuje też miniatury awatarów.
