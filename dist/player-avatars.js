@@ -2,6 +2,8 @@ import { translate } from './locale.js';
 
 const avatarLanguages = ['en','de','es','fr','it','uk','ar','hi','zh-Hans'];
 const avatarCopy = {
+  'Imię gracza': ['Player name','Spielername','Nombre del jugador','Nom du joueur','Nome del giocatore','Ім’я гравця','اسم اللاعب','खिलाड़ी का नाम','玩家姓名'],
+  'Edytuj gracza': ['Edit player','Spieler bearbeiten','Editar jugador','Modifier le joueur','Modifica giocatore','Редагувати гравця','تعديل اللاعب','खिलाड़ी संपादित करें','编辑玩家'],
   'Powiększenie': ['Zoom','Zoom','Zoom','Zoom','Zoom','Масштаб','التكبير','ज़ूम','缩放'],
   'Poziomo': ['Horizontal','Horizontal','Horizontal','Horizontal','Orizzontale','Горизонтально','أفقيًا','क्षैतिज','水平'],
   'Pionowo': ['Vertical','Vertikal','Vertical','Vertical','Verticale','Вертикально','عموديًا','लंबवत','垂直'],
@@ -23,13 +25,14 @@ const portraits = {
   astronaut: 'Astronauta', artist: 'Artysta', robot: 'Robot'
 };
 
-export function createAvatarEditor({ playerName, language }) {
+export function createAvatarEditor({ playerName, language, getName, defaultName, maxNameLength, saveName, onSave }) {
   const $ = id => document.getElementById(id);
   const t = key => avatarCopy[key]?.[avatarLanguages.indexOf(language())] ?? translate(key, language());
   const key = 'games-chest-kierki-avatars-v1';
   let photos = [];
   try { photos = JSON.parse(localStorage.getItem(key)) ?? []; } catch {}
   let avatarPlayer = 0;
+  let returnFocus;
   let cropImage;
   let cropDrag;
   let photoRequest = 0;
@@ -160,37 +163,66 @@ export function createAvatarEditor({ playerName, language }) {
     try {
       const photo = cropImage ? cropPreview.firstElementChild.toDataURL('image/webp', .82) : draftPhoto;
       const next = Array.from({ length: 4 }, (_, index) => index === avatarPlayer ? photo : (photos[index] ?? ''));
-      localStorage.setItem(key, JSON.stringify(next));
+      const changed = photo !== (photos[avatarPlayer] ?? '');
+      if (changed) localStorage.setItem(key, JSON.stringify(next));
+      const name = $('player-name-input').value;
+      if (name !== getName(avatarPlayer) && !saveName(avatarPlayer, name)) {
+        if (changed) localStorage.setItem(key, JSON.stringify(photos));
+        throw new Error('Could not save player name');
+      }
       photos = next;
-      document.querySelector('#kierki-avatar-' + avatarPlayer)?.replaceChildren(face(avatarPlayer, photo));
       dialog.close();
-    } catch { $('avatar-error').textContent = t('Nie udało się zapisać partii.'); }
+      onSave();
+    } catch { $('avatar-error').textContent = t('Nie udało się zapisać ustawień.'); }
   };
   dialog.addEventListener('close', () => {
     photoRequest++;
     cropImage = cropDrag = null;
-    document.querySelector('#kierki-avatar-' + avatarPlayer)?.focus({ preventScroll: true });
+    document.querySelector(returnFocus)?.focus({ preventScroll: true });
   });
 
+  const label = player => t('Edytuj gracza') + ' · ' + playerName(player);
+
+  function open(player, focusSelector) {
+    avatarPlayer = player;
+    returnFocus = focusSelector;
+    $('avatar-title').textContent = label(player);
+    const name = $('player-name-input');
+    name.maxLength = maxNameLength;
+    name.value = getName(player);
+    name.placeholder = defaultName(player);
+    for (const node of dialog.querySelectorAll('[data-avatar-copy]')) node.textContent = t(node.dataset.avatarCopy);
+    $('avatar-presets').setAttribute('aria-label', t('Gotowe awatary'));
+    $('avatar-close').setAttribute('aria-label', t('Zamknij'));
+    resetDraft(photos[player] ?? '');
+    dialog.showModal();
+  }
+
   return {
+    open, label,
+    thumbnail(player) {
+      const thumbnail = document.createElement('span');
+      thumbnail.className = 'score-avatar';
+      thumbnail.setAttribute('aria-hidden', 'true');
+      thumbnail.append(face(player, photos[player]));
+      return thumbnail;
+    },
     button(player) {
       const control = document.createElement('button');
       control.type = 'button';
       control.id = 'kierki-avatar-' + player;
       control.className = 'kierki-avatar';
-      control.setAttribute('aria-label', t('Zmień awatar') + ' · ' + playerName(player));
+      control.setAttribute('aria-label', label(player));
       control.setAttribute('aria-haspopup', 'dialog');
       control.setAttribute('aria-controls', 'avatar-dialog');
-      control.append(face(player, photos[player]));
+      const pencil = document.createElement('span');
+      pencil.className = 'kierki-avatar-pencil';
+      pencil.textContent = '✎';
+      pencil.setAttribute('aria-hidden', 'true');
+      control.append(face(player, photos[player]), pencil);
       control.onclick = event => {
         event.stopPropagation();
-        avatarPlayer = player;
-        $('avatar-title').textContent = t('Zmień awatar') + ' · ' + playerName(player);
-        for (const node of dialog.querySelectorAll('[data-avatar-copy]')) node.textContent = t(node.dataset.avatarCopy);
-        $('avatar-presets').setAttribute('aria-label', t('Gotowe awatary'));
-        $('avatar-close').setAttribute('aria-label', t('Zamknij'));
-        resetDraft(photos[player] ?? '');
-        dialog.showModal();
+        open(player, '#' + control.id);
       };
       return control;
     }

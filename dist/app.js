@@ -1,4 +1,4 @@
-import { createAvatarEditor } from './player-avatars.js';
+import { createAvatarEditor } from './player-avatars.js?v=1.13.0';
 import { pointsRecord, completionOutcome, validPointsRecord, summarizePoints, completedMatchWeight, cyclePartRecords } from './points-statistics.js?v=variant-rewards-1';
 import { suits, suit, rank, setTrump, legalCards, play, advance, computerTrump, computerView, computerCard, dealFinished } from './engine.js?v=training-contracts-2';
 import { decideComputerCard } from './deciders.js?v=no-queens-last-seat-1';
@@ -41,7 +41,6 @@ const storedNames = read(playerNamesKey);
 const customNames = seatNames.map((_, player) => limitPlayerName(storedNames?.[player]));
 const playerName = player => customNames[player] || t(seatNames[player]);
 let scoreHistoryPlayer = null;
-let editedPlayer = null;
 const trainingKey = 'games-chest-kierki-training-v1';
 const progressKey = 'games-chest-kierki-progress-v1';
 const profileKey = 'games-chest-kierki-profile-v1';
@@ -82,7 +81,18 @@ const t = (key, value) => {
   return value === undefined ? label : label.replace(/\{(?:player|count|place)\}/, () => value);
 };
 
-const avatarEditor = createAvatarEditor({ playerName, language: () => $('language').value });
+const avatarEditor = createAvatarEditor({
+  playerName, language: () => $('language').value,
+  getName: player => customNames[player], defaultName: player => t(seatNames[player]),
+  maxNameLength: maxPlayerNameLength, onSave: render,
+  saveName(player, value) {
+    const names = customNames.slice();
+    names[player] = limitPlayerName(value);
+    if (!write(playerNamesKey, names)) return false;
+    customNames[player] = names[player];
+    return true;
+  }
+});
 
 function newId() {
   return globalThis.crypto?.randomUUID?.() ?? Date.now() + '-' + Math.random().toString(36).slice(2);
@@ -1017,18 +1027,21 @@ function render() {
     historyButton.setAttribute('aria-label', name + ' · ' + badge.title + ' · ' + t('Punkty za rozdania'));
     const edit = button('✎', event => {
       event.stopPropagation();
-      openNameEditor(player);
+      avatarEditor.open(player, '#score-edit-player-' + player);
     });
     edit.className = 'score-edit-name';
+    edit.id = 'score-edit-player-' + player;
+    edit.setAttribute('aria-haspopup', 'dialog');
+    edit.setAttribute('aria-controls', 'avatar-dialog');
     edit.dataset.player = player;
-    edit.setAttribute('aria-label', t('Zmień imię gracza') + ' · ' + name);
+    edit.setAttribute('aria-label', avatarEditor.label(player));
     edit.title = edit.getAttribute('aria-label');
     row.addEventListener('click', event => {
       if (!event.target.closest('button')) historyButton.click();
     });
     const playerLabel = document.createElement('span');
     playerLabel.className = 'score-player';
-    playerLabel.append(badge, historyButton, edit);
+    playerLabel.append(badge, avatarEditor.thumbnail(player), historyButton, edit);
     heading.append(playerLabel);
     row.append(heading);
     const negative = scores.negative[player];
@@ -1147,33 +1160,6 @@ function renderScoreHistory() {
     return row;
   }));
 }
-
-function openNameEditor(player) {
-  editedPlayer = player;
-  const input = $('player-name-input');
-  input.maxLength = maxPlayerNameLength;
-  input.value = customNames[player];
-  input.placeholder = t(seatNames[player]);
-  $('player-name-error').hidden = true;
-  $('player-name-dialog').showModal();
-}
-$('player-name-form').addEventListener('submit', event => {
-  event.preventDefault();
-  const names = customNames.slice();
-  names[editedPlayer] = limitPlayerName($('player-name-input').value);
-  if (!write(playerNamesKey, names)) {
-    $('player-name-error').hidden = false;
-    return;
-  }
-  customNames[editedPlayer] = names[editedPlayer];
-  $('player-name-dialog').close();
-  render();
-});
-$('player-name-cancel').onclick = () => $('player-name-dialog').close();
-$('player-name-dialog').addEventListener('close', () => {
-  $('scores').querySelector(`.score-edit-name[data-player="${editedPlayer}"]`)?.focus({ preventScroll: true });
-  editedPlayer = null;
-});
 
 function start(single = null) {
   loadSession(freshSession(single));

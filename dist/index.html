@@ -23,13 +23,13 @@
 <link rel="stylesheet" href="./card-backs.css?v=deck-themes-2">
 <link rel="stylesheet" href="./style.css?v=1.11.15">
 <script defer src="./shared-victory.js"></script>
-<script type="module" src="./app.js?v=1.11.13"></script>
+<script type="module" src="./app.js?v=1.13.0"></script>
 <link rel="stylesheet" href="shared-footer.css?v=safari-install-guide-1">
 <script defer src="shared-footer.js?v=resume-game-1"></script>
 <script defer src="./game-update.js?v=2"></script>
 <script defer src="./game-install.js?v=safari-install-guide-1"></script>
 <link rel="stylesheet" href="shared-theme-components.css?v=1.11.10">
-<link rel="stylesheet" href="./player-avatars.css?v=1.11.16">
+<link rel="stylesheet" href="./player-avatars.css?v=1.13.0">
 </head>
 <body>
 <header class="masthead gc-theme-header">
@@ -110,17 +110,6 @@
       </table>
     </details>
   </details>
-  <dialog id="player-name-dialog" aria-labelledby="player-name-title">
-    <form id="player-name-form">
-      <label id="player-name-title" for="player-name-input" data-t="Zmień imię gracza">Zmień imię gracza</label>
-      <input id="player-name-input" type="text" dir="auto" autofocus>
-      <p id="player-name-error" role="status" data-t="Nie udało się zapisać ustawień." hidden></p>
-      <div class="actions">
-        <button id="player-name-cancel" type="button" data-t="Anuluj">Anuluj</button>
-        <button type="submit" class="primary" data-t="Zapisz">Zapisz</button>
-      </div>
-    </form>
-  </dialog>
   <details class="scorecard" id="trick-history" hidden>
     <summary data-t="Historia lew i ruchów">Historia lew i ruchów</summary>
     <p id="trick-history-empty" data-t="Brak zapisanych ruchów" hidden></p>
@@ -360,10 +349,12 @@
 <dialog id="avatar-dialog" aria-labelledby="avatar-title">
   <form id="avatar-form">
     <div class="dialog-heading"><h2 id="avatar-title"></h2><button type="button" id="avatar-close" data-avatar-label="Zamknij">×</button></div>
+    <label for="player-name-input" data-avatar-copy="Imię gracza"></label>
+    <input id="player-name-input" type="text" dir="auto" autocomplete="off" autofocus>
     <div id="avatar-preview" aria-hidden="true"></div>
     <div id="avatar-presets" role="group"></div>
     <label for="avatar-file" data-avatar-copy="Wybierz zdjęcie"></label>
-    <input type="file" id="avatar-file" accept="image/*,.heic,.heif" autofocus>
+    <input type="file" id="avatar-file" accept="image/*,.heic,.heif">
     <div id="avatar-crop-controls" hidden>
       <label><span data-avatar-copy="Powiększenie"></span><input id="avatar-zoom" type="range" min="100" max="250" value="100"></label>
       <label><span data-avatar-copy="Poziomo"></span><input id="avatar-x" type="range" min="0" max="100" value="50"></label>
@@ -387,7 +378,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="./credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.12.0</span>
+    <span id="footer-version" translate="no">v1.13.0</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>

@@ -1,3 +1,7 @@
+# 1.13.0
+
+- Wspólne okno edycji imienia i awatara dostępne przy stole oraz w punktacji. Punktacja pokazuje też miniatury awatarów.
+
 # 1.12.0
 
 - Wydanie funkcji awatarów. Obejmuje wybór ilustracji i kadrowanie własnych zdjęć.

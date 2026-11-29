@@ -39,7 +39,7 @@
   block-size: 48px;
   min-block-size: 0;
   padding: 0;
-  overflow: hidden;
+  overflow: visible;
   border: 1px solid var(--gc-theme-panel-line, #a5c4b4);
   border-radius: 50%;
   color: var(--gc-theme-panel-ink, #fff);
@@ -116,4 +116,44 @@
     justify-self: end;
     flex-direction: row;
   }
+}
+
+
+.kierki-avatar > img { border-radius: 50%; }
+.kierki-avatar-pencil {
+  position: absolute;
+  inset-inline-end: -4px;
+  inset-block-end: -1px;
+  inline-size: 17px;
+  block-size: 17px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  font: 700 12px/1 system-ui, sans-serif;
+}
+.score-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 18px;
+  block-size: 18px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--gc-theme-panel, #163b30);
+  color: var(--gc-theme-panel-ink, #fff);
+  font: 750 10px/1 system-ui, sans-serif;
+}
+.score-avatar img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.score-avatar img.kierki-avatar-portrait { object-fit: contain; }
+#avatar-dialog #player-name-input { display: block; inline-size: 100%; margin-block: 4px 10px; }
+
+@media (max-width: 420px) {
+  #scorecard > table { table-layout: fixed; }
+  #scorecard > table thead th { hyphens: auto; overflow-wrap: anywhere; }
+  #scorecard > table thead th:first-child { width: 34%; }
+  .score-player .score-history-button { min-inline-size: 0; }
+  .score-player .score-edit-name { min-inline-size: 21px; }
 }
