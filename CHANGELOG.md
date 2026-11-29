@@ -1,3 +1,7 @@
+# 1.14.1
+
+- Okno edycji gracza ustawia fokus na awatarze, a pole imienia pokazuje poniżej wyboru zdjęcia.
+
 # 1.14.0
 
 - Dodano Pana do menu „Inne gry”.
