@@ -30,6 +30,8 @@
 }
 .table .seat.current strong::before { display: none; }
 .kierki-avatar {
+  position: relative;
+  z-index: 8;
   display: grid;
   place-items: center;
   flex: none;

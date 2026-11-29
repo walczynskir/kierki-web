@@ -1,4 +1,4 @@
-# 1.11.12
+# 1.11.13
 
 - Awatary 48 px przy stole i w Układance, sześć gotowych ilustracji oraz kadrowanie własnych zdjęć.
 
