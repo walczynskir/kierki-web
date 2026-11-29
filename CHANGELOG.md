@@ -1,3 +1,7 @@
+# 1.12.0
+
+- Wydanie funkcji awatarów. Obejmuje wybór ilustracji i kadrowanie własnych zdjęć.
+
 # 1.11.16
 
 - Awatary Północy i Południa obok wachlarzy, z dodatkowym miejscem na karty na stole.
