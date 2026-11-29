@@ -1,3 +1,7 @@
+# 1.11.16
+
+- Awatary Północy i Południa obok wachlarzy, z dodatkowym miejscem na karty na stole.
+
 # 1.11.15
 
 - W pełnym ekranie stół sięga bliżej komunikatu o rozgrywce.

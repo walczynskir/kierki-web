@@ -86,3 +86,34 @@
   align-content: start;
   margin-block-start: 4px;
 }
+
+#table :is(.seat, .puzzle-player):is([data-position="north"], [data-position="south"]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 4vw, 22px);
+  inline-size: max-content;
+  max-inline-size: 100%;
+}
+#table .seat[data-position="north"] { grid-column: 1 / -1; }
+#table :is(.seat, .puzzle-player)[data-position="south"] { flex-direction: row-reverse; }
+#table :is(.seat, .puzzle-player):is([data-position="north"], [data-position="south"])
+  > :is(.seat-name, .puzzle-player-caption) {
+  min-inline-size: 0;
+  max-inline-size: 9rem;
+}
+#table .puzzle-player:is([data-position="north"], [data-position="south"]) > .puzzle-hand-slot {
+  flex: none;
+  inline-size: calc(var(--card-width) + 40px);
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .game-fullscreen #table.puzzle-table .puzzle-player[data-position="north"] {
+    justify-self: start;
+    flex-direction: row-reverse;
+  }
+  .game-fullscreen #table.puzzle-table .puzzle-player[data-position="south"] {
+    justify-self: end;
+    flex-direction: row;
+  }
+}
