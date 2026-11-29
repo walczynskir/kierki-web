@@ -1,3 +1,7 @@
+# 1.13.3
+
+- Zmniejszono kosz i osadzono go na górnej prawej krawędzi podglądu awatara.
+
 # 1.13.2
 
 - Uporządkowano przyciski edycji gracza. Kosz znajduje się przy podglądzie awatara, a w stopce są Anuluj i Zapisz.
