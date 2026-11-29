@@ -1,3 +1,7 @@
+# 1.13.5
+
+- Ujednolicono zestaw gotowych awatarów z pozostałymi grami.
+
 # 1.13.4
 
 - Przeniesiono edytor gracza do wspólnego komponentu Games Chest.
