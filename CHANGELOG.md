@@ -1,3 +1,7 @@
+# 1.14.0
+
+- Dodano Pana do menu „Inne gry”.
+
 # 1.13.5
 
 - Ujednolicono zestaw gotowych awatarów z pozostałymi grami.
