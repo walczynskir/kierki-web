@@ -23,12 +23,13 @@
 <link rel="stylesheet" href="./card-backs.css?v=deck-themes-2">
 <link rel="stylesheet" href="./style.css?v=classic-catalog-1">
 <script defer src="./shared-victory.js"></script>
-<script type="module" src="./app.js?v=classic-catalog-1"></script>
+<script type="module" src="./app.js?v=1.11.11"></script>
 <link rel="stylesheet" href="shared-footer.css?v=safari-install-guide-1">
 <script defer src="shared-footer.js?v=resume-game-1"></script>
 <script defer src="./game-update.js?v=2"></script>
 <script defer src="./game-install.js?v=safari-install-guide-1"></script>
 <link rel="stylesheet" href="shared-theme-components.css?v=1.11.10">
+<link rel="stylesheet" href="./player-avatars.css?v=1.11.11">
 </head>
 <body>
 <header class="masthead gc-theme-header">
@@ -356,6 +357,23 @@
   <ul id="game-picker-list" aria-labelledby="game-picker-title"></ul>
   <a class="all-games game-picker-link" href="https://games-chest.com/">Wszystkie gry</a>
 </dialog>
+<dialog id="avatar-dialog" aria-labelledby="avatar-title">
+  <form id="avatar-form">
+    <div class="dialog-heading"><h2 id="avatar-title"></h2><button type="button" id="avatar-close" data-avatar-label="Zamknij">×</button></div>
+    <div id="avatar-preview" aria-hidden="true"></div>
+    <div id="avatar-presets" role="group"></div>
+    <label for="avatar-file" data-avatar-copy="Wybierz zdjęcie"></label>
+    <input type="file" id="avatar-file" accept="image/*,.heic,.heif" autofocus>
+    <div id="avatar-crop-controls" hidden>
+      <label><span data-avatar-copy="Powiększenie"></span><input id="avatar-zoom" type="range" min="100" max="250" value="100"></label>
+      <label><span data-avatar-copy="Poziomo"></span><input id="avatar-x" type="range" min="0" max="100" value="50"></label>
+      <label><span data-avatar-copy="Pionowo"></span><input id="avatar-y" type="range" min="0" max="100" value="50"></label>
+    </div>
+    <p id="avatar-error" role="status"></p>
+    <button type="button" id="avatar-reset" data-avatar-copy="Przywróć inicjał"></button>
+    <button class="primary" type="submit" data-avatar-copy="Zapisz"></button>
+  </form>
+</dialog>
 </main>
 <footer class="game-footer">
   <section class="support-causes" aria-labelledby="support-title" translate="no">
@@ -369,7 +387,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="./credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.11.10</span>
+    <span id="footer-version" translate="no">v1.11.11</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>

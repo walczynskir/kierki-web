@@ -1,3 +1,4 @@
+import { createAvatarEditor } from './player-avatars.js';
 import { pointsRecord, completionOutcome, validPointsRecord, summarizePoints, completedMatchWeight, cyclePartRecords } from './points-statistics.js?v=variant-rewards-1';
 import { suits, suit, rank, setTrump, legalCards, play, advance, computerTrump, computerView, computerCard, dealFinished } from './engine.js?v=training-contracts-2';
 import { decideComputerCard } from './deciders.js?v=no-queens-last-seat-1';
@@ -80,6 +81,8 @@ const t = (key, value) => {
   const label = translate(key, $('language').value);
   return value === undefined ? label : label.replace(/\{(?:player|count|place)\}/, () => value);
 };
+
+const avatarEditor = createAvatarEditor({ playerName, language: () => $('language').value });
 
 function newId() {
   return globalThis.crypto?.randomUUID?.() ?? Date.now() + '-' + Math.random().toString(36).slice(2);
@@ -645,7 +648,7 @@ function renderPuzzleTable(names, legal, orderedHand) {
   const seats = [];
   for (const [player, name] of names.entries()) {
     const seat = document.createElement('div');
-    seat.className = 'puzzle-player gc-theme-panel';
+    seat.className = 'puzzle-player';
     seat.classList.toggle('puzzle-result', game.phase === 'done');
     seat.dataset.position = seatPositions[player];
     seat.classList.toggle('current', game.phase === 'play' && game.turn === player);
@@ -692,7 +695,10 @@ function renderPuzzleTable(names, legal, orderedHand) {
     if (fan) handSlot.append(fan);
     const caption = document.createElement('div');
     caption.className = 'puzzle-player-caption';
-    caption.append(title, info);
+    const identity = document.createElement('span');
+    identity.className = 'kierki-player-identity';
+    identity.append(avatarEditor.button(player), title);
+    caption.append(identity, info);
     seat.append(caption, handSlot);
     seats.push(seat);
   }
@@ -934,8 +940,8 @@ function render() {
     handSlot.className = 'seat-hand-slot';
     seatCards.append(handSlot, count);
     const seatName = document.createElement('div');
-    seatName.className = 'seat-name gc-theme-panel';
-    seatName.append(heading);
+    seatName.className = 'seat-name';
+    seatName.append(avatarEditor.button(player), heading);
     seat.append(seatName, seatCards);
     const fan = handFan(player, orderedHand);
     if (fan) handSlot.append(fan);

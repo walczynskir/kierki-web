@@ -1,0 +1,198 @@
+import { translate } from './locale.js';
+
+const avatarLanguages = ['en','de','es','fr','it','uk','ar','hi','zh-Hans'];
+const avatarCopy = {
+  'Powiększenie': ['Zoom','Zoom','Zoom','Zoom','Zoom','Масштаб','التكبير','ज़ूम','缩放'],
+  'Poziomo': ['Horizontal','Horizontal','Horizontal','Horizontal','Orizzontale','Горизонтально','أفقيًا','क्षैतिज','水平'],
+  'Pionowo': ['Vertical','Vertikal','Vertical','Vertical','Verticale','Вертикально','عموديًا','लंबवत','垂直'],
+  'Zmień awatar': ['Change avatar','Avatar ändern','Cambiar avatar','Changer d’avatar','Cambia avatar','Змінити аватар','غيّر صورتك الرمزية','अवतार बदलें','更改头像'],
+  'Wybierz zdjęcie': ['Choose a photo','Foto auswählen','Elegir foto','Choisir une photo','Scegli una foto','Вибрати фото','اختر صورة','फ़ोटो चुनें','选择照片'],
+  'Przywróć inicjał': ['Restore initial','Initiale wiederherstellen','Restaurar inicial','Rétablir l’initiale','Ripristina iniziale','Відновити ініціал','استعادة الحرف الأول','आद्याक्षर वापस लाएँ','恢复首字母'],
+  'Nie udało się wczytać tego pliku. Spróbuj użyć JPG lub PNG.': ['Could not load this file. Try a JPG or PNG.','Diese Datei konnte nicht geladen werden. Versuche es mit JPG oder PNG.','No se pudo cargar el archivo. Prueba con JPG o PNG.','Impossible de charger ce fichier. Essaie un JPG ou un PNG.','Impossibile caricare il file. Prova con JPG o PNG.','Не вдалося завантажити файл. Спробуйте JPG або PNG.','تعذّر تحميل الملف. جرّب JPG أو PNG.','फ़ाइल लोड नहीं हो सकी। JPG या PNG आज़माएँ।','无法加载文件。请尝试 JPG 或 PNG。'],
+  'Smok': ['Dragon','Drache','Dragón','Dragon','Drago','Дракон','تنين','ड्रैगन','龙'],
+  'Ninja': ['Ninja','Ninja','Ninja','Ninja','Ninja','Ніндзя','نينجا','निंजा','忍者'],
+  'Detektyw': ['Detective','Detektiv','Detective','Détective','Detective','Детектив','محقق','जासूस','侦探'],
+  'Astronauta': ['Astronaut','Astronaut','Astronauta','Astronaute','Astronauta','Астронавт','رائد فضاء','अंतरिक्ष यात्री','宇航员'],
+  'Artysta': ['Artist','Künstler','Artista','Artiste','Artista','Художник','فنان','कलाकार','艺术家'],
+  'Robot': ['Robot','Roboter','Robot','Robot','Robot','Робот','روبوت','रोबोट','机器人'],
+  'Gotowe awatary': ['Preset avatars','Avatar-Auswahl','Avatares disponibles','Avatars proposés','Avatar disponibili','Готові аватари','صور رمزية جاهزة','उपलब्ध अवतार','预设头像'],
+};
+
+const portraits = {
+  dragon: 'Smok', ninja: 'Ninja', detective: 'Detektyw',
+  astronaut: 'Astronauta', artist: 'Artysta', robot: 'Robot'
+};
+
+export function createAvatarEditor({ playerName, language }) {
+  const $ = id => document.getElementById(id);
+  const t = key => avatarCopy[key]?.[avatarLanguages.indexOf(language())] ?? translate(key, language());
+  const key = 'games-chest-kierki-avatars-v1';
+  let photos = [];
+  try { photos = JSON.parse(localStorage.getItem(key)) ?? []; } catch {}
+  let avatarPlayer = 0;
+  let cropImage;
+  let cropDrag;
+  let photoRequest = 0;
+  let draftPhoto = '';
+  const dialog = $('avatar-dialog');
+  const submit = $('avatar-form').querySelector('[type=submit]');
+
+  function face(player, photo) {
+    const portrait = Object.hasOwn(portraits, photo);
+    const element = document.createElement(photo ? 'img' : 'span');
+    element.setAttribute('aria-hidden', 'true');
+    if (photo) {
+      element.src = portrait ? 'avatars/' + photo + '.png' : photo;
+      if (portrait) element.className = 'kierki-avatar-portrait';
+      element.alt = '';
+    } else element.textContent = Array.from(playerName(player))[0]?.toLocaleUpperCase(language()) ?? '';
+    return element;
+  }
+
+  function renderAvatarPreview() {
+    $('avatar-crop-controls').hidden = !cropImage;
+    $('avatar-preview').classList.toggle('cropping', Boolean(cropImage));
+    $('avatar-reset').disabled = !draftPhoto && !cropImage;
+    for (const choice of $('avatar-presets').children) {
+      choice.setAttribute('aria-pressed', String(choice.dataset.preset === draftPhoto));
+      choice.setAttribute('aria-label', t(portraits[choice.dataset.preset]));
+    }
+    if (!cropImage) {
+      $('avatar-preview').replaceChildren(face(avatarPlayer, draftPhoto));
+      return;
+    }
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 192;
+    $('avatar-preview').replaceChildren(canvas);
+    drawAvatarCrop();
+  }
+
+  function resetDraft(photo) {
+    photoRequest++;
+    cropImage = cropDrag = null;
+    draftPhoto = photo;
+    submit.disabled = false;
+    $('avatar-file').value = '';
+    $('avatar-error').textContent = '';
+    renderAvatarPreview();
+  }
+
+  function avatarCropGeometry() {
+    const { naturalWidth: width, naturalHeight: height } = cropImage;
+    const size = Math.min(width, height) * 100 / $('avatar-zoom').valueAsNumber;
+    return { size, horizontal: width - size, vertical: height - size };
+  }
+
+  function drawAvatarCrop() {
+    const canvas = $('avatar-preview').firstElementChild;
+    const { size, horizontal, vertical } = avatarCropGeometry();
+    canvas.getContext('2d').drawImage(cropImage,
+      horizontal * $('avatar-x').valueAsNumber / 100, vertical * $('avatar-y').valueAsNumber / 100,
+      size, size, 0, 0, canvas.width, canvas.height);
+  }
+
+  for (const id of ['avatar-zoom', 'avatar-x', 'avatar-y']) $(id).oninput = drawAvatarCrop;
+  const cropPreview = $('avatar-preview');
+  cropPreview.onpointerdown = event => {
+    if (!cropImage || !event.isPrimary || event.button !== 0) return;
+    cropDrag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    cropPreview.setPointerCapture(event.pointerId);
+  };
+  cropPreview.onpointermove = event => {
+    if (cropDrag?.id !== event.pointerId) return;
+    const { size, horizontal, vertical } = avatarCropGeometry();
+    const scale = size / cropPreview.clientWidth;
+    if (horizontal) $('avatar-x').valueAsNumber -= (event.clientX - cropDrag.x) * scale * 100 / horizontal;
+    if (vertical) $('avatar-y').valueAsNumber -= (event.clientY - cropDrag.y) * scale * 100 / vertical;
+    cropDrag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    drawAvatarCrop();
+  };
+  cropPreview.onlostpointercapture = () => { cropDrag = null; };
+
+  $('avatar-file').onchange = async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+    const request = ++photoRequest;
+    submit.disabled = true;
+    const extension = file.name.split('.').at(-1).toLowerCase();
+    const fileTypes = { jpg: 'jpeg', jpeg: 'jpeg', jfif: 'jpeg', png: 'png', webp: 'webp',
+      gif: 'gif', avif: 'avif', heic: 'heic', heif: 'heif', bmp: 'bmp' };
+    const type = Object.hasOwn(fileTypes, extension) ? fileTypes[extension] : '';
+    const source = type && !file.type.startsWith('image/') ? file.slice(0, file.size, 'image/' + type) : file;
+    const url = URL.createObjectURL(source);
+    try {
+      const image = new Image();
+      await new Promise((resolve, reject) => {
+        image.onload = resolve;
+        image.onerror = reject;
+        image.src = url;
+      });
+      if (request !== photoRequest) return;
+      cropImage = image;
+      draftPhoto = '';
+      $('avatar-zoom').value = 100;
+      $('avatar-x').value = $('avatar-y').value = 50;
+      $('avatar-error').textContent = '';
+      renderAvatarPreview();
+    } catch {
+      if (request === photoRequest) {
+        $('avatar-file').value = '';
+        $('avatar-error').textContent = t('Nie udało się wczytać tego pliku. Spróbuj użyć JPG lub PNG.');
+      }
+    } finally {
+      URL.revokeObjectURL(url);
+      if (request === photoRequest) submit.disabled = false;
+    }
+  };
+
+  $('avatar-presets').replaceChildren(...Object.keys(portraits).map(preset => {
+    const choice = document.createElement('button');
+    choice.type = 'button';
+    choice.dataset.preset = preset;
+    choice.append(face(0, preset));
+    choice.onclick = () => resetDraft(preset);
+    return choice;
+  }));
+  $('avatar-close').onclick = () => dialog.close();
+  $('avatar-reset').onclick = () => resetDraft('');
+  $('avatar-form').onsubmit = event => {
+    event.preventDefault();
+    try {
+      const photo = cropImage ? cropPreview.firstElementChild.toDataURL('image/webp', .82) : draftPhoto;
+      const next = Array.from({ length: 4 }, (_, index) => index === avatarPlayer ? photo : (photos[index] ?? ''));
+      localStorage.setItem(key, JSON.stringify(next));
+      photos = next;
+      document.querySelector('#kierki-avatar-' + avatarPlayer)?.replaceChildren(face(avatarPlayer, photo));
+      dialog.close();
+    } catch { $('avatar-error').textContent = t('Nie udało się zapisać partii.'); }
+  };
+  dialog.addEventListener('close', () => {
+    photoRequest++;
+    cropImage = cropDrag = null;
+    document.querySelector('#kierki-avatar-' + avatarPlayer)?.focus({ preventScroll: true });
+  });
+
+  return {
+    button(player) {
+      const control = document.createElement('button');
+      control.type = 'button';
+      control.id = 'kierki-avatar-' + player;
+      control.className = 'kierki-avatar';
+      control.setAttribute('aria-label', t('Zmień awatar') + ' · ' + playerName(player));
+      control.setAttribute('aria-haspopup', 'dialog');
+      control.setAttribute('aria-controls', 'avatar-dialog');
+      control.append(face(player, photos[player]));
+      control.onclick = event => {
+        event.stopPropagation();
+        avatarPlayer = player;
+        $('avatar-title').textContent = t('Zmień awatar') + ' · ' + playerName(player);
+        for (const node of dialog.querySelectorAll('[data-avatar-copy]')) node.textContent = t(node.dataset.avatarCopy);
+        $('avatar-presets').setAttribute('aria-label', t('Gotowe awatary'));
+        $('avatar-close').setAttribute('aria-label', t('Zamknij'));
+        resetDraft(photos[player] ?? '');
+        dialog.showModal();
+      };
+      return control;
+    }
+  };
+}
