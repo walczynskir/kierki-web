@@ -63,7 +63,7 @@
   overflow: hidden;
   inline-size: 88px;
   block-size: 88px;
-  margin: 0 auto 12px;
+  margin: 0;
   border-radius: 50%;
   background: var(--gc-theme-panel, #163b30);
   color: var(--gc-theme-panel-ink, #fff);
@@ -171,3 +171,21 @@
   overflow-wrap: anywhere;
 }
 #avatar-close { flex: none; min-inline-size: 44px; }
+
+.avatar-preview-wrap {
+  position: relative;
+  width: max-content;
+  margin: 0 auto 12px;
+}
+#avatar-reset {
+  position: absolute;
+  inset-inline-start: calc(100% + 5px);
+  inset-block-end: 0;
+  display: grid;
+  place-items: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0;
+}
+#avatar-reset:disabled { visibility: hidden; }
+#avatar-dialog .actions { justify-content: flex-end; }

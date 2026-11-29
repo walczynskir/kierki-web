@@ -1,3 +1,7 @@
+# 1.13.2
+
+- Uporządkowano przyciski edycji gracza. Kosz znajduje się przy podglądzie awatara, a w stopce są Anuluj i Zapisz.
+
 # 1.13.1
 
 - Przycisk zamknięcia okna edycji gracza jest w górnym rogu nagłówka.

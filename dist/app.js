@@ -1,4 +1,4 @@
-import { createAvatarEditor } from './player-avatars.js?v=1.13.0';
+import { createAvatarEditor } from './player-avatars.js?v=1.13.2';
 import { pointsRecord, completionOutcome, validPointsRecord, summarizePoints, completedMatchWeight, cyclePartRecords } from './points-statistics.js?v=variant-rewards-1';
 import { suits, suit, rank, setTrump, legalCards, play, advance, computerTrump, computerView, computerCard, dealFinished } from './engine.js?v=training-contracts-2';
 import { decideComputerCard } from './deciders.js?v=no-queens-last-seat-1';

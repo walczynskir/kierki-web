@@ -156,7 +156,7 @@ export function createAvatarEditor({ playerName, language, getName, defaultName,
     choice.onclick = () => resetDraft(preset);
     return choice;
   }));
-  $('avatar-close').onclick = () => dialog.close();
+  $('avatar-close').onclick = $('avatar-cancel').onclick = () => dialog.close();
   $('avatar-reset').onclick = () => resetDraft('');
   $('avatar-form').onsubmit = event => {
     event.preventDefault();
@@ -194,6 +194,8 @@ export function createAvatarEditor({ playerName, language, getName, defaultName,
     for (const node of dialog.querySelectorAll('[data-avatar-copy]')) node.textContent = t(node.dataset.avatarCopy);
     $('avatar-presets').setAttribute('aria-label', t('Gotowe awatary'));
     $('avatar-close').setAttribute('aria-label', t('Zamknij'));
+    $('avatar-reset').setAttribute('aria-label', t('Przywróć inicjał'));
+    $('avatar-reset').title = t('Przywróć inicjał');
     resetDraft(photos[player] ?? '');
     dialog.showModal();
   }
