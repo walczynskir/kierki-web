@@ -11,6 +11,7 @@ Obowiązują [wspólne zasady Games Chest](../projekt/AGENTS.md).
 - W grach karcianych stosuj wspólne rewersy dopasowane do aktywnego motywu. W wysokim kontraście używaj wzoru o wyraźnym kontraście. Jeśli reguły gry wymagają rozróżnienia dwóch talii, zachowaj je także po zmianie motywu.
 
 - W oknie „Inne gry” pokazuj siatkę zaokrąglonych ikon z podpisami poniżej. Ikona i podpis są jednym celem dotykowym. Link „Wszystkie gry” umieszczaj osobno pod siatką.
+- W „Innych grach” pobieraj listę tytułów i ikony z `https://games-chest.com/games.json`. Pokazuj od razu ostatnią kompletną kopię lub zasoby dołączone do aplikacji. Dodanie tytułu publikuj w katalogu Games Chest. W poziomie daj menu więcej kolumn, aby siedem ikon mieściło się w dwóch rzędach.
 
 - Od sekcji „Dobra gra może zrobić coś dobrego” używaj wspólnej stopki wzorowanej na Garibaldce. Zachowaj odnośniki do organizacji, autorów i licencji, numer wersji oraz komunikat w razie błędu zapisu. W Pomocy wyjaśnij, że partię można wznowić po ponownym otwarciu gry na tym samym urządzeniu. Sekcję „Ostatnio otwierane” i link „Wszystkie gry” umieszczaj w oknie „Inne gry”.
 
