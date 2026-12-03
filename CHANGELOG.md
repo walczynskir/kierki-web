@@ -1,3 +1,7 @@
+# 1.16.1
+
+- Zmniejszono odstępy w menu „Inne gry” na bardzo niskim ekranie poziomym.
+
 # 1.16.0
 
 - Menu „Inne gry” pobiera aktualną listę z katalogu Games Chest, zachowuje ostatnią kopię offline i mieści więcej kolumn w poziomie.
