@@ -16,3 +16,5 @@ Obowiązują [wspólne zasady Games Chest](../projekt/AGENTS.md).
 - Od sekcji „Dobra gra może zrobić coś dobrego” używaj wspólnej stopki wzorowanej na Garibaldce. Zachowaj odnośniki do organizacji, autorów i licencji, numer wersji oraz komunikat w razie błędu zapisu. W Pomocy wyjaśnij, że partię można wznowić po ponownym otwarciu gry na tym samym urządzeniu. Sekcję „Ostatnio otwierane” i link „Wszystkie gry” umieszczaj w oknie „Inne gry”.
 
 - Po uruchomieniu gry jako zainstalowanej aplikacji przycisk pełnego ekranu powiększa samą planszę bez wywoływania przeglądarkowego Fullscreen API.
+
+- W publicznej wersji gry używaj projektu Umami Games Chest i tagu `kierki`. Uruchamiaj pomiar wyłącznie na publicznych adresach gry. Wyniki i zapisy partii pozostają na urządzeniu.
