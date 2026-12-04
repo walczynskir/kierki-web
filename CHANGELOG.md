@@ -1,3 +1,7 @@
+# 1.17.1
+
+- Nowy wspólny puchar zwycięstwa pojawia się na środku planszy lub stołu.
+
 # 1.17.0
 
 - W oknie „Nowa gra” na karcie „Trening” można wybrać rozdającego i od razu zobaczyć, kto zacznie. Po ręcznym wyborze następny trening kontynuuje kolejkę od wybranego miejsca.
