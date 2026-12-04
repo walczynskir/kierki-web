@@ -1011,17 +1011,17 @@ body:has(.game-fullscreen) { overflow: hidden; }
   container-type: size;
   overflow: clip;
 }
-#game-area.game-fullscreen:has(#scorecard[open]:not([hidden])) {
+#game-area.game-fullscreen:has(> :is(#scorecard, #trick-history)[open]:not([hidden])) {
   overflow: hidden auto;
 }
-.game-fullscreen #trick-history { display: none; }
-.game-fullscreen #scorecard {
+.game-fullscreen > :is(#scorecard, #trick-history) {
   padding: 0;
 }
-.game-fullscreen #scorecard summary {
+.game-fullscreen > :is(#scorecard, #trick-history) > summary {
   padding: 4px 10px;
   min-block-size: 30px;
 }
+.game-fullscreen #trick-history-list { padding-inline: 8px; }
 .game-fullscreen #scorecard table {
   margin: 0 auto 8px;
   width: calc(100% - 16px);
@@ -1030,10 +1030,11 @@ body:has(.game-fullscreen) { overflow: hidden; }
   display: grid;
   grid-template: "context" minmax(min-content, calc(7.5rem - 34px))
     "felt" minmax(0, 1fr) "controls" minmax(0, 7.6rem) / minmax(0, 1fr);
-  block-size: calc(100cqh - 86px);
+  block-size: calc(100cqh - 86px - var(--history-bar-height, 0px));
   padding: 5px;
   gap: 2px;
 }
+.game-fullscreen:has(> #trick-history:not([hidden])) > .game { --history-bar-height: 40px; }
 .game-fullscreen .game-context { grid-area: context; min-inline-size: 0; overflow-wrap: break-word; }
 .game-fullscreen #round { font-size: 1rem; }
 .game-fullscreen #status { min-height: 0; padding-block: 1px; font-size: .875rem; }

@@ -1,3 +1,7 @@
+# 1.17.2
+
+- Po włączeniu historii lew i ruchów jej zwijany panel jest dostępny również na pełnym ekranie.
+
 # 1.17.1
 
 - Nowy wspólny puchar zwycięstwa pojawia się na środku planszy lub stołu.
