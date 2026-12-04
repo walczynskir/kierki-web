@@ -592,12 +592,12 @@ footer .games-chest-menu .recent-games-icons a { background: var(--paper); color
   background: var(--felt-background, radial-gradient(ellipse at center, #286b50, #124431));
 }
 :root:is([data-scenery="garden"], [data-scenery="tropics"], [data-scenery="beach"], [data-scenery="orange-grove"], [data-scenery="copper"], [data-scenery="night-sky"])
-  :is(body, #game-area.game-fullscreen) {
+  #game-area.game-fullscreen {
   background: var(--scenery-image) center / cover no-repeat var(--palette-bg);
   min-height: 100dvh;
 }
 :root:is([data-scenery="garden"], [data-scenery="tropics"], [data-scenery="beach"], [data-scenery="orange-grove"], [data-scenery="copper"], [data-scenery="night-sky"])
-  :is(.masthead, footer, .game) {
+  :is(.masthead, footer) {
   background: color-mix(in srgb, var(--paper) 83%, transparent);
 }
 :root:is([data-scenery="garden"], [data-scenery="tropics"], [data-scenery="beach"], [data-scenery="orange-grove"], [data-scenery="copper"], [data-scenery="night-sky"])
@@ -695,7 +695,6 @@ footer .games-chest-menu .recent-games-icons a { background: var(--paper); color
   justify-items: center;
 }
 .table-next[hidden] { display: none; }
-#trick-history:not([hidden]) { margin-top: 8px; }
 #trick-history-list > details {
   border-block-start: 1px solid var(--line);
 }
@@ -1034,7 +1033,7 @@ body:has(.game-fullscreen) { overflow: hidden; }
   padding: 5px;
   gap: 2px;
 }
-.game-fullscreen:has(> #trick-history:not([hidden])) > .game { --history-bar-height: 40px; }
+.game-fullscreen:has(> #trick-history:not([hidden])) > .game { --history-bar-height: 36px; }
 .game-fullscreen .game-context { grid-area: context; min-inline-size: 0; overflow-wrap: break-word; }
 .game-fullscreen #round { font-size: 1rem; }
 .game-fullscreen #status { min-height: 0; padding-block: 1px; font-size: .875rem; }

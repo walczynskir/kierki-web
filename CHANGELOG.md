@@ -1,3 +1,7 @@
+# 1.17.4
+
+- Wyrównano odstępy między panelem gry, punktacją i historią lew.
+
 # 1.17.3
 
 - Motyw Ogród ma zielone tło przycisków i paneli pod stołem. Dodano odstęp przed punktacją.
