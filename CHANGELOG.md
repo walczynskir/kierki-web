@@ -1,3 +1,7 @@
+# 1.17.5
+
+- Ujednolicono podpisy i oznaczenia graczy z 3–5–8. W Układance nazwę i liczbę kart graczy na górze i na dole widać obok awatara.
+
 # 1.17.4
 
 - Wyrównano odstępy między panelem gry, punktacją i historią lew.

@@ -676,9 +676,10 @@ function renderPuzzleTable(names, legal, orderedHand) {
     seat.classList.toggle('current', game.phase === 'play' && game.turn === player);
     const place = game.finishOrder.indexOf(player) + 1;
     const title = document.createElement('strong');
+    title.className = 'gc-player-name';
     title.textContent = name;
     const info = document.createElement('span');
-    info.className = 'puzzle-player-info';
+    info.className = 'puzzle-player-info gc-player-value';
     const madeLastMove = game.lastMove?.player === player;
     const lastMove = madeLastMove ? game.lastMove.card : game.lastMoves?.[player];
     const showMove = game.phase !== 'done' && (player !== 0 || (madeLastMove && lastMove === null));
@@ -939,6 +940,7 @@ function render() {
     seat.classList.toggle('current', game.phase === 'play' && player === game.turn);
     seat.classList.toggle('winner', result?.taker === player);
     const heading = document.createElement('strong');
+    heading.className = 'gc-player-name';
     heading.textContent = name;
     const signedPoints = result?.points > 0 ? '+' + result.points : '−' + Math.abs(result?.points ?? 0);
     const tricksWon = collectedTricks.filter(trick => trick.taker === player).length;
@@ -969,7 +971,7 @@ function render() {
     if (fan) handSlot.append(fan);
     if (showScores && result?.taker === player) {
       const score = document.createElement('span');
-      score.className = 'trick-points';
+      score.className = 'trick-points gc-player-value';
       score.textContent = signedPoints + ' ' + t('pkt');
       seatName.append(score);
     }

@@ -16,12 +16,20 @@
   border-color: transparent;
 }
 .table :is(.seat-name, .kierki-player-identity) strong {
-  text-shadow: 0 1px 3px #000, 0 0 5px #0009;
+  padding: 1px 5px;
+  border-radius: 7px;
+  background: var(--gc-theme-panel);
+  color: var(--gc-theme-panel-ink);
+}
+.table :is(.seat-name, .kierki-player-identity) .puzzle-last-player {
+  background: #f7db86;
+  color: #123328;
 }
 :root[data-theme="contrast"] .table :is(.seat-name, .kierki-player-identity) strong {
-  color: inherit;
-  text-shadow: none;
+  background: #111;
+  color: #fff;
 }
+:root:not([data-theme="contrast"]) .table .seat:is(.current, .winner) .seat-name strong { color: #f7db86; }
 .table .seat-name strong, .kierki-player-identity strong {
   min-inline-size: 0;
   overflow: hidden;
@@ -64,6 +72,17 @@
 #table .puzzle-player:is([data-position="north"], [data-position="south"]) > .puzzle-hand-slot {
   flex: none;
   inline-size: calc(var(--card-width) + 40px);
+}
+@media (orientation: portrait) {
+  #table .puzzle-player:is([data-position="north"], [data-position="south"]) .puzzle-player-caption {
+    display: grid;
+    grid-template: "avatar name" auto "avatar info" auto / 48px minmax(0, 1fr);
+    gap: 2px 6px;
+  }
+  #table .puzzle-player:is([data-position="north"], [data-position="south"]) .kierki-player-identity { display: contents; }
+  #table .puzzle-player:is([data-position="north"], [data-position="south"]) .player-avatar-button { grid-area: avatar; }
+  #table .puzzle-player:is([data-position="north"], [data-position="south"]) .gc-player-name { grid-area: name; justify-self: start; }
+  #table .puzzle-player:is([data-position="north"], [data-position="south"]) .puzzle-player-info { grid-area: info; justify-content: start; }
 }
 
 @media (orientation: landscape) and (max-height: 520px) {
