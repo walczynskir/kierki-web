@@ -1,3 +1,8 @@
+# 1.18.0
+
+- Dodano owalny stół z obrzeżem i wzorem Tysiąca, także w Układance.
+- Dopasowano pełne kolumny kart do małych ekranów w pionie i poziomie.
+
 # 1.17.5
 
 - Ujednolicono podpisy i oznaczenia graczy z 3–5–8. W Układance nazwę i liczbę kart graczy na górze i na dole widać obok awatara.

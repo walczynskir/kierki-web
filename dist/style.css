@@ -20,7 +20,7 @@ button { font: inherit; color: inherit; border: 1px solid var(--line); backgroun
 button:focus-visible, summary:focus-visible, #training-dealer:focus-visible { outline: 3px solid #b38420; outline-offset: 2px; }
 button:disabled { cursor: default; }
 .primary { background: var(--green); border-color: var(--green); color: white; font-weight: 700; }
-.game { --card-width: clamp(36px, 10.7vw, 42px); --card-height: calc(var(--card-width) * 1.4); --felt-outline: #dbe9ce45; padding: 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
+.game { --card-width: clamp(36px, 10.7vw, 42px); --card-height: calc(var(--card-width) * 1.4); padding: 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
 #status { min-height: 2.1rem; padding-block: 5px; }
 #status.puzzle-live-status {
   position: absolute;
@@ -64,14 +64,14 @@ button:disabled { cursor: default; }
   box-shadow: inset 0 0 18px #102c237a;
 }
 .table-with-scores { --seat-name-height: 2em; }
-.table::before {
-  content: '';
-  grid-area: 2 / 2 / 5 / 5;
-  place-self: stretch;
-  border: 1px solid var(--felt-outline);
-  border-radius: 42%;
+.table-felt {
+  grid-area: 2 / 1 / 5 / -1;
+  align-self: stretch;
+  inline-size: 80%;
+  margin-block: 4px;
   pointer-events: none;
 }
+.table > .puzzle-columns { z-index: 1; }
 .seat {
   display: grid;
   justify-items: center;
@@ -480,7 +480,6 @@ dialog p { margin-block: 8px 12px; }
 .primary { color: var(--palette-primary-ink, white); }
 :root[data-theme="contrast"] {
   --felt-background: #141414;
-  --felt-outline: #ededed;
   --palette-primary-bg: var(--palette-ink);
   --palette-primary-ink: var(--palette-bg);
 }
@@ -648,7 +647,6 @@ footer .games-chest-menu .recent-games-icons a { background: var(--paper); color
   .game-toolbar { margin-inline: -8px; }
   .game-toolbar, .game-tools { gap: 2px; }
 }
-:root[data-theme="contrast"] .game { --felt-outline: #ededed; }
 #theme-gallery { width: min(560px, calc(100% - 24px)); max-height: 85dvh; }
 .theme-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
 .reward-tile {
@@ -849,7 +847,11 @@ footer .games-chest-menu .recent-games-icons a { background: var(--paper); color
     "south south south" var(--table-end-height)
     / minmax(0, 1fr) max-content minmax(0, 1fr);
 }
-.puzzle-table::before { display: none; }
+.puzzle-table > .table-felt {
+  grid-area: 2 / 1 / 3 / -1;
+  inline-size: 96%;
+  margin-block: -26px;
+}
 @media (orientation: portrait) and (max-width: 600px) {
   #game-area:not(.game-fullscreen) .game:has(.puzzle-table) .hand-area:has(.hand:not(.empty-hand)) {
     position: sticky;
@@ -862,6 +864,7 @@ footer .games-chest-menu .recent-games-icons a { background: var(--paper); color
   }
 }
 .puzzle-player {
+  position: relative;
   display: grid;
   justify-items: center;
   align-content: center;
@@ -1053,9 +1056,42 @@ body:has(.game-fullscreen) { overflow: hidden; }
   padding-inline: 3px;
   overflow: clip;
 }
+.game-fullscreen .puzzle-table {
+  --card-width: clamp(25px, 8.6vw, 42px);
+  --card-height: calc(var(--card-width) * 1.4);
+  --table-end-height: max(48px, calc(var(--card-height) + 8px));
+  --table-padding-bottom: 30px;
+  --puzzle-origin-step: calc(var(--card-height) * .52);
+}
+.game-fullscreen .puzzle-table > .table-felt { margin-block: -12px; }
+@media (orientation: portrait) and (max-height: 680px) {
+  .game-fullscreen > .game:has(.puzzle-table) {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+}
+@media (orientation: portrait) and (max-width: 350px) {
+  .game-fullscreen .puzzle-table {
+    --card-width: clamp(24px, 8.1vw, 29px);
+    --table-padding-bottom: 24px;
+    --puzzle-origin-step: calc(var(--card-height) * .44);
+  }
+  .game-fullscreen .game:has(.puzzle-table) .game-controls {
+    --card-width: 30px;
+    --card-height: calc(var(--card-width) * 1.4);
+  }
+  .game-fullscreen .game:has(.puzzle-table) .hand {
+    min-height: calc(var(--card-height) + 10px);
+    padding-block: 2px 8px;
+  }
+}
 .game-fullscreen .table .card :is(.card-rank, .card-suit, .puzzle-opposite-corner) {
   font-size: clamp(8px, calc(var(--card-width) * .36), .87rem);
 }
+.game-fullscreen .table .puzzle-slot :is(.card-rank, .card-suit, .puzzle-opposite-corner) {
+  font-size: clamp(7px, min(var(--puzzle-step), calc(var(--card-width) * .36)), .87rem);
+}
+.game-fullscreen .puzzle-slot.filled { padding: 1px; }
+.game-fullscreen .puzzle-slot .puzzle-opposite-corner { inset-block-end: 0; }
 .game-fullscreen .puzzle-slot:is(.origin, .available):not(.filled) {
   min-height: 10px;
   font-size: clamp(8px, var(--puzzle-step), .8rem);
@@ -1074,6 +1110,15 @@ body:has(.game-fullscreen) { overflow: hidden; }
     max-width: 720px;
     gap: 4px 8px;
   }
+  .game-fullscreen .table.puzzle-table {
+    --card-width: clamp(20px, 12.5cqh, 36px);
+    --table-center-height: calc(100cqh - var(--table-padding-top) - var(--table-padding-bottom) - 2 * var(--table-border));
+    grid-template:
+      "north columns east" minmax(0, 1fr)
+      "west columns south" minmax(0, 1fr)
+      / minmax(0, 1fr) max-content minmax(0, 1fr);
+  }
+  .game-fullscreen .puzzle-table > .table-felt { grid-area: 1 / 1 / -1 / -1; margin-block: 0; }
 }
 
 .puzzle-last-player {

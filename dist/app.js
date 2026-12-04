@@ -15,6 +15,7 @@ const figureNames = { 11: 'Walet', 12: 'Dama', 13: 'Król', 14: 'As' };
 const courtRanks = { 11: 'jack', 12: 'queen', 13: 'king' };
 const courtSuits = { '♣': 'clubs', '♦': 'diamonds', '♠': 'spades', '♥': 'hearts' };
 const $ = id => document.getElementById(id);
+const tableFelt = $('table').querySelector('.table-felt');
 let match, game;
 let timer;
 const past = [];
@@ -779,7 +780,7 @@ function renderPuzzleTable(names, legal, orderedHand) {
     }
     columns.append(column);
   }
-  $('table').replaceChildren(...seats, columns);
+  $('table').replaceChildren(tableFelt, ...seats, columns);
 }
 
 const trainingContracts = {
@@ -906,7 +907,7 @@ function render() {
       $('status').textContent = match.single ? winnerText(winners, names)
         : t(cycleFinished ? 'Koniec cyklu' : 'Koniec partii');
       if (canContinueCycle) tableAction.firstElementChild.textContent = t('Kliknij stół, aby rozpocząć kolejną partię');
-      window.GameVictory?.(won && !canContinueCycle, t('Wygrywasz!'), $('table'));
+      window.GameVictory?.(won && !canContinueCycle, t('Wygrywasz!'), tableFelt);
       if (match.single) actions.append(button(t('Zagraj ponownie'), restartTraining, true));
     }
   } else {
@@ -932,7 +933,7 @@ function render() {
   $('table').classList.toggle('table-with-scores', showScores);
   $('table').classList.toggle('puzzle-table', puzzle);
   if (puzzle) renderPuzzleTable(names, legal, orderedHand);
-  else $('table').replaceChildren(...names.flatMap((name, player) => {
+  else $('table').replaceChildren(tableFelt, ...names.flatMap((name, player) => {
     const seat = document.createElement('section');
     const position = seatPositions[player];
     seat.className = 'seat';
