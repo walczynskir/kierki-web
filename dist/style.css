@@ -908,7 +908,7 @@ footer .games-chest-menu .recent-games-icons a { background: var(--paper); color
   gap: 2px 4px;
   line-height: 1.25;
 }
-.puzzle-player-info:has(.puzzle-move-badge, .puzzle-pass-badge) .puzzle-player-count[role="img"] {
+.puzzle-player-count[role="img"] {
   padding-inline: 3px;
   border: 1px solid currentColor;
   border-radius: 4px;

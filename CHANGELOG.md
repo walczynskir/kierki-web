@@ -1,3 +1,7 @@
+# 1.18.1
+
+- W Układance wszyscy gracze mają licznik kart w ramce.
+
 # 1.18.0
 
 - Dodano owalny stół z obrzeżem i wzorem Tysiąca, także w Układance.

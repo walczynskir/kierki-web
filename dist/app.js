@@ -701,17 +701,14 @@ function renderPuzzleTable(names, legal, orderedHand) {
     const count = game.hands[player].length;
     const status = document.createElement('span');
     status.className = 'puzzle-player-count';
-    const countLabel = t('Karty: {count}', count);
-    status.textContent = place ? t('Miejsce {place}', place) : countLabel;
-    if (lastCard !== undefined) {
-      info.append(move);
-      if (!place) {
-        status.textContent = count;
-        status.title = countLabel;
-        status.setAttribute('role', 'img');
-        status.setAttribute('aria-label', countLabel);
-      }
+    status.textContent = place ? t('Miejsce {place}', place) : count;
+    if (!place) {
+      const countLabel = t('Karty: {count}', count);
+      status.title = countLabel;
+      status.setAttribute('role', 'img');
+      status.setAttribute('aria-label', countLabel);
     }
+    if (lastCard !== undefined) info.append(move);
     info.append(status);
     const handSlot = document.createElement('div');
     handSlot.className = 'puzzle-hand-slot';
