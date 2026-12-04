@@ -250,7 +250,7 @@ dialog { color: inherit; background: var(--paper); border: 1px solid var(--line)
 dialog::backdrop { background: #10231ab0; }
 dialog p { margin-block: 8px 12px; }
 
-.scorecard { margin-top: 0; }
+.scorecard { margin-top: 4px; }
 .scorecard[hidden] { display: none; }
 .score-player {
   display: flex;
@@ -1030,7 +1030,7 @@ body:has(.game-fullscreen) { overflow: hidden; }
   display: grid;
   grid-template: "context" minmax(min-content, calc(7.5rem - 34px))
     "felt" minmax(0, 1fr) "controls" minmax(0, 7.6rem) / minmax(0, 1fr);
-  block-size: calc(100cqh - 86px - var(--history-bar-height, 0px));
+  block-size: calc(100cqh - 90px - var(--history-bar-height, 0px));
   padding: 5px;
   gap: 2px;
 }

@@ -1,3 +1,7 @@
+# 1.17.3
+
+- Motyw Ogród ma zielone tło przycisków i paneli pod stołem. Dodano odstęp przed punktacją.
+
 # 1.17.2
 
 - Po włączeniu historii lew i ruchów jej zwijany panel jest dostępny również na pełnym ekranie.
