@@ -24,9 +24,10 @@ function dealForMatch(match, random) {
   return game;
 }
 
-export function newMatch(random = Math.random, includePuzzle = true, single = null, format = 'robbers') {
+export function newMatch(random = Math.random, includePuzzle = true, single = null, format = 'robbers', previousTrainingDealer) {
+  const rotate = single && Number.isInteger(previousTrainingDealer) && previousTrainingDealer >= 0 && previousTrainingDealer < 4;
   const match = {
-    number: 1, dealer: Math.floor(random() * 4), dealsPerMode: 4,
+    number: 1, dealer: rotate ? nextSeat(previousTrainingDealer) : Math.floor(random() * 4), dealsPerMode: 4,
     negative: emptyPoints(), positive: emptyPoints(), includePuzzle, single, format: format === 'cycle' ? 'classic' : format
   };
   if (format === 'cycle' && !single) match.cycle = { firstDealer: match.dealer, results: [] };

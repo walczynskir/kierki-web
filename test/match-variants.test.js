@@ -73,6 +73,19 @@ test('stored matches without a format keep their original schedule, and training
   assert.equal(nextMatchDeal(practice.match, practice.game, random), null);
 });
 
+test('new training sessions rotate the first player across contracts and saved deals', () => {
+  let previousDealer;
+  const leaders = ['no-tricks', 'recover', 'puzzle', 'no-hearts', 'no-tricks'].map(mode => {
+    const session = newMatch(random, true, mode, 'classic', previousDealer);
+    previousDealer = JSON.parse(JSON.stringify(session)).match.dealer;
+    assert.equal(session.game.mode, mode);
+    return session.game.leader;
+  });
+  assert.deepEqual(leaders, [2, 3, 0, 1, 2]);
+  assert.equal(newMatch(random, true, 'robber', 'robbers', 4).game.leader, 2);
+  assert.equal(newMatch(random, true, null, 'classic', 2).game.leader, 2);
+});
+
 test('classic cycles rotate the opening player and accumulate four complete matches', () => {
   for (const includePuzzle of [false, true]) {
     let { match, game } = newMatch(random, includePuzzle, null, 'cycle');

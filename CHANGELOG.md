@@ -1,3 +1,7 @@
+# 1.16.3
+
+- W kolejnych treningach rozpoczyna następny gracz zgodnie z kolejnością miejsc. Rotacja działa także po odświeżeniu i przy zmianie kontraktu.
+
 # 1.16.2
 
 - Dołączono liczenie wizyt w Umami Games Chest pod tagiem `kierki`.

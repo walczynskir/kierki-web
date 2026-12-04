@@ -3,7 +3,7 @@ import { pointsRecord, completionOutcome, validPointsRecord, summarizePoints, co
 import { suits, suit, rank, setTrump, legalCards, play, advance, computerTrump, computerView, computerCard, dealFinished } from './engine.js?v=training-contracts-2';
 import { decideComputerCard } from './deciders.js?v=no-queens-last-seat-1';
 import { decideHardCard, decideHardPuzzleCard, decideHardTrump } from './hard-decider.js?v=no-tricks-samples-1';
-import { newMatch, legacyMatch, matchLength, matchScores, nextMatchDeal, cycleLength, cycleTotals, nextCycleMatch } from './match.js?v=puzzle-history-1';
+import { newMatch, legacyMatch, matchLength, matchScores, nextMatchDeal, cycleLength, cycleTotals, nextCycleMatch } from './match.js?v=training-rotation-1';
 import { computerPuzzleCard, playPuzzle, puzzleCards } from './puzzle.js?v=puzzle-history-1';
 
 import { direction, gameName, languages, rankLabel, translate } from './locale.js?v=classic-catalog-1';
@@ -154,12 +154,18 @@ function loadSession(session) {
 
 function saveGame() {
   gameSaved = match.single
-    ? write(trainingKey, { active: true, session: gameRecord() })
+    ? saveTraining(gameRecord())
     : write(gameKey, gameRecord());
 }
 
+function saveTraining(session) {
+  return write(trainingKey, { active: true, lastDealer: session.match.dealer, session });
+}
+
 function freshSession(single = null, variant = preferredVariant) {
-  return { ...newMatch(Math.random, includesPuzzle(variant), single, selectedFormat(variant)), started: false, id: newId(),
+  const previousTraining = single ? read(trainingKey) : null;
+  const previousDealer = previousTraining?.lastDealer ?? previousTraining?.session?.match?.dealer;
+  return { ...newMatch(Math.random, includesPuzzle(variant), single, selectedFormat(variant), previousDealer), started: false, id: newId(),
     difficulty: $('difficulty').value, past: [], future: [] };
 }
 
@@ -895,7 +901,7 @@ function render() {
         : t(cycleFinished ? 'Koniec cyklu' : 'Koniec partii');
       if (canContinueCycle) tableAction.firstElementChild.textContent = t('Kliknij stół, aby rozpocząć kolejną partię');
       window.GameVictory?.(won && !canContinueCycle, t('Wygrywasz!'), $('table'));
-      if (match.single) actions.append(button(t('Zagraj ponownie'), () => start(match.single), true));
+      if (match.single) actions.append(button(t('Zagraj ponownie'), restartTraining, true));
     }
   } else {
     const number = game.tricks.length + 1;
@@ -1162,10 +1168,11 @@ function renderScoreHistory() {
   }));
 }
 
-function start(single = null) {
-  loadSession(freshSession(single));
-  saveGame();
-  render();
+function restartTraining() {
+  if (!startSelectedGame(currentVariant())) {
+    gameSaved = false;
+    render();
+  }
 }
 
 const newGameDialog = $('restart');
@@ -1228,8 +1235,8 @@ $('new-game-form').onsubmit = event => {
 function startSelectedGame(selection) {
   const practice = selection.startsWith('single-');
   const session = practice ? freshSession(selection.slice(7)) : freshSession(null, selection);
-  const saved = practice ? write(trainingKey, { active: true, session })
-    : write(gameKey, session) && (!match.single || write(trainingKey, { active: false }));
+  const saved = practice ? saveTraining(session)
+    : write(gameKey, session) && (!match.single || write(trainingKey, { active: false, lastDealer: match.dealer }));
   if (!saved) return false;
   if (!practice) {
     preferredVariant = selection;
