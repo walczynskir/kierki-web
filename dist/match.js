@@ -2,7 +2,8 @@ import { deal } from './engine.js?v=training-contracts-2';
 import { dealPuzzle } from './puzzle.js?v=puzzle-history-1';
 
 const emptyPoints = () => [0, 0, 0, 0];
-const nextSeat = player => (player + 1) % 4;
+export const nextSeat = player => (player + 1) % 4;
+const validSeat = player => Number.isInteger(player) && player >= 0 && player < 4;
 const classicContracts = ['no-tricks', 'no-hearts', 'no-boys', 'no-ladies', 'no-king-of-hearts', 'no-six-and-last', 'robber'];
 
 const negativeDeals = match => match.format === 'classic' ? classicContracts.length : match.dealsPerMode;
@@ -24,10 +25,13 @@ function dealForMatch(match, random) {
   return game;
 }
 
-export function newMatch(random = Math.random, includePuzzle = true, single = null, format = 'robbers', previousTrainingDealer) {
-  const rotate = single && Number.isInteger(previousTrainingDealer) && previousTrainingDealer >= 0 && previousTrainingDealer < 4;
+export function nextTrainingDealer(previousDealer, random = Math.random) {
+  return validSeat(previousDealer) ? nextSeat(previousDealer) : Math.floor(random() * 4);
+}
+
+export function newMatch(random = Math.random, includePuzzle = true, single = null, format = 'robbers', trainingDealer) {
   const match = {
-    number: 1, dealer: rotate ? nextSeat(previousTrainingDealer) : Math.floor(random() * 4), dealsPerMode: 4,
+    number: 1, dealer: single && validSeat(trainingDealer) ? trainingDealer : Math.floor(random() * 4), dealsPerMode: 4,
     negative: emptyPoints(), positive: emptyPoints(), includePuzzle, single, format: format === 'cycle' ? 'classic' : format
   };
   if (format === 'cycle' && !single) match.cycle = { firstDealer: match.dealer, results: [] };

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { advance, computerCard, computerView, play, setTrump } from '../dist/engine.js';
-import { legacyMatch, matchLength, matchScores, newMatch, nextMatchDeal, cycleLength, cycleTotals, nextCycleMatch } from '../dist/match.js';
+import { legacyMatch, matchLength, matchScores, newMatch, nextTrainingDealer, nextMatchDeal, cycleLength, cycleTotals, nextCycleMatch } from '../dist/match.js';
 import { computerPuzzleCard, playPuzzle } from '../dist/puzzle.js';
 
 const random = () => .314;
@@ -76,14 +76,27 @@ test('stored matches without a format keep their original schedule, and training
 test('new training sessions rotate the first player across contracts and saved deals', () => {
   let previousDealer;
   const leaders = ['no-tricks', 'recover', 'puzzle', 'no-hearts', 'no-tricks'].map(mode => {
-    const session = newMatch(random, true, mode, 'classic', previousDealer);
+    const session = newMatch(random, true, mode, 'classic', nextTrainingDealer(previousDealer, random));
     previousDealer = JSON.parse(JSON.stringify(session)).match.dealer;
     assert.equal(session.game.mode, mode);
     return session.game.leader;
   });
   assert.deepEqual(leaders, [2, 3, 0, 1, 2]);
+  assert.equal(nextTrainingDealer(4, random), 1);
   assert.equal(newMatch(random, true, 'robber', 'robbers', 4).game.leader, 2);
   assert.equal(newMatch(random, true, null, 'classic', 2).game.leader, 2);
+});
+
+test('a selected dealer sets the opening player and becomes the basis for the next training deal', () => {
+  for (const dealer of [0, 1, 2, 3]) {
+    const selected = newMatch(random, true, 'recover', 'classic', dealer);
+    assert.equal(selected.match.dealer, dealer);
+    assert.equal(selected.game.leader, (dealer + 1) % 4);
+    const upcoming = nextTrainingDealer(selected.match.dealer, random);
+    const next = newMatch(random, true, 'puzzle', 'classic', upcoming);
+    assert.equal(next.match.dealer, (dealer + 1) % 4);
+    assert.equal(next.game.leader, (dealer + 2) % 4);
+  }
 });
 
 test('classic cycles rotate the opening player and accumulate four complete matches', () => {

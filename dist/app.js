@@ -3,10 +3,10 @@ import { pointsRecord, completionOutcome, validPointsRecord, summarizePoints, co
 import { suits, suit, rank, setTrump, legalCards, play, advance, computerTrump, computerView, computerCard, dealFinished } from './engine.js?v=training-contracts-2';
 import { decideComputerCard } from './deciders.js?v=no-queens-last-seat-1';
 import { decideHardCard, decideHardPuzzleCard, decideHardTrump } from './hard-decider.js?v=no-tricks-samples-1';
-import { newMatch, legacyMatch, matchLength, matchScores, nextMatchDeal, cycleLength, cycleTotals, nextCycleMatch } from './match.js?v=training-rotation-1';
+import { newMatch, nextTrainingDealer, nextSeat, legacyMatch, matchLength, matchScores, nextMatchDeal, cycleLength, cycleTotals, nextCycleMatch } from './match.js?v=training-dealer-1';
 import { computerPuzzleCard, playPuzzle, puzzleCards } from './puzzle.js?v=puzzle-history-1';
 
-import { direction, gameName, languages, rankLabel, translate } from './locale.js?v=classic-catalog-1';
+import { direction, gameName, languages, rankLabel, translate } from './locale.js?v=training-dealer-1';
 
 const seatNames = ['Ty', 'Zachód', 'Północ', 'Wschód'];
 const seatPositions = ['south', 'west', 'north', 'east'];
@@ -162,10 +162,15 @@ function saveTraining(session) {
   return write(trainingKey, { active: true, lastDealer: session.match.dealer, session });
 }
 
-function freshSession(single = null, variant = preferredVariant) {
-  const previousTraining = single ? read(trainingKey) : null;
-  const previousDealer = previousTraining?.lastDealer ?? previousTraining?.session?.match?.dealer;
-  return { ...newMatch(Math.random, includesPuzzle(variant), single, selectedFormat(variant), previousDealer), started: false, id: newId(),
+function lastTrainingDealer() {
+  const saved = read(trainingKey);
+  const dealer = saved?.lastDealer ?? saved?.session?.match?.dealer;
+  return Number.isInteger(dealer) && dealer >= 0 && dealer < seatNames.length ? dealer : undefined;
+}
+
+function freshSession(single = null, variant = preferredVariant, dealer) {
+  const openingDealer = single ? dealer ?? nextTrainingDealer(lastTrainingDealer()) : undefined;
+  return { ...newMatch(Math.random, includesPuzzle(variant), single, selectedFormat(variant), openingDealer), started: false, id: newId(),
     difficulty: $('difficulty').value, past: [], future: [] };
 }
 
@@ -1177,6 +1182,25 @@ function restartTraining() {
 
 const newGameDialog = $('restart');
 const variantTabs = [$('choose-full-match'), $('choose-single-contract')];
+const trainingDealerSelect = $('training-dealer');
+let automaticTrainingDealer;
+function selectedTrainingDealer() {
+  return trainingDealerSelect.value === '' ? automaticTrainingDealer : Number(trainingDealerSelect.value);
+}
+function renderTrainingLeader() {
+  $('training-opening-player').textContent = playerName(nextSeat(selectedTrainingDealer()));
+}
+function prepareTrainingDealer() {
+  const previous = lastTrainingDealer();
+  automaticTrainingDealer = nextTrainingDealer(previous);
+  const mode = t(previous === undefined ? 'Losowo' : 'Kolejno');
+  trainingDealerSelect.replaceChildren(new Option(`${mode} · ${playerName(automaticTrainingDealer)}`, ''),
+    ...seatNames.map((_, seat) => new Option(playerName(seat), String(seat))));
+  trainingDealerSelect.value = '';
+  renderTrainingLeader();
+}
+trainingDealerSelect.onchange = renderTrainingLeader;
+
 function showNewGameType(practice) {
   $('full-match-options').hidden = practice;
   $('single-contract-options').hidden = !practice;
@@ -1212,6 +1236,7 @@ function openNewGameDialog(chooseVariant) {
   if (!chooseVariant && !confirm && startSelectedGame(selection)) return;
 
   $('variant-picker').hidden = !chooseVariant;
+  if (chooseVariant) prepareTrainingDealer();
   selectNewGameVariant(practice ? preferredVariant : selection);
   selectNewGameVariant(practice ? selection : 'single-no-tricks');
   showNewGameType(practice);
@@ -1229,12 +1254,14 @@ $('cancel-new-game').onclick = () => newGameDialog.close();
 $('new-game-form').onsubmit = event => {
   event.preventDefault();
   const group = $('single-contract-options').hidden ? 'full-variant' : 'single-variant';
-  const selection = $('variant-picker').hidden ? currentVariant() : new FormData(event.currentTarget).get(group);
-  if (!startSelectedGame(selection)) $('training-save-error').hidden = false;
+  const chooseVariant = !$('variant-picker').hidden;
+  const selection = chooseVariant ? new FormData(event.currentTarget).get(group) : currentVariant();
+  const dealer = chooseVariant && group === 'single-variant' ? selectedTrainingDealer() : undefined;
+  if (!startSelectedGame(selection, dealer)) $('training-save-error').hidden = false;
 };
-function startSelectedGame(selection) {
+function startSelectedGame(selection, dealer) {
   const practice = selection.startsWith('single-');
-  const session = practice ? freshSession(selection.slice(7)) : freshSession(null, selection);
+  const session = practice ? freshSession(selection.slice(7), preferredVariant, dealer) : freshSession(null, selection);
   const saved = practice ? saveTraining(session)
     : write(gameKey, session) && (!match.single || write(trainingKey, { active: false, lastDealer: match.dealer }));
   if (!saved) return false;

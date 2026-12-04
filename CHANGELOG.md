@@ -1,3 +1,7 @@
+# 1.17.0
+
+- W oknie „Nowa gra” na karcie „Trening” można wybrać rozdającego i od razu zobaczyć, kto zacznie. Po ręcznym wyborze następny trening kontynuuje kolejkę od wybranego miejsca.
+
 # 1.16.3
 
 - W kolejnych treningach rozpoczyna następny gracz zgodnie z kolejnością miejsc. Rotacja działa także po odświeżeniu i przy zmianie kontraktu.

@@ -17,7 +17,7 @@ h1 span, .red { color: #a51e3a; }
 h2 { font-size: 1.12rem; }
 h3 { font-size: .9rem; margin-block: 8px; }
 button { font: inherit; color: inherit; border: 1px solid var(--line); background: var(--paper); border-radius: 10px; min-height: 44px; padding: .45rem .8rem; cursor: pointer; }
-button:focus-visible, summary:focus-visible { outline: 3px solid #b38420; outline-offset: 2px; }
+button:focus-visible, summary:focus-visible, #training-dealer:focus-visible { outline: 3px solid #b38420; outline-offset: 2px; }
 button:disabled { cursor: default; }
 .primary { background: var(--green); border-color: var(--green); color: white; font-weight: 700; }
 .game { --card-width: clamp(36px, 10.7vw, 42px); --card-height: calc(var(--card-width) * 1.4); --felt-outline: #dbe9ce45; padding: 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
@@ -312,7 +312,7 @@ dialog p { margin-block: 8px 12px; }
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr) auto auto;
   gap: 8px;
 }
 .single-variant-list {
@@ -321,6 +321,24 @@ dialog p { margin-block: 8px 12px; }
   overflow-y: auto;
   padding: 2px;
 }
+.training-deal { display: grid; gap: 4px; padding: 2px; }
+.training-dealer-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: 8px; font-size: .88em; }
+.training-dealer-row label { font-weight: 650; overflow-wrap: anywhere; }
+.training-dealer-control { position: relative; }
+.training-dealer-control::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: .85em;
+  inline-size: .5em;
+  block-size: .5em;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+#training-leader { color: var(--muted); font-size: .85em; overflow-wrap: anywhere; }
+#training-opening-player { color: var(--ink); font-weight: 650; }
 #single-contract-note {
   padding: 4px 2px;
   font-size: .875em;
@@ -352,7 +370,7 @@ dialog p { margin-block: 8px 12px; }
 #new-game-form p { margin: 0; }
 #restart-warning { font-size: .9em; color: var(--muted); }
 #new-game-form .actions { justify-content: flex-end; }
-.difficulty-row select {
+.difficulty-row select, #training-dealer {
   min-height: 44px;
   max-width: 40%;
   padding: 4px 6px;
@@ -361,6 +379,15 @@ dialog p { margin-block: 8px 12px; }
   color: inherit;
   background: var(--paper);
   font: inherit;
+}
+#training-dealer {
+  -webkit-appearance: none;
+  appearance: none;
+  min-inline-size: 0;
+  inline-size: 100%;
+  max-width: none;
+  padding-inline: .55em 1.8em;
+  text-overflow: ellipsis;
 }
 .puzzle-choice-row select { max-width: none; }
 @media (max-width: 390px) {
