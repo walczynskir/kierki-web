@@ -1,3 +1,7 @@
+# 1.18.2
+
+- Ujednolicono odstępy między nagłówkiem, postępami, paskiem przycisków i głównym panelem oraz zaokrąglenie panelu „Moje postępy”.
+
 # 1.18.1
 
 - W Układance wszyscy gracze mają licznik kart w ramce.
