@@ -658,6 +658,8 @@ footer .games-chest-menu .recent-games-icons a { background: var(--paper); color
   color: inherit;
   padding: 4px 4px 7px;
 }
+/* Give each tile its own scenery. A matching data-scenery rule can override this default. */
+:where(.theme-preview) { --scenery-image: initial; }
 .theme-preview {
   --card-width: 17px;
   --card-height: 24px;

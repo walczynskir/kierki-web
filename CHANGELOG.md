@@ -1,3 +1,7 @@
+# 1.18.3
+
+- Miniatury motywów w galerii pokazują własne tło także po wybraniu motywu ze zdjęciem.
+
 # 1.18.2
 
 - Ujednolicono odstępy między nagłówkiem, postępami, paskiem przycisków i głównym panelem oraz zaokrąglenie panelu „Moje postępy”.
