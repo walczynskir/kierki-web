@@ -1,12 +1,13 @@
 import { createAvatarEditor } from './shared-player-editor.js?v=3';
 import { pointsRecord, completionOutcome, validPointsRecord, summarizePoints, completedMatchWeight, cyclePartRecords } from './points-statistics.js?v=variant-rewards-1';
+import { earnedThemes, previousThemeRewards, rewardProgress, themeRewards } from './theme-rewards.js?v=1.20.0';
 import { suits, suit, rank, setTrump, legalCards, play, advance, computerTrump, computerView, computerCard, dealFinished } from './engine.js?v=training-contracts-2';
 import { decideComputerCard } from './deciders.js?v=no-queens-last-seat-1';
 import { decideHardCard, decideHardPuzzleCard, decideHardTrump } from './hard-decider.js?v=no-tricks-samples-1';
 import { newMatch, nextTrainingDealer, nextSeat, legacyMatch, matchLength, matchScores, nextMatchDeal, cycleLength, cycleTotals, nextCycleMatch } from './match.js?v=training-dealer-1';
 import { computerPuzzleCard, playPuzzle, puzzleCards } from './puzzle.js?v=puzzle-history-1';
 
-import { direction, gameName, languages, rankLabel, translate } from './locale.js?v=training-dealer-1';
+import { direction, gameName, languages, rankLabel, translate } from './locale.js?v=1.20.0';
 
 const seatNames = ['Ty', 'Zachód', 'Północ', 'Wschód'];
 const seatPositions = ['south', 'west', 'north', 'east'];
@@ -65,10 +66,6 @@ try {
 } catch {
   // Theme thumbnails still render when CSS rules are unavailable on file URLs.
 }
-const rewards = {
-  garden: 'classic-with', beach: 'classic-without', tropics: 'robbers-with',
-  'orange-grove': 'robbers-without', 'night-sky': 'cycle-with', copper: 'cycle-without'
-};
 let gameId = newId();
 let started = false;
 let scorecardOpen;
@@ -191,15 +188,6 @@ function completedCount(records) {
   return Object.values(records).reduce((total, record) => total + completedMatchWeight(record), 0);
 }
 
-function completedVariants(records) {
-  return new Set(Object.values(records).filter(validPointsRecord).map(record => record.variant));
-}
-
-function earnedThemes(records, unlocked) {
-  const variants = completedVariants(records);
-  return Object.keys(rewards).filter(id => unlocked.includes(id) || variants.has(rewards[id]));
-}
-
 function migrateThemes() {
   const key = 'games-chest-kierki-variant-rewards-v1';
   if (read(key)) return;
@@ -209,10 +197,17 @@ function migrateThemes() {
     for (const [id, goal] of Object.entries({ 'orange-grove': 3, copper: 5, 'night-sky': 10 })) {
       if (oldTotal >= goal) legacy.push(id);
     }
-    const unlocked = earnedThemes(results, [...unlockedThemes, ...legacy]);
+    const unlocked = earnedThemes(results, [...unlockedThemes, ...legacy, ...previousThemeRewards(results)]);
     if (!persistProfile(currentPreferences(), { results, unlockedThemes: unlocked })) return;
   }
   write(key, true);
+}
+
+function migrateAchievementRewards() {
+  const key = 'games-chest-kierki-achievement-rewards-v2';
+  if (read(key)) return;
+  const progress = mergeProgress({ results: {}, unlockedThemes: previousThemeRewards(results) });
+  if (persistProfile(currentPreferences(), progress)) write(key, true);
 }
 
 function mergeProgress(incoming = { results: {}, unlockedThemes: [] }) {
@@ -254,10 +249,8 @@ function renderProgress() {
   const completed = entries.reduce((total, [, record]) => total + completedMatchWeight(record), 0);
   const cycles = entries.filter(([, record]) => validPointsRecord(record) && record.variant.startsWith('cycle-')).length;
   const earned = earnedThemes(results, unlockedThemes);
-  const next = Object.keys(rewards).find(id => !earned.includes(id));
-  const reward = next && {
-    name: t(themes[next]), count: 0, goal: 1, label: rewardRequirement(next)
-  };
+  const next = Object.keys(themeRewards).find(id => !earned.includes(id));
+  const reward = next && { name: t(themes[next]), ...themeRewardDetail(next, rewardProgress(results)) };
   const withoutPoints = entries.filter(([, record]) => !validPointsRecord(record)).length;
   GamesChestProgressBar($('language').value, completed, reward, () => [
     [t('Ukończone partie'), completed],
@@ -272,8 +265,14 @@ const pointsVariants = {
   'classic-with': 'Klasyczna z układanką', 'classic-without': 'Klasyczna bez układanki',
   'cycle-with': 'Cykl czterech partii z układanką', 'cycle-without': 'Cykl czterech partii bez układanki'
 };
-function rewardRequirement(id) {
-  return t(pointsVariants[rewards[id]]);
+const rewardLabels = { completed: 'Ukończone partie', won: 'Wygrane', variants: 'Ukończone główne warianty' };
+const mainFormats = { classic: 'Klasyczna', cycle: 'Cykl czterech partii klasycznych', robbers: 'Rozbójniki i odgrywki' };
+function themeRewardDetail(id, progress) {
+  const { metric, goal } = themeRewards[id];
+  const label = t(rewardLabels[metric]);
+  const extra = metric === 'variants' ? Object.entries(mainFormats).map(([format, name]) =>
+    (progress.formats.has(format) ? '✓ ' : '○ ') + t(name)).join(' · ') : undefined;
+  return { goal, count: Math.min(goal, progress[metric]), label, description: label, extra };
 }
 const pointsLevels = { easy: 'Łatwy', medium: 'Średni', hard: 'Trudny' };
 
@@ -338,7 +337,7 @@ function renderShell() {
   $('save-note').textContent = gameSaved ? '' : t('Nie udało się zapisać partii.');
   const completed = completedCount(results);
   const earned = earnedThemes(results, unlockedThemes);
-  const available = id => !Object.hasOwn(rewards, id) || earned.includes(id);
+  const available = id => !Object.hasOwn(themeRewards, id) || earned.includes(id);
   $('settings-save-error').hidden = optionsSaved;
   renderProgress();
   renderBackup();
@@ -386,11 +385,12 @@ function renderShell() {
 function openGallery() {
   clearTimeout(timer);
   const earned = earnedThemes(results, unlockedThemes);
-  const available = id => !Object.hasOwn(rewards, id) || earned.includes(id);
+  const progress = rewardProgress(results);
+  const available = id => !Object.hasOwn(themeRewards, id) || earned.includes(id);
   GamesChestThemeGallery.open($('theme-gallery'), {
     entries: Object.keys(themes).map(id => ({
       id, label: t(themes[id]), available: available(id),
-      reward: Object.hasOwn(rewards, id) ? { goal: 1, count: available(id) ? 1 : 0, description: rewardRequirement(id) } : undefined
+      reward: Object.hasOwn(themeRewards, id) ? themeRewardDetail(id, progress) : undefined
     })),
     featured: featuredThemes, current: theme, trigger: $('theme'),
     preview({ id }) {
@@ -1429,7 +1429,7 @@ const backupSchema = {
   validProgress(progress) {
     if (!progress || Object.keys(progress).length !== 2 || !Object.hasOwn(progress, 'results')
       || !Array.isArray(progress.unlockedThemes) || new Set(progress.unlockedThemes).size !== progress.unlockedThemes.length
-      || !progress.unlockedThemes.every(id => id === 'ukraine' || Object.hasOwn(rewards, id))) return false;
+      || !progress.unlockedThemes.every(id => id === 'ukraine' || Object.hasOwn(themeRewards, id))) return false;
     const records = progress.results;
     return records && typeof records === 'object' && !Array.isArray(records)
       && Object.entries(records).every(([id, outcome]) => id.length > 0 && id.length <= 200 && (typeof outcome === 'string' ? outcome === 'loss' || isCompleted(outcome) : validPointsRecord(outcome)));
@@ -1532,7 +1532,7 @@ $('restore-progress').onclick = () => {
   if (!pendingBackup || !$('confirm-progress').open) return;
   const progress = mergeProgress(pendingBackup.progress);
   const imported = GamesChestPreferences.resolveTheme(pendingBackup.preferences, theme,
-    id => Object.hasOwn(themes, id), id => !Object.hasOwn(rewards, id) || progress.unlockedThemes.includes(id));
+    id => Object.hasOwn(themes, id), id => !Object.hasOwn(themeRewards, id) || progress.unlockedThemes.includes(id));
   if (!persistProfile(imported.preferences, progress)) {
     $('progress-import-error').textContent = transferErrors()[errorLabels.write];
     $('progress-import-error').hidden = false;
@@ -1567,6 +1567,7 @@ $('theme').onchange = () => {
 };
 $('contrast').onclick = () => { contrast = !contrast; saveOptions(); };
 migrateThemes();
+migrateAchievementRewards();
 saveGame();
 render();
 showWelcomeOnLaunch();

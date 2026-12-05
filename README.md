@@ -25,3 +25,11 @@ Plik `dist/kierki-icon-proposal.png` pochodzi z wbudowanego ImageGen. Prompt uż
 Wariant z literą K i kierem w suknie jest w `dist/kierki-icon-proposal-v2.png`. Prompt do edycji w ImageGen.
 
 > Edit this existing square Kierki game icon. Preserve its emerald textured felt, two overlapping ivory playing cards, exact composition, black spade on the rear card, dominant red heart on the front card, gold paper edges and lighting. Make only these two additions. Add one tastefully sized burgundy serif capital K in the upper left corner of the FRONT heart card, like a Polish playing-card index and a compact monogram of the original name Kierki. Below it, add a tiny red heart pip only if there is breathing room. Add a single large faint tonal heart embossed into the green felt behind the cards, with only its upper arcs visible in the free green area above them. The embossed mark is subtle, the big red heart stays the main focus. No other letters, no wordmark, no extra objects, no transparency. Maintain readability as a 32 px app icon.
+
+## Nagrody za grę
+
+- Ogród odblokowuje się po jednej ukończonej partii, a Plaża po trzech.
+- Pierwsza wygrana daje Tropiki i Pomarańczowy gaj.
+- Za ukończenie partii klasycznej, całego cyklu i Rozbójników otrzymujesz Miedź i patynę oraz Nocne niebo. W każdym wariancie możesz grać z Układanką lub bez niej.
+
+Ukończone partie cyklu liczą się do sumy i do pierwszej wygranej. Zaliczenie samego wariantu cyklu wymaga rozegrania wszystkich czterech partii. Ukończenie partii w cyklu nie zalicza samodzielnego wariantu klasycznego. Trening nie wlicza się do nagród.
