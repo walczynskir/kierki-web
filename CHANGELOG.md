@@ -1,3 +1,7 @@
+# 1.20.1
+
+- Poprawiono kontrast napisów i odnośników w stopce motywu Ogród.
+
 # 1.20.0
 
 - Motywy obrazkowe odblokowują się po pierwszej i trzeciej ukończonej partii, pierwszej wygranej oraz ukończeniu wszystkich trzech głównych wariantów. Wcześniejsze odblokowania są zachowane.
