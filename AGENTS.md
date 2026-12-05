@@ -20,3 +20,5 @@ Obowiązują [wspólne zasady Games Chest](../projekt/AGENTS.md).
 - W publicznej wersji gry używaj projektu Umami Games Chest i tagu `kierki`. Uruchamiaj pomiar wyłącznie na publicznych adresach gry. Wyniki i zapisy partii pozostają na urządzeniu.
 
 - W Kierkach, Tysiącu, Panie i 3–5–8 stosuj wspólny arkusz `progress-bar.css` z szablonu gier. W zwykłym widoku oddziel nagłówek, panel „Moje postępy”, pasek przycisków i główny panel gry odstępami 12 px. Panel „Moje postępy” ma promień narożników 10 px.
+
+- Galeria motywów korzysta z `shared-theme-gallery.js` i `shared-theme-gallery.css` z szablonu Games Chest. Gra przekazuje miniatury, katalog i warunki odblokowania. Komponent obsługuje podział na motywy zwykłe i nagrody, postęp, wybór i fokus.

@@ -1,3 +1,7 @@
+# 1.19.0
+
+- Wspólna galeria motywów pokazuje miniatury gry, aktywny motyw oraz postęp w odblokowaniu nagród.
+
 # 1.18.3
 
 - Miniatury motywów w galerii pokazują własne tło także po wybraniu motywu ze zdjęciem.

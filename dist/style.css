@@ -647,18 +647,7 @@ footer .games-chest-menu .recent-games-icons a { background: var(--paper); color
   .game-toolbar { margin-inline: -8px; }
   .game-toolbar, .game-tools { gap: 2px; }
 }
-#theme-gallery { width: min(560px, calc(100% - 24px)); max-height: 85dvh; }
-.theme-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
-.reward-tile {
-  min-height: 44px;
-  display: grid;
-  gap: 4px;
-  align-content: start;
-  background: var(--paper);
-  color: inherit;
-  padding: 4px 4px 7px;
-}
-/* Give each tile its own scenery. A matching data-scenery rule can override this default. */
+/* Thumbnails each start with an independent scenery value. */
 :where(.theme-preview) { --scenery-image: initial; }
 .theme-preview {
   --card-width: 17px;

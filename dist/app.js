@@ -359,7 +359,7 @@ function renderShell() {
     $(id).setAttribute('aria-label', t(label));
     if ($(id).hasAttribute('title')) $(id).title = t(label);
   }
-  for (const [selector, label] of [['.game-toolbar', 'Sterowanie grą'], ['.game', 'Rozgrywka'], ['#options form button', 'Zamknij'], ['#help form button', 'Zamknij'], ['#theme-gallery form button', 'Zamknij']]) {
+  for (const [selector, label] of [['.game-toolbar', 'Sterowanie grą'], ['.game', 'Rozgrywka'], ['#options form button', 'Zamknij'], ['#help form button', 'Zamknij']]) {
     document.querySelector(selector).setAttribute('aria-label', t(label));
   }
   for (const element of document.querySelectorAll('[data-t]')) element.textContent = t(element.dataset.t);
@@ -381,39 +381,35 @@ function renderShell() {
   $('fullscreen').setAttribute('aria-pressed', String(full));
   $('fullscreen').setAttribute('aria-label', fullscreenLabel);
   $('fullscreen').querySelector('.toolbar-label').textContent = fullscreenLabel;
-  function themeTile(id) {
-    const goal = rewards[id];
-    const unlocked = available(id);
-    const tile = button(t(themes[id]), () => {
-      theme = id;
-      $('theme-gallery').close();
-      saveOptions();
-    });
-    tile.disabled = !unlocked;
-    tile.setAttribute('aria-pressed', String(theme === id));
-    tile.classList.add('reward-tile');
-    const preview = document.createElement('span');
-    preview.className = 'theme-preview';
-    preview.dataset.scenery = id;
-    preview.dataset.theme = paletteOf(id);
-    preview.style.cssText = previewPalettes.get(paletteOf(id)) ?? '';
-    preview.setAttribute('aria-hidden', 'true');
-    for (const [index, card] of [51, 23, 30, 43].entries()) {
-      const sample = face(document.createElement('span'), card);
-      sample.dataset.position = ['south', 'west', 'north', 'east'][index];
-      sample.classList.add('played');
-      preview.append(sample);
-    }
-    tile.prepend(preview);
-    if (goal) {
-      const progress = document.createElement('small');
-      progress.textContent = unlocked ? t('Odblokowany') : rewardRequirement(id);
-      tile.append(progress);
-    }
-    return tile;
-  }
-  $('gallery-themes').replaceChildren(...Object.keys(themes).filter(id => !Object.hasOwn(rewards, id)).map(id => themeTile(id)));
-  $('gallery-rewards').replaceChildren(...Object.keys(rewards).map(id => themeTile(id)));
+}
+
+function openGallery() {
+  clearTimeout(timer);
+  const earned = earnedThemes(results, unlockedThemes);
+  const available = id => !Object.hasOwn(rewards, id) || earned.includes(id);
+  GamesChestThemeGallery.open($('theme-gallery'), {
+    entries: Object.keys(themes).map(id => ({
+      id, label: t(themes[id]), available: available(id),
+      reward: Object.hasOwn(rewards, id) ? { goal: 1, count: available(id) ? 1 : 0, description: rewardRequirement(id) } : undefined
+    })),
+    featured: featuredThemes, current: theme, trigger: $('theme'),
+    preview({ id }) {
+      const preview = document.createElement('span');
+      preview.className = 'theme-preview';
+      preview.dataset.scenery = id;
+      preview.dataset.theme = paletteOf(id);
+      preview.style.cssText = previewPalettes.get(paletteOf(id)) ?? '';
+      for (const [index, card] of [51, 23, 30, 43].entries()) {
+        const sample = face(document.createElement('span'), card);
+        sample.dataset.position = ['south', 'west', 'north', 'east'][index];
+        sample.classList.add('played');
+        preview.append(sample);
+      }
+      return preview;
+    },
+    choose(id) { theme = id; saveOptions(); },
+    onClose: render
+  });
 }
 
 function snapshot() {
@@ -1563,7 +1559,7 @@ $('play-pace').onchange = saveOptions;
 $('theme').onchange = () => {
   if ($('theme').value === 'gallery') {
     $('theme').value = theme;
-    $('theme-gallery').showModal();
+    openGallery();
     return;
   }
   theme = $('theme').value;
