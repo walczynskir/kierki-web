@@ -33,3 +33,7 @@ Wariant z literą K i kierem w suknie jest w `dist/kierki-icon-proposal-v2.png`.
 - Za ukończenie partii klasycznej, całego cyklu i Rozbójników otrzymujesz Miedź i patynę oraz Nocne niebo. W każdym wariancie możesz grać z Układanką lub bez niej.
 
 Ukończone partie cyklu liczą się do sumy i do pierwszej wygranej. Zaliczenie samego wariantu cyklu wymaga rozegrania wszystkich czterech partii. Ukończenie partii w cyklu nie zalicza samodzielnego wariantu klasycznego. Trening nie wlicza się do nagród.
+
+## Wspólna galeria motywów
+
+Gotowa gra w `dist/` zawiera galerię, palety i ilustracje z pakietu `@games-chest/ui`. Komplet tych plików generuje `npm run sync:ui` do świeżego katalogu `dist/vendor/games-chest-ui`. Przypięty commit pakietu zapisują `package.json`, `package-lock.json` i manifest publikacji. Pobrany pakiet można sprawdzić poleceniem `npm run check:ui`. `npm run test:gallery` uruchamia test przeglądarkowy po zainstalowaniu przeglądarki poleceniem `npx playwright install chromium`.
