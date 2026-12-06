@@ -352,7 +352,7 @@ function renderShell() {
   $('contrast').setAttribute('aria-pressed', String(contrast));
   $('contrast').textContent = '◐ ' + t('Kontrast');
   for (const [id, label] of Object.entries({
-    contrast: 'Wysoki kontrast', large: 'Większy tekst', language: 'Język', theme: 'Motyw', table: 'Stół',
+    contrast: 'Wysoki kontrast', large: 'Większy tekst', language: 'Język', table: 'Stół',
     'open-options': 'Ustawienia', 'help-button': 'Jak grać', undo: 'Cofnij', redo: 'Przywróć', 'new-game': 'Nowa gra', 'pick-variant': 'Wybierz wariant'
   })) {
     $(id).setAttribute('aria-label', t(label));
@@ -372,9 +372,7 @@ function renderShell() {
   for (const info of $('options').querySelectorAll('.setting-info')) {
     info.setAttribute('aria-label', t('Informacje o ustawieniu') + ': ' + info.parentElement.querySelector('label [data-t]').textContent);
   }
-  const featured = featuredThemes.includes(theme) ? featuredThemes : [...featuredThemes, theme];
-  $('theme').replaceChildren(...featured.map(id => new Option(t(themes[id]), id)), new Option(t('Więcej motywów…'), 'gallery'));
-  $('theme').value = theme;
+  updateThemeTrigger(t(themes[theme]), t('Motyw'));
   const full = $('game-area').classList.contains('game-fullscreen');
   const fullscreenLabel = t(full ? 'Wyjdź z pełnego ekranu' : 'Pełny ekran');
   $('fullscreen').setAttribute('aria-pressed', String(full));
@@ -1556,15 +1554,7 @@ for (const id of optionIds) $(id).onchange = saveOptions;
 $('language').onchange = saveOptions;
 $('difficulty').onchange = saveOptions;
 $('play-pace').onchange = saveOptions;
-$('theme').onchange = () => {
-  if ($('theme').value === 'gallery') {
-    $('theme').value = theme;
-    openGallery();
-    return;
-  }
-  theme = $('theme').value;
-  saveOptions();
-};
+const updateThemeTrigger = GamesChestThemeGallery.mountTrigger($('theme'), { dialog: $('theme-gallery'), open: openGallery });
 $('contrast').onclick = () => { contrast = !contrast; saveOptions(); };
 migrateThemes();
 migrateAchievementRewards();

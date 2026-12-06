@@ -537,7 +537,7 @@ dialog p { margin-block: 8px 12px; }
 .accessibility-controls label { display: flex; align-items: center; white-space: nowrap; }
 .masthead .preferences { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
 .preferences > * { min-width: 0; }
-.preferences select {
+.preferences :is(select,.gc-theme-trigger) {
   width: 100%;
   min-width: 0;
   min-height: 44px;
