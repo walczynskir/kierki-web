@@ -6,7 +6,7 @@
     "game": "kierki-web",
     "site": "dist",
     "output": "dist/vendor/games-chest-ui",
-    "modules": "theme-gallery,contrast-control"
+    "modules": "theme-gallery,contrast-control,game-toolbar"
   },
   "scripts": {
     "test": "node --test",

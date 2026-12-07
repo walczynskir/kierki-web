@@ -346,7 +346,7 @@ function renderShell() {
   $('contrast').textContent = '◐ ' + t('Kontrast');
   for (const [id, label] of Object.entries({
     contrast: 'Wysoki kontrast', large: 'Większy tekst', language: 'Język', table: 'Stół',
-    'open-options': 'Ustawienia', 'help-button': 'Jak grać', undo: 'Cofnij', redo: 'Przywróć', 'new-game': 'Nowa gra', 'pick-variant': 'Wybierz wariant'
+    'open-options': 'Ustawienia', 'help-button': 'Jak grać', undo: 'Cofnij', redo: 'Przywróć'
   })) {
     $(id).setAttribute('aria-label', t(label));
     if ($(id).hasAttribute('title')) $(id).title = t(label);
@@ -370,7 +370,8 @@ function renderShell() {
   const fullscreenLabel = t(full ? 'Wyjdź z pełnego ekranu' : 'Pełny ekran');
   $('fullscreen').setAttribute('aria-pressed', String(full));
   $('fullscreen').setAttribute('aria-label', fullscreenLabel);
-  $('fullscreen').querySelector('.toolbar-label').textContent = fullscreenLabel;
+  $('fullscreen-label').textContent = fullscreenLabel;
+  refreshToolbar();
 }
 
 function openGallery() {
@@ -820,6 +821,12 @@ function render() {
   $('undo').hidden = $('redo').hidden = !showHistory;
   $('undo').disabled = !past.length;
   $('redo').disabled = !future.length;
+  updateNewGame({
+    label: t('Nowa gra'),
+    optionsLabel: t('Wybierz wariant'),
+    confirmStart: needsRestartConfirmation()
+  });
+  refreshToolbar();
   renderScorecard();
   const actions = $('actions');
   actions.replaceChildren();
@@ -1168,6 +1175,15 @@ function restartTraining() {
 }
 
 const newGameDialog = $('restart');
+const updateNewGame = GamesChestNewGame.mount($('new-game-controls'), {
+  startId: 'new-game',
+  onStart: opener => openNewGameDialog(opener, false),
+  dialog: newGameDialog,
+  optionsId: 'pick-variant',
+  onOptions: opener => openNewGameDialog(opener, true)
+});
+const refreshToolbar = GamesChestToolbar.mount(document.querySelector('.game-toolbar'));
+let newGameOpener;
 const variantTabs = [$('choose-full-match'), $('choose-single-contract')];
 const trainingDealerSelect = $('training-dealer');
 let automaticTrainingDealer;
@@ -1214,12 +1230,15 @@ function currentVariant() {
   return match.single ? 'single-' + match.single
     : formatOption({ 'match-format': match.cycle ? 'cycle' : match.format, 'include-puzzle': match.includePuzzle });
 }
-function openNewGameDialog(chooseVariant) {
-  const selection = currentVariant();
-  const practice = selection.startsWith('single-');
+function needsRestartConfirmation() {
   const complete = game.phase === 'done' && match.number === matchLength(match)
     && (!match.cycle || match.cycle.results.length === cycleLength - 1);
-  const confirm = started && !complete;
+  return started && !complete;
+}
+function openNewGameDialog(opener, chooseVariant) {
+  const selection = currentVariant();
+  const practice = selection.startsWith('single-');
+  const confirm = needsRestartConfirmation();
   if (!chooseVariant && !confirm && startSelectedGame(selection)) return;
 
   $('variant-picker').hidden = !chooseVariant;
@@ -1230,13 +1249,12 @@ function openNewGameDialog(chooseVariant) {
   $('restart-warning').hidden = !confirm;
   $('training-save-error').hidden = confirm || chooseVariant;
   clearTimeout(timer);
+  newGameOpener = opener;
   newGameDialog.returnValue = '';
   newGameDialog.showModal();
   (chooseVariant ? variantTabs[Number(practice)] : $('cancel-new-game')).focus();
 }
 
-$('new-game').onclick = () => openNewGameDialog(false);
-$('pick-variant').onclick = () => openNewGameDialog(true);
 $('cancel-new-game').onclick = () => newGameDialog.close();
 $('new-game-form').onsubmit = event => {
   event.preventDefault();
@@ -1264,6 +1282,7 @@ function startSelectedGame(selection, dealer) {
 }
 newGameDialog.addEventListener('close', () => {
   if (newGameDialog.returnValue !== 'start') render();
+  newGameOpener?.focus({ preventScroll: true });
 });
 
 $('trick-history').addEventListener('toggle', event => {
@@ -1363,12 +1382,18 @@ document.addEventListener('fullscreenchange', event => {
   }
 });
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !document.fullscreenElement && !document.querySelector('dialog[open]')) {
+  if (!event.defaultPrevented && event.key === 'Escape' && !document.fullscreenElement && !document.querySelector('dialog[open]')) {
     setFullscreen(false);
   }
 });
 $('open-options').onclick = () => $('options').showModal();
-$('options').addEventListener('close', () => $('open-options').focus());
+for (const [dialog, button] of [['options', 'open-options'], ['help', 'help-button'], ['game-picker', 'game-picker-button']]) {
+  $(dialog).addEventListener('close', () => {
+    const source = $(button);
+    const opener = source.hasAttribute('data-gc-folded') ? $('gc-toolbar-more') : source;
+    opener.focus({ preventScroll: true });
+  });
+}
 for (const info of $('options').querySelectorAll('.setting-info')) info.onclick = () => {
   const note = $(info.getAttribute('aria-controls'));
   note.hidden = !note.hidden;

@@ -21,9 +21,13 @@
 <link rel="stylesheet" href="./progress-bar.css?v=1.21.8">
 <link rel="stylesheet" href="./progress-summary.css?v=points-levels-1">
 <link rel="stylesheet" href="./card-backs.css?v=deck-themes-2">
-<link rel="stylesheet" href="./style.css?v=1.21.5">
+<link rel="stylesheet" href="./style.css?v=game-toolbar">
+<link rel="stylesheet" href="vendor/games-chest-ui/new-game-button.css?v=0.10.9">
+<link rel="stylesheet" href="vendor/games-chest-ui/game-toolbar.css?v=0.10.9">
 <script defer src="./shared-victory.js?v=1.17.1"></script>
-<script type="module" src="./app.js?v=1.21.5"></script>
+<script defer src="vendor/games-chest-ui/new-game-button.js?v=0.10.9"></script>
+<script defer src="vendor/games-chest-ui/game-toolbar.js?v=0.10.9"></script>
+<script type="module" src="./app.js?v=game-toolbar"></script>
 <link rel="stylesheet" href="shared-footer.css?v=safari-install-guide-1">
 <script defer src="shared-footer.js?v=resume-game-1"></script>
 <script defer src="./game-update.js?v=2"></script>
@@ -52,17 +56,14 @@
     <span class="progress-count" id="progress-next" hidden><span aria-hidden="true">🎁</span> <bdi id="progress-next-count"></bdi></span>
     <span class="progress-chevron" aria-hidden="true">›</span></button>
   <div class="game-toolbar" aria-label="Sterowanie grą" role="group">
-    <div class="new-game-buttons">
-      <button id="new-game" type="button" class="primary gc-theme-action" aria-label="Nowa gra"><span class="toolbar-icon" aria-hidden="true">＋</span><span class="toolbar-label" data-t="Nowa gra">Nowa gra</span></button>
-      <button id="pick-variant" type="button" aria-label="Wybierz wariant" aria-haspopup="dialog" aria-controls="restart" title="Wybierz wariant"><span aria-hidden="true"></span></button>
-    </div>
-    <div class="game-tools"><button id="game-picker-button" type="button" aria-haspopup="dialog" aria-controls="game-picker" aria-label="Inne gry" translate="no">
-<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg><span class="toolbar-label">Inne gry</span></button>
-      <button id="undo" type="button" aria-label="Cofnij" title="Cofnij" hidden><span class="toolbar-icon" aria-hidden="true">↶</span><span class="toolbar-label" data-t="Cofnij">Cofnij</span></button>
-      <button id="redo" type="button" aria-label="Przywróć" title="Przywróć" hidden><span class="toolbar-icon" aria-hidden="true">↷</span><span class="toolbar-label" data-t="Przywróć">Przywróć</span></button>
-      <button id="fullscreen" type="button" aria-pressed="false"><span class="toolbar-icon" aria-hidden="true">⛶</span><span class="toolbar-label"></span></button>
-      <button id="help-button" type="button" aria-haspopup="dialog" aria-controls="help"><span class="toolbar-icon" aria-hidden="true">?</span><span class="toolbar-label" data-t="Jak grać">Jak grać</span></button>
-      <button id="open-options" type="button" class="shared-settings-button" aria-label="Ustawienia" title="Ustawienia" aria-haspopup="dialog" aria-controls="options"></button>
+    <div id="new-game-controls" translate="no"></div>
+    <div class="game-tools"><button id="game-picker-button" data-gc-action="games" type="button" aria-haspopup="dialog" aria-controls="game-picker" aria-label="Inne gry" translate="no">
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg><span class="toolbar-label" data-gc-toolbar-label>Inne gry</span></button>
+      <button id="undo" data-gc-action="undo" type="button" aria-label="Cofnij" title="Cofnij" hidden disabled><span data-gc-toolbar-icon aria-hidden="true">↶</span><span data-gc-toolbar-label data-t="Cofnij">Cofnij</span></button>
+      <button id="redo" data-gc-action="redo" type="button" aria-label="Przywróć" title="Przywróć" hidden disabled><span data-gc-toolbar-icon aria-hidden="true">↷</span><span data-gc-toolbar-label data-t="Przywróć">Przywróć</span></button>
+      <button id="fullscreen" data-gc-action="fullscreen" type="button" aria-pressed="false"><span data-gc-toolbar-icon aria-hidden="true">⛶</span><span id="fullscreen-label" data-gc-toolbar-label></span></button>
+      <button id="help-button" data-gc-action="help" type="button" aria-haspopup="dialog" aria-controls="help"><span data-gc-toolbar-icon aria-hidden="true">?</span><span data-gc-toolbar-label data-t="Jak grać">Jak grać</span></button>
+      <button id="open-options" data-gc-action="settings" type="button" class="shared-settings-button" aria-label="Ustawienia" title="Ustawienia" aria-haspopup="dialog" aria-controls="options"><span data-gc-toolbar-label data-t="Ustawienia">Ustawienia</span></button>
     </div>
   </div>
   <section class="game gc-theme-scene-shell" aria-label="Rozgrywka">

@@ -37,3 +37,5 @@ Ukończone partie cyklu liczą się do sumy i do pierwszej wygranej. Zaliczenie 
 ## Wspólna galeria motywów
 
 Gotowa gra w `dist/` zawiera galerię, palety i ilustracje z pakietu `@games-chest/ui`. Komplet tych plików generuje `npm run sync:ui` do świeżego katalogu `dist/vendor/games-chest-ui`. Przypięty commit pakietu zapisują `package.json`, `package-lock.json` i manifest publikacji. Pobrany pakiet można sprawdzić poleceniem `npm run check:ui`. `npm run test:gallery` uruchamia test przeglądarkowy po zainstalowaniu przeglądarki poleceniem `npx playwright install chromium`.
+
+Ten sam pakiet dostarcza `game-toolbar` i `new-game-button`. Belka dopasowuje etykiety do miejsca i przenosi akcje do „Więcej opcji”. Kierki obsługują akcje przycisków, widoczność Cofnij i Przywróć oraz wybór wariantu w oknie „Nowa gra”.
