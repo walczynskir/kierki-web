@@ -51,7 +51,7 @@ const themes = {
   studio: 'Pracownia', forma: 'Forma', energy: 'Energia', tangerine: 'Mandarynka',
   ukraine: 'Ukraina', navy: 'Granat',
   garden: 'Ogród', tropics: 'Tropiki', beach: 'Plaża',
-  'orange-grove': 'Pomarańczowy gaj', copper: 'Miedź i patyna', 'night-sky': 'Nocne niebo'
+  'orange-grove': 'Pomarańcze', copper: 'Miedź i patyna', 'night-sky': 'Nocne niebo'
 };
 const featuredThemes = ['sage', 'porcelain', 'ink', 'ukraine'];
 const paletteOf = id => ({
