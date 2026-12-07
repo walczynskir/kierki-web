@@ -58,6 +58,7 @@ const paletteOf = id => ({
   sage: 'classic', herbal: 'sage', garden: 'sage', navy: 'night-sky', 'orange-grove': 'tangerine'
 })[id] ?? id;
 const paletteId = id => ({ sage: 'classic', herbal: 'sage', 'night-sky': 'starry-sky' })[id] ?? id;
+const themeName = id => GamesChestThemeGallery.catalogue.name(paletteId(id), $('language').value);
 let gameId = newId();
 let started = false;
 let scorecardOpen;
@@ -242,7 +243,7 @@ function renderProgress() {
   const cycles = entries.filter(([, record]) => validPointsRecord(record) && record.variant.startsWith('cycle-')).length;
   const earned = earnedThemes(results, unlockedThemes);
   const next = Object.keys(themeRewards).find(id => !earned.includes(id));
-  const reward = next && { name: t(themes[next]), ...themeRewardDetail(next, rewardProgress(results)) };
+  const reward = next && { name: themeName(next), ...themeRewardDetail(next, rewardProgress(results)) };
   const withoutPoints = entries.filter(([, record]) => !validPointsRecord(record)).length;
   GamesChestProgressBar($('language').value, completed, reward, () => [
     [t('Ukończone partie'), completed],
@@ -365,7 +366,7 @@ function renderShell() {
   for (const info of $('options').querySelectorAll('.setting-info')) {
     info.setAttribute('aria-label', t('Informacje o ustawieniu') + ': ' + info.parentElement.querySelector('label [data-t]').textContent);
   }
-  updateThemeTrigger(t(themes[theme]), t('Motyw'));
+  updateThemeTrigger(themeName(theme), t('Motyw'));
   const full = $('game-area').classList.contains('game-fullscreen');
   const fullscreenLabel = t(full ? 'Wyjdź z pełnego ekranu' : 'Pełny ekran');
   $('fullscreen').setAttribute('aria-pressed', String(full));
@@ -381,7 +382,7 @@ function openGallery() {
   const available = id => !Object.hasOwn(themeRewards, id) || earned.includes(id);
   GamesChestThemeGallery.open($('theme-gallery'), {
     entries: Object.keys(themes).map(id => ({
-      id, label: t(themes[id]), available: available(id),
+      id, label: themeName(id), available: available(id),
       reward: Object.hasOwn(themeRewards, id) ? themeRewardDetail(id, progress) : undefined
     })),
     featured: featuredThemes, current: theme, trigger: $('theme'),

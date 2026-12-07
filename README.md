@@ -29,7 +29,7 @@ Wariant z literą K i kierem w suknie jest w `dist/kierki-icon-proposal-v2.png`.
 ## Nagrody za grę
 
 - Ogród odblokowuje się po jednej ukończonej partii, a Plaża po trzech.
-- Pierwsza wygrana daje Tropiki i Pomarańcze.
+- Pierwsza wygrana daje Tropiki i Pomarańczowy gaj.
 - Za ukończenie partii klasycznej, całego cyklu i Rozbójników otrzymujesz Miedź i patynę oraz Nocne niebo. W każdym wariancie możesz grać z Układanką lub bez niej.
 
 Ukończone partie cyklu liczą się do sumy i do pierwszej wygranej. Zaliczenie samego wariantu cyklu wymaga rozegrania wszystkich czterech partii. Ukończenie partii w cyklu nie zalicza samodzielnego wariantu klasycznego. Trening nie wlicza się do nagród.
