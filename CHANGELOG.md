@@ -1,3 +1,7 @@
+# 1.23.1
+
+- Belka najpierw zmniejsza odstępy między ikonami, a dopiero w razie potrzeby otwiera miejsce na przycisk „…”.
+
 # 1.23.0
 
 - Okno „Nowa gra” korzysta ze wspólnego układu, przycisku zamykania i obsługi fokusu.
