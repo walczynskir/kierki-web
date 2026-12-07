@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="./progress-summary.css?v=points-levels-1">
 <link rel="stylesheet" href="./card-backs.css?v=deck-themes-2">
 <link rel="stylesheet" href="./style.css?v=1.23.0">
-<link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=0.12.0">
+<link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=0.12.3">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-button.css?v=0.11.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-toolbar.css?v=0.12.1">
 <script defer src="./shared-victory.js?v=1.17.1"></script>
@@ -40,7 +40,8 @@
 <script src="vendor/games-chest-ui/shared-theme-gallery.js?v=0.10.8"></script>
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-theme-gallery.css?v=0.10.9">
 <link rel="stylesheet" href="vendor/games-chest-ui/contrast-control.css?v=0.10.2">
-<link rel="stylesheet" href="vendor/games-chest-ui/classic-control-borders.css?v=0.12.2">
+<link rel="stylesheet" href="vendor/games-chest-ui/classic-control-borders.css?v=0.12.3">
+<link rel="stylesheet" href="vendor/games-chest-ui/dialog-buttons.css?v=0.12.3">
 </head>
 <body class="gc-theme-scene-page">
 <header class="masthead gc-theme-header">
@@ -138,12 +139,12 @@
       <label class="welcome-opt-out"><input id="welcome-skip" type="checkbox"> <span data-t="Nie wyświetlaj więcej">Nie wyświetlaj więcej</span></label>
       <p id="welcome-save-error" role="status" data-t="Nie udało się zapisać ustawień." hidden></p>
       <div class="actions">
-        <button class="primary" data-t="Zamknij">Zamknij</button>
+        <button class="primary gc-dialog-button" data-t="Zamknij">Zamknij</button>
       </div>
     </form>
   </dialog>
   <dialog id="help" aria-labelledby="help-title">
-    <div class="round help-heading"><h2 id="help-title" data-t="Jak grać">Jak grać</h2><form method="dialog"><button aria-label="Zamknij" autofocus>×</button></form></div>
+    <div class="round help-heading"><h2 id="help-title" data-t="Jak grać">Jak grać</h2><form method="dialog"><button aria-label="Zamknij" autofocus class="gc-dialog-button gc-dialog-close">×</button></form></div>
     <section aria-labelledby="help-play-title">
       <h3 id="help-play-title" data-t="Rozgrywka">Rozgrywka</h3>
       <p data-t="Pomoc Kierek lewy"></p>
@@ -189,7 +190,7 @@
 <dialog id="progress-dialog" class="progress-summary" aria-labelledby="progress-title" translate="no">
   <div class="progress-heading">
     <h2 id="progress-title">Moje postępy</h2>
-    <form method="dialog"><button id="progress-close" class="progress-summary-close" aria-label="Zamknij" autofocus>×</button></form>
+    <form method="dialog"><button id="progress-close" class="progress-summary-close gc-dialog-button gc-dialog-close" aria-label="Zamknij" autofocus>×</button></form>
   </div>
   <dl id="progress-metrics"></dl>
   <p id="progress-reward-detail" hidden></p>
@@ -202,13 +203,13 @@
 <dialog id="options" class="shared-settings" aria-labelledby="options-title" aria-describedby="options-note">
   <form method="dialog" class="settings-shell">
     <header class="settings-header">
-      <div class="settings-heading"><h2 id="options-title" data-t="Ustawienia">Ustawienia</h2><button aria-label="Zamknij" autofocus>×</button></div>
+      <div class="settings-heading"><h2 id="options-title" data-t="Ustawienia">Ustawienia</h2><button aria-label="Zamknij" autofocus class="gc-dialog-button gc-dialog-close">×</button></div>
       <p id="options-note" class="settings-summary" data-t="Zmiany zapisują się automatycznie.">Zmiany zapisują się automatycznie.</p>
     </header>
     <div class="settings-body">
       <div id="settings-save-error" class="settings-save-error" role="alert" hidden>
         <p data-t="Nie udało się zapisać ustawień.">Nie udało się zapisać ustawień.</p>
-        <button id="settings-save-retry" type="button" data-t="Spróbuj ponownie">Spróbuj ponownie</button>
+        <button id="settings-save-retry" type="button" data-t="Spróbuj ponownie" class="gc-dialog-button">Spróbuj ponownie</button>
       </div>
       <fieldset class="settings-section">
         <legend data-t="Komputer">Komputer</legend>
@@ -216,7 +217,7 @@
           <div class="setting-row difficulty-row">
             <label for="difficulty"><span class="setting-caption"><span data-t="Poziom trudności">Poziom trudności</span><small data-t="Od następnej partii" class="setting-timing">Od następnej partii</small></span></label>
             <select id="difficulty"><option value="easy" data-t="Łatwy">Łatwy</option><option value="medium" data-t="Średni">Średni</option><option value="hard" data-t="Trudny">Trudny</option></select>
-            <button type="button" class="setting-info" aria-expanded="false" aria-controls="difficulty-note">ⓘ</button>
+            <button type="button" class="setting-info gc-dialog-button" aria-expanded="false" aria-controls="difficulty-note">ⓘ</button>
           </div>
           <p id="difficulty-note" class="setting-description" data-t="Opis poziomów z trudnym" hidden></p>
         </div>
@@ -228,7 +229,7 @@
               <option value="normal" data-t="Normalne" selected>Normalne</option>
               <option value="slow" data-t="Wolne">Wolne</option>
             </select>
-            <button type="button" class="setting-info" aria-expanded="false" aria-controls="play-pace-note">ⓘ</button>
+            <button type="button" class="setting-info gc-dialog-button" aria-expanded="false" aria-controls="play-pace-note">ⓘ</button>
           </div>
           <p id="play-pace-note" class="setting-description" data-t="Opis tempa gry" hidden></p>
         </div>
@@ -238,48 +239,48 @@
         <div class="setting-item">
           <div class="setting-row">
             <label><input id="show-history" type="checkbox"><span class="setting-caption"><span data-t="Cofnij i Przywróć">Cofnij i Przywróć</span><small data-t="Działa od razu" class="setting-timing">Działa od razu</small></span></label>
-            <button type="button" class="setting-info" aria-expanded="false" aria-controls="show-history-note">ⓘ</button>
+            <button type="button" class="setting-info gc-dialog-button" aria-expanded="false" aria-controls="show-history-note">ⓘ</button>
           </div>
           <p id="show-history-note" class="setting-description" data-t="Cofnij ostatnie zagranie" hidden>Cofnij ostatnie zagranie razem z odpowiedziami komputerów lub przywróć cofnięty ruch.</p>
         </div>
         <div class="setting-item">
           <div class="setting-row">
             <label><input id="show-scores" type="checkbox"><span class="setting-caption"><span data-t="Pokaż punkty za lewę">Pokaż punkty za lewę</span><small data-t="Działa od razu" class="setting-timing">Działa od razu</small></span></label>
-            <button type="button" class="setting-info" aria-expanded="false" aria-controls="show-scores-note">ⓘ</button>
+            <button type="button" class="setting-info gc-dialog-button" aria-expanded="false" aria-controls="show-scores-note">ⓘ</button>
           </div>
           <p id="show-scores-note" class="setting-description" data-t="Opis punktacji" hidden>Pokazuje na stole punkty za właśnie zakończoną lewę.</p>
         </div>
         <div class="setting-item">
           <div class="setting-row">
             <label><input id="lift-playable" type="checkbox"><span class="setting-caption"><span data-t="Wysuwaj dostępne karty">Wysuwaj dostępne karty</span><small data-t="Działa od razu" class="setting-timing">Działa od razu</small></span></label>
-            <button type="button" class="setting-info" aria-expanded="false" aria-controls="lift-playable-note">ⓘ</button>
+            <button type="button" class="setting-info gc-dialog-button" aria-expanded="false" aria-controls="lift-playable-note">ⓘ</button>
           </div>
           <p id="lift-playable-note" class="setting-description" data-t="Opis wysuwania kart" hidden></p>
         </div>
         <div class="setting-item">
           <div class="setting-row">
             <label><input id="auto-puzzle-pass" type="checkbox"><span class="setting-caption"><span data-t="Automatyczny pas w Układance">Automatyczny pas w Układance</span><small data-t="Działa od razu" class="setting-timing">Działa od razu</small></span></label>
-            <button type="button" class="setting-info" aria-expanded="false" aria-controls="auto-puzzle-pass-note">ⓘ</button>
+            <button type="button" class="setting-info gc-dialog-button" aria-expanded="false" aria-controls="auto-puzzle-pass-note">ⓘ</button>
           </div>
           <p id="auto-puzzle-pass-note" class="setting-description" data-t="Pomoc Kierek pas automatyczny" hidden></p>
         </div>
         <div class="setting-item">
           <div class="setting-row">
             <label><input id="show-trick-history" type="checkbox"><span class="setting-caption"><span data-t="Historia lew i ruchów">Historia lew i ruchów</span><small data-t="Działa od razu" class="setting-timing">Działa od razu</small></span></label>
-            <button type="button" class="setting-info" aria-expanded="false" aria-controls="trick-history-note">ⓘ</button>
+            <button type="button" class="setting-info gc-dialog-button" aria-expanded="false" aria-controls="trick-history-note">ⓘ</button>
           </div>
           <p id="trick-history-note" class="setting-description" data-t="Opis historii ruchów" hidden></p>
         </div>
       </fieldset>
       <section class="settings-section">
-        <button id="open-welcome" type="button" data-t="Wprowadzenie do Kierek">Wprowadzenie do Kierek</button>
+        <button id="open-welcome" type="button" data-t="Wprowadzenie do Kierek" class="gc-dialog-button">Wprowadzenie do Kierek</button>
       </section>
       <section class="settings-section" aria-labelledby="preferences-file-heading">
         <h3 id="preferences-file-heading"></h3>
         <p id="preferences-file-scope" class="settings-file-scope" data-t="Zakres kopii Kierek"></p>
         <div class="settings-backup-actions">
-          <button id="export-preferences" type="button"></button>
-          <button id="import-preferences" type="button"></button>
+          <button id="export-preferences" type="button" class="gc-dialog-button"></button>
+          <button id="import-preferences" type="button" class="gc-dialog-button"></button>
         </div>
         <input id="preferences-file" type="file" accept=".json,application/json" hidden>
         <p id="preferences-status" role="status"></p>
@@ -293,8 +294,8 @@
       <p id="progress-import-stats"></p>
       <p id="progress-import-error" role="alert" hidden></p>
       <div class="settings-backup-actions">
-        <button value="cancel" id="cancel-progress" autofocus></button>
-        <button type="button" id="restore-progress" class="primary"></button>
+        <button value="cancel" id="cancel-progress" autofocus class="gc-dialog-button"></button>
+        <button type="button" id="restore-progress" class="primary gc-dialog-button"></button>
       </div>
     </form>
   </dialog>
@@ -355,7 +356,7 @@
 <dialog id="game-picker" aria-labelledby="game-picker-title" translate="no">
   <div class="game-picker-header">
     <h2 id="game-picker-title">Inne gry</h2>
-    <form method="dialog"><button id="game-picker-close" type="submit" aria-label="Zamknij" autofocus>×</button></form>
+    <form method="dialog"><button id="game-picker-close" type="submit" aria-label="Zamknij" autofocus class="gc-dialog-button gc-dialog-close">×</button></form>
   </div>
   <ul id="game-picker-list" aria-labelledby="game-picker-title"></ul>
   <a class="all-games game-picker-link" href="https://games-chest.com/">Wszystkie gry</a>
@@ -374,7 +375,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="./credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.23.2</span>
+    <span id="footer-version" translate="no">v1.23.3</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
