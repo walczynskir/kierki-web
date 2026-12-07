@@ -57,15 +57,7 @@ const featuredThemes = ['sage', 'porcelain', 'ink', 'ukraine'];
 const paletteOf = id => ({
   sage: 'classic', herbal: 'sage', garden: 'sage', navy: 'night-sky', 'orange-grove': 'tangerine'
 })[id] ?? id;
-const previewPalettes = new Map();
-try {
-  for (const rule of $('theme-palettes').sheet.cssRules) {
-    const id = rule.selectorText?.match(/^:root\[data-theme="([a-z-]+)"\]$/)?.[1];
-    if (id) previewPalettes.set(id, rule.style.cssText);
-  }
-} catch {
-  // Theme thumbnails still render when CSS rules are unavailable on file URLs.
-}
+const paletteId = id => ({ sage: 'classic', herbal: 'sage', 'night-sky': 'starry-sky' })[id] ?? id;
 let gameId = newId();
 let started = false;
 let scorecardOpen;
@@ -347,6 +339,7 @@ function renderShell() {
   shellState = state;
   const palette = paletteOf(theme);
   root.dataset.theme = contrast ? 'contrast' : palette;
+  root.dataset.gcPalette = contrast ? 'contrast' : paletteId(theme);
   root.dataset.scenery = contrast ? '' : theme;
   root.classList.toggle('larger', $('large').checked);
   $('contrast').setAttribute('aria-pressed', String(contrast));
@@ -396,7 +389,7 @@ function openGallery() {
       preview.className = 'theme-preview';
       preview.dataset.scenery = id;
       preview.dataset.theme = paletteOf(id);
-      preview.style.cssText = previewPalettes.get(paletteOf(id)) ?? '';
+      preview.dataset.gcPalette = paletteId(id);
       for (const [index, card] of [51, 23, 30, 43].entries()) {
         const sample = face(document.createElement('span'), card);
         sample.dataset.position = ['south', 'west', 'north', 'east'][index];

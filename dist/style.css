@@ -489,20 +489,6 @@ dialog p { margin-block: 8px 12px; }
 [data-scenery="orange-grove"] { --scenery-image: url("vendor/games-chest-ui/orange-grove.webp"); }
 [data-scenery="copper"] { --scenery-image: url("vendor/games-chest-ui/copper-table.webp"); }
 [data-scenery="night-sky"] { --scenery-image: url("vendor/games-chest-ui/starry-sky.webp"); }
-:root[data-theme="tropics"] {
-  --palette-bg: #e4edf0;
-  --palette-paper: #f3f4eb;
-  --palette-ink: #152f42;
-  --palette-line: #9eb6bf;
-  --palette-primary-bg: #184e77;
-}
-:root[data-theme="beach"] {
-  --palette-bg: #ebddc5;
-  --palette-paper: #f7f2e7;
-  --palette-ink: #12363f;
-  --palette-line: #9eaeb0;
-  --palette-primary-bg: #07586a;
-}
 @media (orientation: portrait) {
   [data-scenery="copper"] { --scenery-image: url("vendor/games-chest-ui/copper-portrait.webp"); }
   [data-scenery="night-sky"] { --scenery-image: url("vendor/games-chest-ui/andromeda-portrait.webp"); }
