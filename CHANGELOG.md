@@ -1,3 +1,7 @@
+# 1.21.9
+
+- Pasek „Moje postępy” ma taki sam promień narożników jak kontrolki aktywnego motywu.
+
 # 1.21.8
 
 - Nagłówek i pasek „Moje postępy” w Klasycznym mają jasnozielone tło. Kolory paska pochodzą ze wspólnej palety.
