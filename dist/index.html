@@ -21,13 +21,15 @@
 <link rel="stylesheet" href="./progress-bar.css?v=1.21.8">
 <link rel="stylesheet" href="./progress-summary.css?v=points-levels-1">
 <link rel="stylesheet" href="./card-backs.css?v=deck-themes-2">
-<link rel="stylesheet" href="./style.css?v=1.22.0">
+<link rel="stylesheet" href="./style.css?v=1.23.0">
+<link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=0.12.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-button.css?v=0.11.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-toolbar.css?v=0.11.0">
 <script defer src="./shared-victory.js?v=1.17.1"></script>
 <script defer src="vendor/games-chest-ui/new-game-button.js?v=0.11.0"></script>
 <script defer src="vendor/games-chest-ui/game-toolbar.js?v=0.11.0"></script>
-<script type="module" src="./app.js?v=1.22.0"></script>
+<script defer src="vendor/games-chest-ui/new-game-dialog.js?v=0.12.0"></script>
+<script type="module" src="./app.js?v=1.23.0"></script>
 <link rel="stylesheet" href="shared-footer.css?v=safari-install-guide-1">
 <script defer src="shared-footer.js?v=resume-game-1"></script>
 <script defer src="./game-update.js?v=2"></script>
@@ -296,10 +298,11 @@
     </form>
   </dialog>
 </dialog>
-<dialog id="restart" aria-labelledby="restart-title">
-  <form id="new-game-form">
-    <h2 id="restart-title" data-t="Nowa gra">Nowa gra</h2>
-    <div id="variant-picker">
+<dialog id="restart" aria-labelledby="restart-title" class="gc-new-game-dialog">
+  <form id="new-game-form" class="gc-new-game-dialog__layout">
+    <header class="gc-new-game-dialog__header"><h2 id="restart-title" data-t="Nowa gra">Nowa gra</h2></header>
+    <div class="gc-new-game-dialog__body">
+      <div id="variant-picker">
     <div class="new-game-types" role="tablist" aria-labelledby="restart-title">
       <button type="button" id="choose-full-match" role="tab" aria-controls="full-match-options" aria-selected="true" data-t="Pełna partia">Pełna partia</button>
       <button type="button" id="choose-single-contract" role="tab" aria-controls="single-contract-options" aria-selected="false" tabindex="-1" data-t="Trening">Trening</button>
@@ -342,9 +345,10 @@
       </div>
     </div>
     </div>
-    <p id="restart-warning" data-t="Rozpoczęcie nowej gry przerywa bieżącą rozgrywkę." hidden>Rozpoczęcie nowej gry przerywa bieżącą rozgrywkę.</p>
+    <p id="restart-warning" data-gc-dialog-description data-t="Rozpoczęcie nowej gry przerywa bieżącą rozgrywkę." hidden>Rozpoczęcie nowej gry przerywa bieżącą rozgrywkę.</p>
     <p id="training-save-error" role="alert" data-t="Nie udało się przełączyć rozgrywki." hidden></p>
-    <div class="actions"><button type="button" id="cancel-new-game" data-t="Anuluj">Anuluj</button><button type="submit" class="primary" data-t="Rozpocznij">Rozpocznij</button></div>
+    </div>
+    <div class="gc-new-game-dialog__footer"><div class="gc-new-game-dialog__actions"><button type="button" data-gc-dialog-cancel>Anuluj</button><button type="submit" class="primary" data-t="Rozpocznij">Rozpocznij</button></div></div>
   </form>
 </dialog>
 <dialog id="game-picker" aria-labelledby="game-picker-title" translate="no">
@@ -369,7 +373,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="./credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.22.0</span>
+    <span id="footer-version" translate="no">v1.23.0</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>

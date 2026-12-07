@@ -1183,7 +1183,7 @@ const updateNewGame = GamesChestNewGame.mount($('new-game-controls'), {
   onOptions: opener => openNewGameDialog(opener, true)
 });
 const refreshToolbar = GamesChestToolbar.mount(document.querySelector('.game-toolbar'));
-let newGameOpener;
+const showNewGameDialog = GamesChestNewGameDialog.mount(newGameDialog);
 const variantTabs = [$('choose-full-match'), $('choose-single-contract')];
 const trainingDealerSelect = $('training-dealer');
 let automaticTrainingDealer;
@@ -1249,13 +1249,9 @@ function openNewGameDialog(opener, chooseVariant) {
   $('restart-warning').hidden = !confirm;
   $('training-save-error').hidden = confirm || chooseVariant;
   clearTimeout(timer);
-  newGameOpener = opener;
-  newGameDialog.returnValue = '';
-  newGameDialog.showModal();
-  (chooseVariant ? variantTabs[Number(practice)] : $('cancel-new-game')).focus();
+  showNewGameDialog({ opener, initialFocus: chooseVariant ? variantTabs[Number(practice)] : undefined });
 }
 
-$('cancel-new-game').onclick = () => newGameDialog.close();
 $('new-game-form').onsubmit = event => {
   event.preventDefault();
   const group = $('single-contract-options').hidden ? 'full-variant' : 'single-variant';
@@ -1282,7 +1278,6 @@ function startSelectedGame(selection, dealer) {
 }
 newGameDialog.addEventListener('close', () => {
   if (newGameDialog.returnValue !== 'start') render();
-  newGameOpener?.focus({ preventScroll: true });
 });
 
 $('trick-history').addEventListener('toggle', event => {

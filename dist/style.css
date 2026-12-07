@@ -270,8 +270,6 @@ dialog p { margin-block: 8px 12px; }
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-#new-game-form { display: grid; gap: 8px; }
-#restart { max-block-size: calc(100dvh - 24px); }
 .new-game-types, .variant-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -369,7 +367,6 @@ dialog p { margin-block: 8px 12px; }
 .variant-option span { overflow-wrap: anywhere; }
 #new-game-form p { margin: 0; }
 #restart-warning { font-size: .9em; color: var(--muted); }
-#new-game-form .actions { justify-content: flex-end; }
 .difficulty-row select, #training-dealer {
   min-height: 44px;
   max-width: 40%;
