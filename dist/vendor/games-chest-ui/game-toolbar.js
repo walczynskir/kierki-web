@@ -6,6 +6,13 @@
     ar: 'المزيد من الخيارات', hi: 'और विकल्प', 'zh-Hans': '更多选项'
   };
 
+  function focus(button) {
+    const target = button.hasAttribute('data-gc-folded')
+      ? button.closest('.gc-game-toolbar')?.querySelector('.gc-toolbar-more')
+      : button;
+    target?.focus({ preventScroll: true });
+  }
+
   function mount(toolbar) {
     const doc = toolbar.ownerDocument;
     const tools = toolbar.querySelector('.game-tools');
@@ -83,17 +90,18 @@
       more.setAttribute('aria-label', labels[lang] ?? labels.en);
       more.title = more.getAttribute('aria-label');
       const focus = doc.activeElement;
-      const visible = [...buttons.values()].filter(button => !button.hidden);
+      const visible = [...buttons.values()].filter(button => button.parentElement === tools && !button.hidden);
       const foldable = [...options.keys()].filter(button => !button.hidden);
       for (const button of [newGame, ...visible]) button.setAttribute('data-compact', '');
 
       const style = getComputedStyle(toolbar);
+      const stacked = style.flexDirection.startsWith('column');
       const capacity = toolbar.clientWidth - parseFloat(style.paddingInlineStart) - parseFloat(style.paddingInlineEnd);
       const target = parseFloat(style.getPropertyValue('--gc-toolbar-target'));
       const toolsGap = gap(getComputedStyle(tools));
       const primary = widths(newGame);
       const needed = count => primary + (count ? gap(style) + (target + toolsGap) * count - toolsGap : 0);
-      let move = needed(visible.length) <= capacity ? 0 : Math.min(2, foldable.length);
+      let move = stacked || needed(visible.length) <= capacity ? 0 : Math.min(2, foldable.length);
       while (move && move < foldable.length && needed(visible.length - move + 1) > capacity) move++;
       const folded = new Set(foldable.slice(0, move));
 
@@ -111,6 +119,7 @@
       } else if (focus === more && !move) {
         foldable[0]?.focus({ preventScroll: true });
       }
+      if (stacked) return;
 
       for (const group of expansions) {
         const shown = group.filter(button => button && !button.hidden && !folded.has(button));
@@ -134,5 +143,5 @@
     return refresh;
   }
 
-  globalThis.GamesChestToolbar = Object.freeze({ mount });
+  globalThis.GamesChestToolbar = Object.freeze({ mount, focus });
 })();

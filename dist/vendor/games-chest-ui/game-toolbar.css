@@ -2,14 +2,25 @@
   --gc-toolbar-target: 44px;
   --gc-toolbar-radius: var(--palette-control-radius, var(--control-radius, 12px));
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .gc-game-toolbar > .game-tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
   flex: none;
   flex-wrap: nowrap;
 }
 
 .gc-game-toolbar > .game-tools > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35em;
   box-sizing: border-box;
   flex: none;
   min-inline-size: var(--gc-toolbar-target);
@@ -27,7 +38,7 @@
 
 .gc-game-toolbar > .game-tools > button[data-compact] [data-gc-toolbar-label],
 .gc-game-toolbar > .game-tools > button:not([data-compact]) [data-gc-toolbar-icon],
-.gc-game-toolbar > .game-tools > [data-gc-folded] {
+.gc-game-toolbar > .game-tools > :is([data-gc-folded], [hidden]) {
   display: none !important;
 }
 

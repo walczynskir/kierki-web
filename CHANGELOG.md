@@ -1,3 +1,7 @@
+# 1.22.0
+
+- Wspólna belka dopasowuje przyciski i przenosi akcje do menu „Więcej opcji” przy braku miejsca.
+
 # 1.21.15
 
 - Przy małej szerokości przycisku motywu próbka koloru przesuwa się nad nazwę, która zachowuje rozmiar tekstu.

@@ -3,9 +3,9 @@
     const makeButton = (id, className, action) => {
       const button = container.ownerDocument.createElement('button');
       button.type = 'button';
-      button.id = id;
+      if (id) button.id = id;
       button.className = className;
-      button.addEventListener('click', () => action(button));
+      if (action) button.addEventListener('click', () => action(button));
       return button;
     };
 
@@ -21,7 +21,7 @@
 
     container.classList.add('gc-new-game');
     container.replaceChildren(start);
-    const options = onOptions && makeButton(optionsId, 'gc-new-game__options', onOptions);
+    const options = (optionsId || onOptions) && makeButton(optionsId, 'gc-new-game__options', onOptions);
     if (options) {
       options.setAttribute('aria-haspopup', 'dialog');
       options.setAttribute('aria-controls', dialog.id);
