@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <script defer src="./pwa.js"></script>
 <link rel="icon" type="image/png" sizes="192x192" href="./kierki-icon-proposal-v2.png">
-<link id="theme-palettes" rel="stylesheet" href="vendor/games-chest-ui/shared-palettes.css?v=0.12.2">
+<link id="theme-palettes" rel="stylesheet" href="vendor/games-chest-ui/shared-palettes.css?v=0.13.10">
 <link rel="stylesheet" href="./shared-game.css">
 <link rel="stylesheet" href="./shared-victory.css?v=1.17.1">
 <link rel="stylesheet" href="./games-chest-menu.css?v=1.16.1">
@@ -42,6 +42,7 @@
 <link rel="stylesheet" href="vendor/games-chest-ui/contrast-control.css?v=0.10.2">
 <link rel="stylesheet" href="vendor/games-chest-ui/classic-control-borders.css?v=0.12.3">
 <link rel="stylesheet" href="vendor/games-chest-ui/dialog-buttons.css?v=0.12.3">
+<link rel="stylesheet" href="vendor/games-chest-ui/game-panel.css?v=0.13.10">
 </head>
 <body class="gc-theme-scene-page">
 <header class="masthead gc-theme-header">
@@ -70,7 +71,7 @@
       <button id="open-options" data-gc-action="settings" type="button" class="shared-settings-button" aria-label="Ustawienia" title="Ustawienia" aria-haspopup="dialog" aria-controls="options"><span data-gc-toolbar-label data-t="Ustawienia">Ustawienia</span></button>
     </div>
   </div>
-  <section class="game gc-theme-scene-shell" aria-label="Rozgrywka">
+  <section class="game gc-theme-scene-shell" data-gc-game-panel aria-label="Rozgrywka">
     <div class="game-context">
       <div class="round"><h2 id="round"></h2><span id="trump"></span></div>
       <p id="dealer"></p>
@@ -78,7 +79,7 @@
       <p id="status" role="status"></p>
     </div>
     <div class="table-wrap">
-      <div id="table" class="table gc-theme-table gc-theme-scene-table" dir="ltr" aria-label="Stół">
+      <div id="table" class="table gc-theme-table gc-theme-scene-table" data-gc-game-panel dir="ltr" aria-label="Stół">
         <div class="table-felt gc-theme-panel gc-theme-felt" aria-hidden="true"></div>
       </div>
       <button id="next-trick" type="button" class="table-next" hidden><span class="table-cue"></span></button>
@@ -375,7 +376,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="./credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.23.12</span>
+    <span id="footer-version" translate="no">v1.23.13</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
