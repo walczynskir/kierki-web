@@ -358,6 +358,8 @@ function renderShell() {
     document.querySelector(selector).setAttribute('aria-label', t(label));
   }
   for (const element of document.querySelectorAll('[data-t]')) element.textContent = t(element.dataset.t);
+  const contractCount = $('single-contract-options').querySelectorAll('input[name="single-variant"]').length;
+  $('training-contract-count').textContent = `(${new Intl.NumberFormat(language).format(contractCount)})`;
   $('help-contracts').replaceChildren(...Object.values(trainingContracts).map(([name, rule]) => {
     const item = document.createElement('li');
     const title = document.createElement('strong');

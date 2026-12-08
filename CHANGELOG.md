@@ -1,3 +1,7 @@
+# 1.23.19
+
+- Zakładka „Trening” pokazuje liczbę wariantów. Wszystkie są dostępne przez przewijanie treści wspólnego okna „Nowa gra”.
+
 # 1.23.14
 
 ## 1.23.16

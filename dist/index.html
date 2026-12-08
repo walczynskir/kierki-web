@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="./progress-bar.css?v=1.21.8">
 <link rel="stylesheet" href="./progress-summary.css?v=points-levels-1">
 <link rel="stylesheet" href="./card-backs.css?v=deck-themes-2">
-<link rel="stylesheet" href="./style.css?v=1.23.18">
+<link rel="stylesheet" href="./style.css?v=1.23.19">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=0.13.6">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-button.css?v=0.13.8">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-toolbar.css?v=0.12.1">
@@ -29,7 +29,7 @@
 <script defer src="vendor/games-chest-ui/new-game-button.js?v=0.11.0"></script>
 <script defer src="vendor/games-chest-ui/game-toolbar.js?v=0.12.1"></script>
 <script defer src="vendor/games-chest-ui/new-game-dialog.js?v=0.13.5"></script>
-<script type="module" src="./app.js?v=1.23.17"></script>
+<script type="module" src="./app.js?v=1.23.19"></script>
 <link rel="stylesheet" href="shared-footer.css?v=safari-install-guide-1">
 <script defer src="shared-footer.js?v=resume-game-1"></script>
 <link rel="stylesheet" href="vendor/games-chest-ui/game-update.css">
@@ -312,9 +312,8 @@
       <div id="variant-picker">
     <div class="new-game-types" role="tablist" aria-labelledby="restart-title">
       <button type="button" id="choose-full-match" role="tab" aria-controls="full-match-options" aria-selected="true" data-t="Pełna partia">Pełna partia</button>
-      <button type="button" id="choose-single-contract" role="tab" aria-controls="single-contract-options" aria-selected="false" tabindex="-1" data-t="Trening">Trening</button>
+      <button type="button" id="choose-single-contract" role="tab" aria-controls="single-contract-options" aria-selected="false" tabindex="-1"><span data-t="Trening">Trening</span> <bdi id="training-contract-count"></bdi></button>
     </div>
-    <div class="variant-panels">
       <div id="full-match-options" class="variant-options" role="tabpanel" aria-labelledby="choose-full-match">
         <fieldset class="variant-family"><legend data-t="Klasyczna">Klasyczna</legend><div class="variant-pair">
           <label class="variant-option"><input name="full-variant" type="radio" value="classic-with"><span data-t="Z układanką">Z układanką</span></label>
@@ -351,7 +350,6 @@
         <p id="single-contract-note" data-t="Opis pojedynczego kontraktu">Jedno rozdanie treningowe. Wynik nie wlicza się do statystyk.</p>
       </div>
     </div>
-    </div>
     <p id="restart-warning" data-gc-dialog-description data-t="Rozpoczęcie nowej gry przerywa bieżącą rozgrywkę." hidden>Rozpoczęcie nowej gry przerywa bieżącą rozgrywkę.</p>
     <p id="training-save-error" role="alert" data-t="Nie udało się przełączyć rozgrywki." hidden></p>
     </div>
@@ -380,7 +378,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="./credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.23.18</span>
+    <span id="footer-version" translate="no">v1.23.19</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
