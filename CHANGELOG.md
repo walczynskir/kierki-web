@@ -1,3 +1,7 @@
+## 1.23.20
+
+- Wzmocniono obramowania pól i przycisków w motywie Mandarynka.
+
 # 1.23.19
 
 - Zakładka „Trening” pokazuje liczbę wariantów. Wszystkie są dostępne przez przewijanie treści wspólnego okna „Nowa gra”.
