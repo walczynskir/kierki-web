@@ -6,7 +6,7 @@
     "game": "kierki-web",
     "site": "dist",
     "output": "dist/vendor/games-chest-ui",
-    "modules": "theme-gallery,contrast-control,game-toolbar,new-game-dialog,game-panel,game-header,pwa,welcome"
+    "modules": "theme-gallery,contrast-control,game-toolbar,new-game-dialog,game-panel,game-header,pwa,welcome,scorecard"
   },
   "scripts": {
     "test": "node --test",
@@ -16,7 +16,7 @@
     "check:ui-latest": "node node_modules/@games-chest/ui/bin/game-ui.mjs latest"
   },
   "devDependencies": {
-    "@games-chest/ui": "github:walczynskir/games-chest-ui#1a445864030aa478bbda604eee5dd1f4e66d4e2b",
+    "@games-chest/ui": "github:walczynskir/games-chest-ui#1e77d0d72567a75a8afa36d35528771052ea981e",
     "playwright": "1.58.2"
   }
 }

@@ -894,7 +894,7 @@ footer .games-chest-menu .recent-games-icons a { background: var(--paper); color
 :root[data-theme="contrast"] .puzzle-player.current { border-color: #fff; }
 @media (max-width: 420px) {
   #scorecard table { table-layout: fixed; font-size: .72rem; }
-  #scorecard :is(th, td) { padding-inline: 2px; overflow-wrap: anywhere; }
+  #scorecard table:not(.gc-scorecard) :is(th, td) { padding-inline: 2px; overflow-wrap: anywhere; }
 }
 
 :root:has(.game-fullscreen),
@@ -1050,7 +1050,6 @@ body:has(.game-fullscreen) { overflow: hidden; }
   #scorecard > table thead th:first-child { width: 32%; }
 }
 #scores tr { cursor: pointer; }
-.score-history-selected { background: var(--wash); font-weight: 750; }
 #deal-score-history {
   border-top: 1px solid var(--line);
   margin: 8px 0;
@@ -1062,9 +1061,8 @@ body:has(.game-fullscreen) { overflow: hidden; }
   cursor: pointer;
   font-weight: 700;
 }
-#deal-score-history table { table-layout: fixed; }
-#deal-score-history :is(th, td) { overflow-wrap: anywhere; }
-#deal-score-history th:first-child { width: 34%; }
+#deal-scores-table { --gc-scorecard-category-width: 34%; }
+#deal-scores-table [data-scorecard-highlight] { font-weight: 750; }
 #player-name-form { display: grid; gap: 8px; }
 #player-name-input {
   width: 100%;

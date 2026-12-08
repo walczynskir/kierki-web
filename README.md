@@ -41,3 +41,5 @@ Gotowa gra w `dist/` zawiera galerię, palety i ilustracje z pakietu `@games-che
 Ten sam pakiet dostarcza `game-toolbar` i `new-game-button`. Belka dopasowuje etykiety do miejsca i przenosi akcje do „Więcej opcji”. Kierki obsługują akcje przycisków, widoczność Cofnij i Przywróć oraz wybór wariantu w oknie „Nowa gra”.
 
 Wprowadzenie zachowuje treść Kierek i korzysta ze wspólnego wyglądu okna oraz przycisku × z modułu `welcome`. Można je ponownie otworzyć w Ustawieniach.
+
+„Punkty za rozdania” pod punktacją korzystają z modułu `scorecard` biblioteki UI. Kliknięcie nazwy gracza rozwija tabelę i wyróżnia jego kolumnę.

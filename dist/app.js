@@ -1,3 +1,4 @@
+import { mountScorecard } from './vendor/games-chest-ui/scorecard.js';
 import { createAvatarEditor } from './shared-player-editor.js?v=3';
 import { pointsRecord, completionOutcome, validPointsRecord, summarizePoints, completedMatchWeight, cyclePartRecords } from './points-statistics.js?v=variant-rewards-1';
 import { earnedThemes, previousThemeRewards, rewardProgress, themeRewards } from './theme-rewards.js?v=1.20.0';
@@ -1130,6 +1131,8 @@ function startNextCyclePart() {
   $('hand').querySelector('button:enabled')?.focus({ preventScroll: true });
 }
 
+const dealScoresTable = $('deal-scores-table');
+const dealScorecard = mountScorecard(dealScoresTable);
 $('deal-score-history').addEventListener('toggle', renderScoreHistory);
 
 function renderScoreHistory() {
@@ -1141,32 +1144,29 @@ function renderScoreHistory() {
 
   const deals = [...(match.dealHistory ?? [])];
   if (game.phase === 'done') deals.push({ number: match.number, mode: game.mode, points: game.points });
-  const table = $('deal-scores-table');
-  table.hidden = deals.length === 0;
+  dealScoresTable.hidden = deals.length === 0;
   $('deal-scores-empty').hidden = deals.length > 0;
-  const headings = table.tHead.rows[0].cells;
-  for (const [player] of seatNames.entries()) {
-    headings[player + 1].textContent = playerName(player);
-    headings[player + 1].classList.toggle('score-history-selected', player === scoreHistoryPlayer);
-  }
-  table.tBodies[0].replaceChildren(...deals.map(deal => {
-    const row = document.createElement('tr');
-    const title = document.createElement('th');
-    title.scope = 'row';
-    title.textContent = deal.number + ' · ' + t(dealTitle(deal.mode));
-    row.append(title);
-    // Older sessions stored completed tricks with their signed points.
-    const points = deal.points ?? (deal.tricks ?? []).reduce((totals, trick) => {
-      totals[trick.taker] += trick.points;
-      return totals;
-    }, [0, 0, 0, 0]);
-    for (const [player, score] of points.entries()) {
-      const cell = row.insertCell();
-      cell.classList.toggle('score-history-selected', player === scoreHistoryPlayer);
-      cell.textContent = score > 0 ? '+' + score : score;
-    }
-    return row;
-  }));
+  dealScorecard.configure({
+    categoryLabel: t('Rozdanie'),
+    columns: seatNames.map((_, player) => ({
+      label: playerName(player),
+      highlight: player === scoreHistoryPlayer
+    })),
+    categories: deals.map(deal => ({
+      id: deal.number,
+      label: deal.number + ' · ' + t(dealTitle(deal.mode))
+    }))
+  });
+  dealScorecard.update({
+    categories: deals.map(deal => {
+      // Older sessions stored completed tricks with their signed points.
+      const points = deal.points ?? (deal.tricks ?? []).reduce((totals, trick) => {
+        totals[trick.taker] += trick.points;
+        return totals;
+      }, [0, 0, 0, 0]);
+      return { id: deal.number, cells: points.map(score => ({ text: signedScore(score) })) };
+    })
+  });
 }
 
 function restartTraining() {

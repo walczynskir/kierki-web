@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="./progress-bar.css?v=1.21.8">
 <link rel="stylesheet" href="./progress-summary.css?v=points-levels-1">
 <link rel="stylesheet" href="./card-backs.css?v=deck-themes-2">
-<link rel="stylesheet" href="./style.css?v=1.23.16">
+<link rel="stylesheet" href="./style.css?v=1.23.17">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=0.13.6">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-button.css?v=0.13.8">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-toolbar.css?v=0.12.1">
@@ -29,7 +29,7 @@
 <script defer src="vendor/games-chest-ui/new-game-button.js?v=0.11.0"></script>
 <script defer src="vendor/games-chest-ui/game-toolbar.js?v=0.12.1"></script>
 <script defer src="vendor/games-chest-ui/new-game-dialog.js?v=0.13.5"></script>
-<script type="module" src="./app.js?v=1.23.16"></script>
+<script type="module" src="./app.js?v=1.23.17"></script>
 <link rel="stylesheet" href="shared-footer.css?v=safari-install-guide-1">
 <script defer src="shared-footer.js?v=resume-game-1"></script>
 <link rel="stylesheet" href="vendor/games-chest-ui/game-update.css">
@@ -44,6 +44,7 @@
 <link rel="stylesheet" href="vendor/games-chest-ui/classic-control-borders.css?v=0.15.2">
 <link rel="stylesheet" href="vendor/games-chest-ui/dialog-buttons.css?v=0.12.3">
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-welcome.css">
+<link rel="stylesheet" href="vendor/games-chest-ui/scorecard.css">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-panel.css?v=0.13.10">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-header.css?v=0.15.2">
 </head>
@@ -119,10 +120,7 @@
     <details id="deal-score-history">
       <summary id="deal-scores-title" data-t="Punkty za rozdania">Punkty za rozdania</summary>
       <p id="deal-scores-empty" data-t="Brak zakończonych rozdań.">Brak zakończonych rozdań.</p>
-      <table id="deal-scores-table" aria-labelledby="deal-scores-title">
-        <thead><tr><th scope="col" data-t="Rozdanie">Rozdanie</th><th scope="col"></th><th scope="col"></th><th scope="col"></th><th scope="col"></th></tr></thead>
-        <tbody></tbody>
-      </table>
+      <table id="deal-scores-table" aria-labelledby="deal-scores-title" hidden></table>
     </details>
   </details>
   <details class="scorecard" id="trick-history" hidden>
@@ -382,7 +380,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="./credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.23.16</span>
+    <span id="footer-version" translate="no">v1.23.17</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
