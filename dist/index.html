@@ -29,7 +29,7 @@
 <script defer src="vendor/games-chest-ui/new-game-button.js?v=0.11.0"></script>
 <script defer src="vendor/games-chest-ui/game-toolbar.js?v=0.12.1"></script>
 <script defer src="vendor/games-chest-ui/new-game-dialog.js?v=0.13.5"></script>
-<script type="module" src="./app.js?v=1.23.4"></script>
+<script type="module" src="./app.js?v=1.23.14"></script>
 <link rel="stylesheet" href="shared-footer.css?v=safari-install-guide-1">
 <script defer src="shared-footer.js?v=resume-game-1"></script>
 <script defer src="./game-update.js?v=2"></script>
@@ -39,15 +39,16 @@
 <script defer src="https://cloud.umami.is/script.js" data-website-id="a4d24ffd-fa55-44e7-8c3b-dc5a5e42a2f2" data-domains="barbu.games-chest.com" data-tag="kierki" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true"></script>
 <script src="vendor/games-chest-ui/shared-theme-gallery.js?v=0.13.0"></script>
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-theme-gallery.css?v=0.13.0">
-<link rel="stylesheet" href="vendor/games-chest-ui/contrast-control.css?v=0.10.2">
-<link rel="stylesheet" href="vendor/games-chest-ui/classic-control-borders.css?v=0.12.3">
+<link rel="stylesheet" href="vendor/games-chest-ui/contrast-control.css?v=0.15.2">
+<link rel="stylesheet" href="vendor/games-chest-ui/classic-control-borders.css?v=0.15.2">
 <link rel="stylesheet" href="vendor/games-chest-ui/dialog-buttons.css?v=0.12.3">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-panel.css?v=0.13.10">
+<link rel="stylesheet" href="vendor/games-chest-ui/game-header.css?v=0.15.2">
 </head>
 <body class="gc-theme-scene-page">
-<header class="masthead gc-theme-header">
-  <div class="round header-top"><h1><img src="./kierki-icon-proposal-v2.png" width="32" height="32" alt=""><bdi id="game-name" translate="no">Kierki</bdi></h1>
-    <div class="accessibility-controls"><button id="contrast" data-gc-contrast aria-pressed="false">◐ Kontrast</button><label><input id="large" type="checkbox"> A+</label></div>
+<header class="masthead gc-theme-header" data-gc-game-header>
+  <div class="round header-top"><h1 data-gc-header-brand><img src="./kierki-icon-proposal-v2.png" width="32" height="32" alt=""><bdi id="game-name" translate="no">Kierki</bdi></h1>
+    <div class="accessibility-controls"><button id="contrast" data-gc-contrast aria-pressed="false">Kontrast</button><label data-gc-header-text-size><input id="large" type="checkbox"> A+</label></div>
   </div>
   <div class="preferences gc-theme-preferences gc-preference-fields">
     <select id="language" aria-label="Język"><option value="de" lang="de" translate="no">Deutsch</option><option value="en" lang="en" translate="no">English</option><option value="es" lang="es" translate="no">Español</option><option value="fr" lang="fr" translate="no">Français</option><option value="it" lang="it" translate="no">Italiano</option><option value="pl" lang="pl" translate="no">Polski</option><option value="uk" lang="uk" translate="no">Українська</option><option value="ar" lang="ar" translate="no">العربية</option><option value="hi" lang="hi" translate="no">हिन्दी</option><option value="zh-Hans" lang="zh-Hans" translate="no">简体中文</option></select>
@@ -376,7 +377,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="./credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.23.13</span>
+    <span id="footer-version" translate="no">v1.23.14</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
@@ -385,5 +386,6 @@
 <script src="./preferences-strings.js"></script>
 <script src="./statistics-reset.js"></script>
 <script src="./progress-bar.js?v=variant-rewards-1"></script>
+<script type="module" src="vendor/games-chest-ui/game-header.js?v=0.15.2"></script>
 </body>
 </html>

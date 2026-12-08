@@ -344,7 +344,7 @@ function renderShell() {
   root.dataset.scenery = contrast ? '' : theme;
   root.classList.toggle('larger', $('large').checked);
   $('contrast').setAttribute('aria-pressed', String(contrast));
-  $('contrast').textContent = '◐ ' + t('Kontrast');
+  $('contrast').textContent = t('Kontrast');
   for (const [id, label] of Object.entries({
     contrast: 'Wysoki kontrast', large: 'Większy tekst', language: 'Język', table: 'Stół',
     'open-options': 'Ustawienia', 'help-button': 'Jak grać', undo: 'Cofnij', redo: 'Przywróć'

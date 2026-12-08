@@ -1,3 +1,7 @@
+# 1.23.14
+
+- Wspólny nagłówek pokazuje flagi także przy pozycjach na liście języków.
+
 # 1.23.13
 
 - Narożniki panelu gry i pól komunikatów korzystają z aktywnego motywu.
