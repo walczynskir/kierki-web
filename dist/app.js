@@ -1190,6 +1190,8 @@ const refreshToolbar = GamesChestToolbar.mount(document.querySelector('.game-too
 const showNewGameDialog = GamesChestNewGameDialog.mount(newGameDialog);
 const variantTabs = [$('choose-full-match'), $('choose-single-contract')];
 const trainingDealerSelect = $('training-dealer');
+const restartWarning = $('restart-warning');
+const newGameFooter = newGameDialog.querySelector('.gc-new-game-dialog__footer');
 let automaticTrainingDealer;
 function selectedTrainingDealer() {
   return trainingDealerSelect.value === '' ? automaticTrainingDealer : Number(trainingDealerSelect.value);
@@ -1211,6 +1213,8 @@ trainingDealerSelect.onchange = renderTrainingLeader;
 function showNewGameType(practice) {
   $('full-match-options').hidden = practice;
   $('single-contract-options').hidden = !practice;
+  if (practice && !$('variant-picker').hidden) newGameFooter.prepend(restartWarning);
+  else $('training-save-error').before(restartWarning);
   for (const [index, tab] of variantTabs.entries()) {
     const selected = Boolean(index) === practice;
     tab.setAttribute('aria-selected', String(selected));
@@ -1250,7 +1254,7 @@ function openNewGameDialog(opener, chooseVariant) {
   selectNewGameVariant(practice ? preferredVariant : selection);
   selectNewGameVariant(practice ? selection : 'single-no-tricks');
   showNewGameType(practice);
-  $('restart-warning').hidden = !confirm;
+  restartWarning.hidden = !confirm;
   $('training-save-error').hidden = confirm || chooseVariant;
   clearTimeout(timer);
   showNewGameDialog({ opener, initialFocus: chooseVariant ? variantTabs[Number(practice)] : undefined });

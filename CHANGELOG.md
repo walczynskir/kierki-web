@@ -1,3 +1,7 @@
+## 1.23.21
+
+- W oknie „Nowa gra” lista wariantów w zakładce „Trening” przewija się osobno. Strzałka wskazuje dalsze opcje.
+
 ## 1.23.20
 
 - Wzmocniono obramowania pól i przycisków w motywie Mandarynka.

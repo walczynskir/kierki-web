@@ -24,6 +24,7 @@ Obowiązują [wspólne zasady Games Chest](../projekt/AGENTS.md).
 - Gra przekazuje miniatury, katalog i warunki odblokowania. Komponent obsługuje podział na motywy zwykłe i nagrody, postęp, wybór i fokus.
 
 - Belkę gry i przycisk „Nowa gra” generuj z modułu `game-toolbar` pakietu `@games-chest/ui`. Gra podłącza akcje, zachowuje reguły rozpoczęcia partii i sprawdza powrót fokusu także po użyciu „Więcej opcji”.
+- W zakładce „Trening” okna „Nowa gra” oznacz listę wariantów atrybutem `data-gc-dialog-scroll` z modułu `new-game-dialog`. Zakładki, rozdający, pierwszy ruch i stopka pozostają poza listą. Sprawdzaj dostęp do ostatniego wariantu przy niskim ekranie, A+ i RTL.
 
 ## Wybór motywu i galeria
 

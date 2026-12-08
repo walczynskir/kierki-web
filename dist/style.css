@@ -314,6 +314,7 @@ dialog p { margin-block: 8px 12px; }
   gap: 4px;
   padding: 2px;
 }
+.training-details { display: grid; gap: 8px; }
 .training-deal { display: grid; gap: 4px; padding: 2px; }
 .training-dealer-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: 8px; font-size: .88em; }
 .training-dealer-row label { font-weight: 650; overflow-wrap: anywhere; }
@@ -336,6 +337,22 @@ dialog p { margin-block: 8px 12px; }
   padding: 4px 2px;
   font-size: .875em;
   color: var(--muted);
+}
+
+@media (orientation: landscape) and (max-height: 360px) {
+  :root #restart:has([data-gc-dialog-scroll]:not([hidden] *)) {
+    max-block-size: calc(100dvh - max(12px, env(safe-area-inset-top) + env(safe-area-inset-bottom)));
+  }
+  #restart:has([data-gc-dialog-scroll]:not([hidden] *)) :is(.gc-new-game-dialog__header, .gc-new-game-dialog__body, .gc-new-game-dialog__footer) {
+    padding-block: 4px;
+  }
+  #restart .gc-new-game-dialog__body:has([data-gc-dialog-scroll]:not([hidden] *)) { gap: 4px; }
+  #variant-picker:has([data-gc-dialog-scroll]:not([hidden] *)) .new-game-types { margin-block-end: 4px; }
+  #single-contract-options:not([hidden]) { flex-direction: row; }
+  #single-contract-options:not([hidden]) > * { flex: 1 1 0; min-inline-size: 0; }
+  .training-details { align-content: start; gap: 2px; }
+  .training-deal { gap: 2px; padding: 0; }
+  #single-contract-note { padding: 0; }
 }
 .variant-option {
   display: flex;
@@ -362,6 +379,13 @@ dialog p { margin-block: 8px 12px; }
 .variant-option span { overflow-wrap: anywhere; }
 #new-game-form p { margin: 0; }
 #restart-warning { font-size: .9em; color: var(--muted); }
+
+@media (orientation: landscape) and (min-width: 480px) and (max-height: 360px) {
+  #restart .gc-new-game-dialog__footer:has(> #restart-warning:not([hidden])) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
+}
 .difficulty-row select, #training-dealer {
   min-height: 44px;
   max-width: 40%;
