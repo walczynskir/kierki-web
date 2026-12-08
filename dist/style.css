@@ -103,6 +103,10 @@ button:disabled { cursor: default; }
 .seat[data-position="west"] { grid-area: 3 / 1; }
 .seat[data-position="north"] { grid-area: 1 / 2 / 2 / 5; }
 .seat[data-position="east"] { grid-area: 3 / 5; }
+.seat:is([data-position="west"], [data-position="east"]) {
+  max-inline-size: 100%;
+  grid-template-columns: minmax(0, 1fr);
+}
 .card {
   display: inline-grid;
   justify-items: start;
