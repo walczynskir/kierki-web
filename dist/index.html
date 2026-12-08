@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="./progress-bar.css?v=1.21.8">
 <link rel="stylesheet" href="./progress-summary.css?v=points-levels-1">
 <link rel="stylesheet" href="./card-backs.css?v=deck-themes-2">
-<link rel="stylesheet" href="./style.css?v=1.23.4">
+<link rel="stylesheet" href="./style.css?v=1.23.16">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=0.13.6">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-button.css?v=0.13.8">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-toolbar.css?v=0.12.1">
@@ -29,7 +29,7 @@
 <script defer src="vendor/games-chest-ui/new-game-button.js?v=0.11.0"></script>
 <script defer src="vendor/games-chest-ui/game-toolbar.js?v=0.12.1"></script>
 <script defer src="vendor/games-chest-ui/new-game-dialog.js?v=0.13.5"></script>
-<script type="module" src="./app.js?v=1.23.14"></script>
+<script type="module" src="./app.js?v=1.23.16"></script>
 <link rel="stylesheet" href="shared-footer.css?v=safari-install-guide-1">
 <script defer src="shared-footer.js?v=resume-game-1"></script>
 <link rel="stylesheet" href="vendor/games-chest-ui/game-update.css">
@@ -43,6 +43,7 @@
 <link rel="stylesheet" href="vendor/games-chest-ui/contrast-control.css?v=0.15.2">
 <link rel="stylesheet" href="vendor/games-chest-ui/classic-control-borders.css?v=0.15.2">
 <link rel="stylesheet" href="vendor/games-chest-ui/dialog-buttons.css?v=0.12.3">
+<link rel="stylesheet" href="vendor/games-chest-ui/shared-welcome.css">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-panel.css?v=0.13.10">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-header.css?v=0.15.2">
 </head>
@@ -129,9 +130,12 @@
     <p id="trick-history-empty" data-t="Brak zapisanych ruchów" hidden></p>
     <div id="trick-history-list"></div>
   </details>
-  <dialog id="welcome" aria-labelledby="welcome-title">
+  <dialog id="welcome" class="gc-welcome" aria-labelledby="welcome-title">
     <form method="dialog">
-      <h2 id="welcome-title" data-t="Wprowadzenie do Kierek">Wprowadzenie do Kierek</h2>
+      <div class="gc-welcome-heading">
+        <h2 id="welcome-title" data-t="Wprowadzenie do Kierek">Wprowadzenie do Kierek</h2>
+        <button id="welcome-close" class="gc-dialog-button gc-dialog-close" type="submit" aria-label="Zamknij"></button>
+      </div>
       <p data-t="Powitanie Kierek zasady">Grasz przeciwko trzem graczom komputerowym. W lewach dokładaj do koloru wyjścia. Kliknij kartę poniżej stołu, aby ją zagrać.</p>
       <ul>
         <li data-t="Powitanie Kierek warianty">Wybierz Rozbójniki, partię klasyczną albo cykl czterech partii. Każdy wariant możesz grać z Układanką lub bez niej.</li>
@@ -139,10 +143,10 @@
         <li data-t="Powitanie Kierek ustawienia">W Ustawieniach zmienisz poziom trudności i tempo gry. W „Nowej grze” możesz wybrać także pojedynczy kontrakt treningowy.</li>
         <li data-t="Powitanie Kierek wyniki">Punktacja poniżej stołu pokazuje wyniki, a pod „?” znajdziesz pełne zasady.</li>
       </ul>
-      <label class="welcome-opt-out"><input id="welcome-skip" type="checkbox"> <span data-t="Nie wyświetlaj więcej">Nie wyświetlaj więcej</span></label>
+      <label class="gc-welcome-opt-out"><input id="welcome-skip" type="checkbox" autofocus> <span data-t="Nie wyświetlaj więcej">Nie wyświetlaj więcej</span></label>
       <p id="welcome-save-error" role="status" data-t="Nie udało się zapisać ustawień." hidden></p>
-      <div class="actions">
-        <button class="primary gc-dialog-button" data-t="Zamknij">Zamknij</button>
+      <div class="gc-welcome-actions">
+        <button class="primary gc-dialog-button" type="submit" data-t="Zamknij">Zamknij</button>
       </div>
     </form>
   </dialog>
@@ -378,7 +382,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="./credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.23.15</span>
+    <span id="footer-version" translate="no">v1.23.16</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>

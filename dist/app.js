@@ -347,7 +347,8 @@ function renderShell() {
   $('contrast').textContent = t('Kontrast');
   for (const [id, label] of Object.entries({
     contrast: 'Wysoki kontrast', large: 'Większy tekst', language: 'Język', table: 'Stół',
-    'open-options': 'Ustawienia', 'help-button': 'Jak grać', undo: 'Cofnij', redo: 'Przywróć'
+    'open-options': 'Ustawienia', 'help-button': 'Jak grać', 'welcome-close': 'Zamknij',
+    undo: 'Cofnij', redo: 'Przywróć'
   })) {
     $(id).setAttribute('aria-label', t(label));
     if ($(id).hasAttribute('title')) $(id).title = t(label);
@@ -1289,17 +1290,23 @@ $('help-button').onclick = () => $('help').showModal();
 
 const welcomePreferenceKey = 'games-chest-kierki-hide-welcome';
 const welcomeSessionKey = 'games-chest-kierki-welcome-shown';
-function showWelcome() {
+let welcomeOpener;
+function showWelcome(opener) {
+  welcomeOpener = opener;
   $('welcome-skip').checked = read(welcomePreferenceKey) === true;
   $('welcome-save-error').hidden = true;
   clearTimeout(timer);
   $('welcome').showModal();
 }
-$('open-welcome').onclick = showWelcome;
+$('open-welcome').onclick = event => showWelcome(event.currentTarget);
 $('welcome-skip').onchange = () => {
   $('welcome-save-error').hidden = write(welcomePreferenceKey, $('welcome-skip').checked);
 };
-$('welcome').addEventListener('close', render);
+$('welcome').addEventListener('close', () => {
+  render();
+  welcomeOpener?.focus();
+  welcomeOpener = undefined;
+});
 
 function showWelcomeOnLaunch() {
   if (read(welcomePreferenceKey) === true) return;

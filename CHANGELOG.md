@@ -1,5 +1,9 @@
 # 1.23.14
 
+## 1.23.16
+
+- Okno wprowadzenia korzysta z kształtu aktywnego motywu i wspólnego przycisku zamykania w nagłówku.
+
 ## 1.23.15
 
 - Komunikat o aktualizacji korzysta ze wspólnego modułu PWA i kolorów aktywnego motywu.

@@ -52,3 +52,5 @@ Obowiązują [wspólne zasady Games Chest](../projekt/AGENTS.md).
 - Nagłówek korzysta z modułu `game-header` biblioteki `@games-chest/ui`. Zachowuj istniejące elementy marki, identyfikatory kontrolek i zapis preferencji gry. Układ i listę języków z flagami rozwijaj w bibliotece.
 
 - Skrypt i style komunikatu o aktualizacji oraz skrypt instalacji generuj z modułu `pwa` przypiętej biblioteki `@games-chest/ui`. Gra wskazuje plik wersji względem strony i zachowuje własną obsługę service workera.
+
+- Wprowadzenie korzysta z `shared-welcome.css` i przycisku `gc-dialog-button gc-dialog-close` z biblioteki UI. Zachowuj ponowne otwarcie z Ustawień i zapis wyboru „Nie wyświetlaj więcej”.
