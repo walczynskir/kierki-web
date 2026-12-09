@@ -69,3 +69,5 @@ Obowiązują [wspólne zasady Games Chest](../projekt/AGENTS.md).
 - HTML, style i tłumaczenia stopki generuj z modułu `footer` w `@games-chest/ui`. Gra podaje wersję i adres licencji oraz obsługuje błąd zapisu. Sprawdzaj zgodność pakietu, A+ i RTL.
 
 - Rozmiar tekstu i interlinię tabel renderowanych przez `scorecard` określa biblioteka UI. Sprawdzaj czytelność punktacji na telefonie z A+ oraz RTL.
+
+- Główną punktację i „Punkty za rozdania” renderuj z modułu `scorecard`. Zachowuj kolumny właściwe dla wariantu, rozwijanie rozdań i wyróżnienie kolumny po wyborze gracza oraz osobną akcję ołówka.

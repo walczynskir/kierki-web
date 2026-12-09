@@ -1041,74 +1041,91 @@ function render() {
     return control;
   }));
   $('hand-title').textContent = choosingTrump ? t('Pierwsze siedem kart') : t('Twoje karty');
-  const showRobberScores = !match.single || robber;
-  const showRecoveryScores = !match.single || game.mode === 'recover';
-  const showPuzzleScores = match.single ? puzzle : match.includePuzzle;
-  $('robber-score-heading').hidden = !showRobberScores;
-  $('robber-score-heading').textContent = t(match.format === 'classic' && !match.single ? 'Punkty karne' : 'Rozbójnik');
-  $('recovery-score-heading').hidden = !showRecoveryScores;
-  $('puzzle-score-heading').hidden = !showPuzzleScores;
-  const focusedScoreControl = document.activeElement.closest('#scores button[data-player]');
+  renderMainScorecard(names, scores, totals);
+  if ($('welcome').open || $('restart').open) clearTimeout(timer);
+  renderScoreHistory();
+  renderMatchResult(names, totals, winners, matchFinished && !match.single, cyclePart, cycleFinished, seriesTotals, overallWinners);
+}
+
+function togglePlayerScoreHistory(player) {
+  const history = $('deal-score-history');
+  scoreHistoryPlayer = history.open && scoreHistoryPlayer === player ? null : player;
+  history.open = scoreHistoryPlayer !== null;
+  renderScoreHistory();
+  if (history.open) history.querySelector('summary').scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+
+function renderMainScorecard(names, scores, totals) {
+  const { mode } = game;
+  const columns = [];
+  if (!match.single || mode === 'robber') {
+    columns.push({
+      label: t(match.format === 'classic' && !match.single ? 'Punkty karne' : 'Rozbójnik'),
+      points: player => scores.negative[player]
+    });
+  }
+  if (!match.single || mode === 'recover') {
+    columns.push({
+      label: t('Odgrywka'),
+      points: player => (mode === 'robber' || trainingContracts[mode]) && scores.positive[player] === 0
+        ? '—' : scores.positive[player]
+    });
+  }
+  if (match.single ? mode === 'puzzle' : match.includePuzzle) {
+    columns.push({ label: t('Układanka'), points: player => mode === 'puzzle' ? scores.puzzle[player] : '—' });
+  }
+  columns.push({ label: t('Razem'), points: player => totals[player] });
+
+  const focused = document.activeElement.closest('#scores button[data-player]');
+  const categories = names.map((label, id) => ({ id, label, action: true }));
+  mainScorecard.configure({ categoryLabel: t('Gracz'), columns, categories });
+  mainScorecard.update({
+    categories: categories.map(({ id }) => ({
+      id,
+      cells: columns.map(({ points }) => ({ text: signedScore(points(id)) }))
+    }))
+  });
+
   const numberFormat = new Intl.NumberFormat($('language').value);
-  $('scores').replaceChildren(...names.map((name, player) => {
-    const row = document.createElement('tr');
-    const heading = document.createElement('th');
-    heading.scope = 'row';
-    const place = playerPlace(totals, player);
+  for (const historyButton of $('scores').querySelectorAll('[data-scorecard-action]')) {
+    const player = Number(historyButton.dataset.scorecardAction);
+    const name = names[player];
+    const place = numberFormat.format(playerPlace(totals, player));
     const badge = document.createElement('span');
     badge.className = 'score-place';
-    badge.textContent = numberFormat.format(place) + '.';
-    badge.title = t('Miejsce {place}', numberFormat.format(place));
-    const historyButton = button(name, () => {
-      const history = $('deal-score-history');
-      scoreHistoryPlayer = history.open && scoreHistoryPlayer === player ? null : player;
-      history.open = scoreHistoryPlayer !== null;
-      renderScoreHistory();
-      if (history.open) history.querySelector('summary').scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    });
+    badge.textContent = place + '.';
+    badge.title = t('Miejsce {place}', place);
+    badge.setAttribute('aria-hidden', 'true');
+    const label = document.createElement('bdi');
+    label.className = 'score-player-name';
+    label.textContent = name;
+    const portrait = avatarEditor.thumbnail(player);
     historyButton.className = 'score-history-button';
     historyButton.title = name;
     historyButton.dataset.player = player;
     historyButton.setAttribute('aria-controls', 'deal-score-history');
     historyButton.setAttribute('aria-label', name + ' · ' + badge.title + ' · ' + t('Punkty za rozdania'));
-    const edit = button('✎', event => {
-      event.stopPropagation();
-      avatarEditor.open(player, '#score-edit-player-' + player);
-    });
-    edit.className = 'score-edit-name';
-    edit.id = 'score-edit-player-' + player;
-    edit.setAttribute('aria-haspopup', 'dialog');
-    edit.setAttribute('aria-controls', 'avatar-dialog');
-    edit.dataset.player = player;
-    edit.setAttribute('aria-label', avatarEditor.label(player));
-    edit.title = edit.getAttribute('aria-label');
-    row.addEventListener('click', event => {
-      if (!event.target.closest('button')) historyButton.click();
-    });
-    const playerLabel = document.createElement('span');
-    playerLabel.className = 'score-player';
-    playerLabel.append(badge, avatarEditor.thumbnail(player), historyButton);
-    if (!$('lock-avatar-editing').checked) playerLabel.append(edit);
-    heading.append(playerLabel);
-    row.append(heading);
-    const negative = scores.negative[player];
-    const positive = scores.positive[player];
-    const columns = [];
-    if (showRobberScores) columns.push(negative);
-    if (showRecoveryScores) columns.push((robber || contract) && positive === 0 ? '—' : positive);
-    if (showPuzzleScores) columns.push(puzzle ? scores.puzzle[player] : '—');
-    columns.push(totals[player]);
-    for (const score of columns) {
-      const cell = row.insertCell();
-      cell.textContent = score > 0 ? '+' + score : score;
+    historyButton.replaceChildren(badge, portrait, label);
+
+    const playerControls = document.createElement('span');
+    playerControls.className = 'score-player';
+    historyButton.replaceWith(playerControls);
+    playerControls.append(historyButton);
+    if (!$('lock-avatar-editing').checked) {
+      const edit = button('✎', () => avatarEditor.open(player, '#score-edit-player-' + player));
+      edit.className = 'score-edit-name';
+      edit.id = 'score-edit-player-' + player;
+      edit.setAttribute('aria-haspopup', 'dialog');
+      edit.setAttribute('aria-controls', 'avatar-dialog');
+      edit.dataset.player = player;
+      edit.setAttribute('aria-label', avatarEditor.label(player));
+      edit.title = edit.getAttribute('aria-label');
+      playerControls.append(edit);
     }
-    return row;
-  }));
-  if ($('welcome').open || $('restart').open) clearTimeout(timer);
-  renderScoreHistory();
-  renderMatchResult(names, totals, winners, matchFinished && !match.single, cyclePart, cycleFinished, seriesTotals, overallWinners);
-  if (focusedScoreControl) {
-    const { className, dataset } = focusedScoreControl;
+  }
+
+  if (focused) {
+    const { className, dataset } = focused;
     $('scores').querySelector(`.${className}[data-player="${dataset.player}"]`)?.focus({ preventScroll: true });
   }
 }
@@ -1168,6 +1185,11 @@ function startNextCyclePart() {
   else area.scrollIntoView({ block: 'start' });
   $('hand').querySelector('button:enabled')?.focus({ preventScroll: true });
 }
+
+const mainScorecard = mountScorecard($('match-scores-table'), { onChoose: togglePlayerScoreHistory });
+$('scores').addEventListener('click', event => {
+  if (!event.target.closest('button')) event.target.closest('tr')?.querySelector('[data-scorecard-action]')?.click();
+});
 
 const dealScoresTable = $('deal-scores-table');
 const dealScorecard = mountScorecard(dealScoresTable);

@@ -1,3 +1,7 @@
+## 1.25.4
+
+- Główna punktacja korzysta ze wspólnej tabeli. Wybór gracza rozwija punkty za rozdania i wyróżnia jego kolumnę.
+
 ## 1.25.3
 
 - Wspólny rozmiar i interlinia tekstu tabeli punktacji.

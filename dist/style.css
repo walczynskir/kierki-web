@@ -244,24 +244,6 @@ dialog p { margin-block: 8px 12px; }
 
 .scorecard { margin-top: 4px; }
 .scorecard[hidden] { display: none; }
-.score-player {
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  text-align: start;
-}
-.score-place {
-  display: inline-block;
-  flex: none;
-  min-inline-size: 1.55em;
-  padding-inline: 3px;
-  border-radius: 4px;
-  background: var(--wash);
-  color: var(--ink);
-  text-align: center;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
 .new-game-types, .variant-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1030,31 +1012,47 @@ body:has(.game-fullscreen) { overflow: hidden; }
   box-shadow: inset 0 0 0 2px #111;
 }
 
-.score-history-button,
-.score-edit-name {
-  padding: 3px;
-  min-height: 28px;
-  border: 0;
-  background: transparent;
-  font-size: inherit;
-  font-weight: inherit;
+#match-scores-table { --gc-scorecard-category-width: 39%; }
+#scores tr { cursor: pointer; }
+.score-player {
+  display: flex;
+  align-items: center;
+  gap: 2px;
 }
-.score-history-button {
-  min-width: 0;
+.gc-scorecard .score-history-button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: .25em;
+  min-inline-size: 0;
+  padding-inline: .25em;
+}
+.score-place {
+  flex: none;
+  padding-inline: .2em;
+  background: var(--palette-wash);
+  text-align: center;
+}
+.score-player-name {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  text-align: start;
-  text-decoration: underline;
-  overflow-wrap: anywhere;
 }
-.score-edit-name { flex: none; min-width: 26px; color: var(--accent); }
+.score-edit-name {
+  flex: none;
+  padding-inline: .2em;
+  border: 0;
+  background: transparent;
+  color: var(--palette-accent);
+}
 @media (max-width: 420px) {
-  #scorecard > table { table-layout: auto; }
-  #scorecard > table thead th { overflow-wrap: normal; }
-  #scorecard > table thead th:first-child { width: 32%; }
+  .gc-scorecard .score-history-button {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    row-gap: 0;
+  }
+  .score-player-name { grid-column: 1 / -1; }
 }
-#scores tr { cursor: pointer; }
 #deal-score-history {
   border-top: 1px solid var(--line);
   margin: 8px 0;

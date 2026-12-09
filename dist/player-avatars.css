@@ -108,12 +108,3 @@
 @media (orientation: landscape) and (max-height: 375px) {
   .game-fullscreen #table.puzzle-table .puzzle-hand-slot { display: none; }
 }
-
-
-@media (max-width: 420px) {
-  #scorecard > table { table-layout: fixed; }
-  #scorecard > table thead th { hyphens: auto; overflow-wrap: anywhere; }
-  #scorecard > table thead th:first-child { width: 34%; }
-  .score-player .score-history-button { min-inline-size: 0; }
-  .score-player .score-edit-name { min-inline-size: 21px; }
-}

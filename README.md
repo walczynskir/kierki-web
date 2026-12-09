@@ -44,4 +44,4 @@ Ten sam pakiet dostarcza `game-toolbar` i `new-game-button`. Belka dopasowuje et
 
 Wprowadzenie zachowuje treść Kierek i korzysta ze wspólnego wyglądu okna oraz przycisku × z modułu `welcome`. Można je ponownie otworzyć w Ustawieniach.
 
-„Punkty za rozdania” pod punktacją korzystają z modułu `scorecard` biblioteki UI. Kliknięcie nazwy gracza rozwija tabelę i wyróżnia jego kolumnę.
+Główna punktacja i „Punkty za rozdania” korzystają z modułu `scorecard` biblioteki UI. Kliknięcie nazwy gracza lub jego wiersza rozwija punkty za rozdania i wyróżnia jego kolumnę. Osobny ołówek otwiera edytor, gdy edycja awatarów jest włączona.

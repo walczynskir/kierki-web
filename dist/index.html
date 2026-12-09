@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="./progress-bar.css?v=1.21.8">
 <link rel="stylesheet" href="./progress-summary.css?v=points-levels-1">
 <link rel="stylesheet" href="./card-backs.css?v=deck-themes-2">
-<link rel="stylesheet" href="./style.css?v=1.25.3">
+<link rel="stylesheet" href="./style.css?v=1.25.4">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=0.23.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-button.css?v=0.26.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-toolbar.css?v=0.25.1">
@@ -29,14 +29,14 @@
 <script defer src="vendor/games-chest-ui/new-game-button.js?v=0.11.0"></script>
 <script defer src="vendor/games-chest-ui/game-toolbar.js?v=0.12.1"></script>
 <script defer src="vendor/games-chest-ui/new-game-dialog.js?v=0.23.0"></script>
-<script type="module" src="./app.js?v=1.25.1"></script>
+<script type="module" src="./app.js?v=1.25.4"></script>
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-footer.css">
 <script defer src="vendor/games-chest-ui/shared-footer.js"></script>
 <link rel="stylesheet" href="vendor/games-chest-ui/game-update.css">
 <script defer src="vendor/games-chest-ui/game-update.js" data-version-url="version.json"></script>
 <script defer src="vendor/games-chest-ui/game-install.js"></script>
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-theme-components.css?v=0.25.1">
-<link rel="stylesheet" href="./player-avatars.css?v=1.24.5"><link rel="stylesheet" href="vendor/games-chest-ui/shared-player-editor.css"><link rel="stylesheet" href="vendor/games-chest-ui/player-avatar.css?v=0.28.0">
+<link rel="stylesheet" href="./player-avatars.css?v=1.25.4"><link rel="stylesheet" href="vendor/games-chest-ui/shared-player-editor.css"><link rel="stylesheet" href="vendor/games-chest-ui/player-avatar.css?v=0.28.0">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="a4d24ffd-fa55-44e7-8c3b-dc5a5e42a2f2" data-domains="barbu.games-chest.com" data-tag="kierki" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true"></script>
 <script src="vendor/games-chest-ui/shared-theme-gallery.js?v=0.31.0"></script>
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-theme-gallery.css?v=0.13.0">
@@ -101,14 +101,14 @@
     </div>
   </section>
   <details class="scorecard" id="scorecard">
-    <summary data-t="Punktacja">Punktacja</summary>
+    <summary id="scorecard-title" data-t="Punktacja">Punktacja</summary>
     <section class="match-result" id="match-result" aria-labelledby="match-result-title" hidden>
       <h3 id="match-result-title"></h3>
       <p id="match-result-winner"></p>
       <p id="match-result-player"></p>
       <p id="match-result-last" hidden></p>
     </section>
-    <table><thead><tr><th scope="col" data-t="Gracz">Gracz</th><th id="robber-score-heading" scope="col">Rozbójnik</th><th id="recovery-score-heading" scope="col" data-t="Odgrywka">Odgrywka</th><th id="puzzle-score-heading" scope="col" data-t="Układanka" hidden>Układanka</th><th scope="col" data-t="Razem">Razem</th></tr></thead><tbody id="scores"></tbody></table>
+    <table id="match-scores-table" aria-labelledby="scorecard-title"><tbody id="scores"></tbody></table>
     <section id="cycle-standings" aria-labelledby="cycle-title" hidden>
       <h3 id="cycle-title" data-t="Klasyfikacja cyklu">Klasyfikacja cyklu</h3>
       <table aria-labelledby="cycle-title"><thead><tr>
@@ -373,7 +373,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.25.3</span>
+    <span id="footer-version" translate="no">v1.25.4</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
