@@ -85,19 +85,6 @@ button:disabled { cursor: default; }
 }
 .seat strong { overflow-wrap: anywhere; }
 .seat .trick-points { color: #d8e8db; font-variant-numeric: tabular-nums; }
-.seat.current strong { color: #f7db86; }
-.seat-name strong { position: relative; }
-.seat.current strong::before {
-  content: '';
-  position: absolute;
-  inset-inline-start: -9px;
-  inset-block-start: 50%;
-  translate: 0 -50%;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: currentColor;
-}
 .seat.winner strong, .seat.winner .trick-points { color: #f7db86; }
 .seat[data-position="south"] { grid-area: 5 / 2 / 6 / 5; }
 .seat[data-position="west"] { grid-area: 3 / 1; }
@@ -745,7 +732,7 @@ footer .games-chest-menu .recent-games-icons a { background: var(--paper); color
   & .court-portrait { filter: grayscale(1); }
   & .hand .card:enabled { --playable-card-accent: #111; border-color: #111; }
   & .table-cue { background: #111; color: #fff; border: 1px solid #fff; }
-  & .seat.current strong, & .seat.winner strong, & .seat.winner .trick-points { color: #fff; }
+  & .seat.winner strong, & .seat.winner .trick-points { color: #fff; }
   & :is(.trick-mark, .trick-stack b) { background: #fff; color: #111; }
 }
 
@@ -809,7 +796,6 @@ footer .games-chest-menu .recent-games-icons a { background: var(--paper); color
   flex-direction: column;
 }
 .puzzle-result .puzzle-hand-slot { display: none; }
-.puzzle-player.current { border-color: #f7db86; color: #f7db86; }
 .puzzle-player-info {
   display: inline-flex;
   flex-wrap: wrap;
@@ -910,7 +896,6 @@ footer .games-chest-menu .recent-games-icons a { background: var(--paper); color
 }
 :root[data-theme="contrast"] :is(.puzzle-player, .puzzle-slot.origin:not(.filled), .puzzle-slot.available) { background: #111; }
 :root[data-theme="contrast"] :is(.puzzle-player.current, .puzzle-slot.origin:not(.filled), .puzzle-slot.available) { color: #fff; }
-:root[data-theme="contrast"] .puzzle-player.current { border-color: #fff; }
 @media (max-width: 420px) {
   #scorecard table { table-layout: fixed; font-size: .72rem; }
   #scorecard table:not(.gc-scorecard) :is(th, td) { padding-inline: 2px; overflow-wrap: anywhere; }

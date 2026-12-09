@@ -1,3 +1,4 @@
+import { withPlayerTurnIndicator } from './vendor/games-chest-ui/player-avatar.js';
 import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js';
 import { mountScorecard } from './vendor/games-chest-ui/scorecard.js';
 import { avatarEditingText, createAvatarEditor } from './vendor/games-chest-ui/shared-player-editor.js';
@@ -701,7 +702,6 @@ function renderPuzzleTable(names, legal, orderedHand) {
     seat.className = 'puzzle-player';
     seat.classList.toggle('puzzle-result', game.phase === 'done');
     seat.dataset.position = seatPositions[player];
-    seat.classList.toggle('current', game.phase === 'play' && game.turn === player);
     const place = game.finishOrder.indexOf(player) + 1;
     const title = document.createElement('strong');
     title.className = 'gc-player-name';
@@ -745,7 +745,8 @@ function renderPuzzleTable(names, legal, orderedHand) {
     caption.className = 'puzzle-player-caption';
     const identity = document.createElement('span');
     identity.className = 'kierki-player-identity';
-    identity.append(avatarEditor.avatar(player), title);
+    if (game.phase === 'play' && game.turn === player) identity.setAttribute('aria-current', 'true');
+    identity.append(withPlayerTurnIndicator(avatarEditor.avatar(player)), title);
     caption.append(identity, info);
     seat.append(caption, handSlot);
     seats.push(seat);
@@ -968,7 +969,6 @@ function render() {
     const position = seatPositions[player];
     seat.className = 'seat';
     seat.dataset.position = position;
-    seat.classList.toggle('current', game.phase === 'play' && player === game.turn);
     seat.classList.toggle('winner', result?.taker === player);
     const heading = document.createElement('strong');
     heading.className = 'gc-player-name';
@@ -996,7 +996,8 @@ function render() {
     seatCards.append(handSlot, count);
     const seatName = document.createElement('div');
     seatName.className = 'seat-name';
-    seatName.append(avatarEditor.avatar(player), heading);
+    if (game.phase === 'play' && game.turn === player) seatName.setAttribute('aria-current', 'true');
+    seatName.append(withPlayerTurnIndicator(avatarEditor.avatar(player)), heading);
     seat.append(seatName, seatCards);
     const fan = handFan(player, orderedHand);
     if (fan) handSlot.append(fan);

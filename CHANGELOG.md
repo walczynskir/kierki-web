@@ -1,3 +1,7 @@
+## 1.24.5
+
+- Aktywnego gracza wyróżnia wspólna obwódka portretu i romb w kolorach motywu.
+
 ## 1.24.4
 
 - Okno Ustawień korzysta ze wspólnej obsługi zamykania, opcji Cofnij i Przywróć oraz kontrolek kopii. Zachowano dotychczasowe opcje Kierek i ponawianie zapisu.
