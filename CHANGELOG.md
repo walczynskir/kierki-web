@@ -1,3 +1,7 @@
+## 1.24.2
+
+- Ujednolicono typografię, ramki i kolory wspólnych kontrolek w aktywnym motywie.
+
 ## 1.24.1
 
 - „Pełna partia” i „Trening” zachowują położenie zakładek i stopki podczas przełączania. Lista wariantów przewija się osobno.

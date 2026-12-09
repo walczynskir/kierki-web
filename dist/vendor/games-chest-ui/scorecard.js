@@ -15,12 +15,13 @@ export function mountScorecard(table, { onChoose } = {}) {
     return heading;
   }
 
-  function configure({ categoryLabel, columns, categories, totalLabel }) {
+  function configure({ categoryLabel, columns, categories, totalLabel, totalPosition = 'bottom' }) {
     head.replaceChildren();
     const top = head.insertRow();
     top.append(makeHeading(categoryLabel, 'col'));
     for (const { label, accessibleLabel, highlight } of columns) {
       const heading = makeHeading(label, 'col');
+      heading.dir = 'auto';
       if (accessibleLabel && accessibleLabel !== label) {
         heading.setAttribute('aria-label', accessibleLabel);
         heading.title = accessibleLabel;
@@ -55,7 +56,8 @@ export function mountScorecard(table, { onChoose } = {}) {
     foot.replaceChildren();
     totals = [];
     if (totalLabel !== undefined) {
-      const row = foot.insertRow();
+      const row = totalPosition === 'top' ? body.insertRow(0) : foot.insertRow();
+      row.setAttribute('data-scorecard-total', '');
       row.append(makeHeading(totalLabel, 'row'));
       totals = columns.map(() => row.insertCell());
     }

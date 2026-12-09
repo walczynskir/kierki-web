@@ -6,6 +6,12 @@
   margin-block-start: .45rem;
 }
 
+.gc-scorecard caption {
+  margin-block-end: .2em;
+  text-align: start;
+  font-weight: 750;
+}
+
 .gc-scorecard :is(th, td) {
   padding: .32rem .15rem;
   text-align: center;
@@ -21,6 +27,10 @@
 .gc-scorecard [scope="row"] { font-weight: 550; }
 .gc-scorecard [data-scorecard-highlight] { background: var(--palette-wash); }
 .gc-scorecard [data-scorecard-preview] { color: var(--palette-muted); }
+.gc-scorecard tbody [data-scorecard-total] > :is(th, td) {
+  font-weight: 750;
+  background: var(--palette-wash);
+}
 .gc-scorecard tfoot { font-weight: 750; }
 .gc-scorecard tfoot :is(th, td) {
   border: 0;
