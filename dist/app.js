@@ -1,5 +1,5 @@
 import { withPlayerTurnIndicator } from './vendor/games-chest-ui/player-avatar.js';
-import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.30.1';
+import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.31.1';
 import { mountScorecard } from './vendor/games-chest-ui/scorecard.js';
 import { avatarEditingText, createAvatarEditor } from './vendor/games-chest-ui/shared-player-editor.js';
 import { pointsRecord, completionOutcome, validPointsRecord, summarizePoints, completedMatchWeight, cyclePartRecords } from './points-statistics.js?v=variant-rewards-1';
