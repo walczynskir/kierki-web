@@ -340,14 +340,14 @@ dialog p { margin-block: 8px 12px; }
 }
 
 @media (orientation: landscape) and (max-height: 360px) {
-  :root #restart:has([data-gc-dialog-scroll]:not([hidden] *)) {
+  :root #restart[data-gc-dialog-fixed-height] {
     max-block-size: calc(100dvh - max(12px, env(safe-area-inset-top) + env(safe-area-inset-bottom)));
   }
-  #restart:has([data-gc-dialog-scroll]:not([hidden] *)) :is(.gc-new-game-dialog__header, .gc-new-game-dialog__body, .gc-new-game-dialog__footer) {
+  #restart[data-gc-dialog-fixed-height] :is(.gc-new-game-dialog__header, .gc-new-game-dialog__body, .gc-new-game-dialog__footer) {
     padding-block: 4px;
   }
-  #restart .gc-new-game-dialog__body:has([data-gc-dialog-scroll]:not([hidden] *)) { gap: 4px; }
-  #variant-picker:has([data-gc-dialog-scroll]:not([hidden] *)) .new-game-types { margin-block-end: 4px; }
+  #restart[data-gc-dialog-fixed-height] .gc-new-game-dialog__body { gap: 4px; }
+  #restart[data-gc-dialog-fixed-height] .new-game-types { margin-block-end: 4px; }
   #single-contract-options:not([hidden]) { flex-direction: row; }
   #single-contract-options:not([hidden]) > * { flex: 1 1 0; min-inline-size: 0; }
   .training-details { align-content: start; gap: 2px; }

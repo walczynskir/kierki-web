@@ -1227,8 +1227,6 @@ trainingDealerSelect.onchange = renderTrainingLeader;
 function showNewGameType(practice) {
   $('full-match-options').hidden = practice;
   $('single-contract-options').hidden = !practice;
-  if (practice && !$('variant-picker').hidden) newGameFooter.prepend(restartWarning);
-  else $('training-save-error').before(restartWarning);
   for (const [index, tab] of variantTabs.entries()) {
     const selected = Boolean(index) === practice;
     tab.setAttribute('aria-selected', String(selected));
@@ -1264,6 +1262,9 @@ function openNewGameDialog(opener, chooseVariant) {
   if (!chooseVariant && !confirm && startSelectedGame(selection)) return;
 
   $('variant-picker').hidden = !chooseVariant;
+  newGameDialog.toggleAttribute('data-gc-dialog-fixed-height', chooseVariant);
+  if (chooseVariant) newGameFooter.prepend(restartWarning);
+  else $('training-save-error').before(restartWarning);
   if (chooseVariant) prepareTrainingDealer();
   selectNewGameVariant(practice ? preferredVariant : selection);
   selectNewGameVariant(practice ? selection : 'single-no-tricks');

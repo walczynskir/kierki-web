@@ -59,3 +59,5 @@ Obowiązują [wspólne zasady Games Chest](../projekt/AGENTS.md).
 - Etykiety aktywnych pól w Ustawieniach, ich wartości i tekst terminu zastosowania opcji korzystają z głównego koloru tekstu aktywnego motywu. Termin wyróżnia mniejsza czcionka. Arkusz `shared-settings.css` pochodzi z modułu `settings` w `@games-chest/ui`.
 
 - Moduł `players` dostarcza portrety i edytor. Ustawienia i edytor udostępniają blokadę edycji awatarów i imion. Po włączeniu ukrywaj ołówki we wszystkich widokach i zachowuj portrety bez akcji. Edycję można przywrócić w Ustawieniach.
+
+- Przy wyborze wariantu w „Nowej grze” włącz `data-gc-dialog-fixed-height`. Lista każdej zakładki przewija się osobno. Położenie zakładek i stopki, wraz z widocznym ostrzeżeniem, jest wspólne także na niskim ekranie poziomym. Krótkie potwierdzenie rozpoczęcia partii zachowuje wysokość dopasowaną do treści.

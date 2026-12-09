@@ -1,3 +1,7 @@
+## 1.24.1
+
+- „Pełna partia” i „Trening” zachowują położenie zakładek i stopki podczas przełączania. Lista wariantów przewija się osobno.
+
 ## 1.24.0
 
 - Wspólny edytor awatarów pozwala zablokować ich edycję i zmianę imion. Blokada ukrywa ołówki przy stole i w punktacji, a edycję można przywrócić w Ustawieniach.
