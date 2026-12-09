@@ -234,7 +234,8 @@ button:disabled { cursor: default; }
 details { margin-top: 12px; border: 1px solid var(--line); border-radius: 11px; padding: 8px 12px; background: var(--paper); }
 summary { cursor: pointer; font-weight: 650; }
 details p { margin-top: 8px; }
-table { width: 100%; border-collapse: collapse; margin-top: 8px; text-align: right; font-size: .83rem; }
+table { width: 100%; border-collapse: collapse; margin-top: 8px; text-align: right; }
+table:where(:not(.gc-scorecard)) { font-size: .83rem; }
 th, td { padding: 4px; border-bottom: 1px solid var(--line); }
 th:first-child { text-align: left; }
 dialog { color: inherit; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; width: min(400px, calc(100% - 24px)); }
@@ -897,7 +898,7 @@ footer .games-chest-menu .recent-games-icons a { background: var(--paper); color
 :root[data-theme="contrast"] :is(.puzzle-player, .puzzle-slot.origin:not(.filled), .puzzle-slot.available) { background: #111; }
 :root[data-theme="contrast"] :is(.puzzle-player.current, .puzzle-slot.origin:not(.filled), .puzzle-slot.available) { color: #fff; }
 @media (max-width: 420px) {
-  #scorecard table { table-layout: fixed; font-size: .72rem; }
+  #scorecard table:where(:not(.gc-scorecard)) { table-layout: fixed; font-size: .72rem; }
   #scorecard table:not(.gc-scorecard) :is(th, td) { padding-inline: 2px; overflow-wrap: anywhere; }
 }
 

@@ -1,3 +1,7 @@
+## 1.25.3
+
+- Wspólny rozmiar i interlinia tekstu tabeli punktacji.
+
 ## 1.25.2
 
 - Wspólny HTML stopki z odnośnikami, tłumaczeniami i układem RTL.

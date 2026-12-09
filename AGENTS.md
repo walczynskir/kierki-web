@@ -67,3 +67,5 @@ Obowiązują [wspólne zasady Games Chest](../projekt/AGENTS.md).
 - Typografię, obramowania i kolory wspólnych kontrolek nagłówka, paska postępów, belki i okien określa `@games-chest/ui`. Arkusze gry mapują paletę na własną planszę, stół i kontrolki rozgrywki.
 
 - HTML, style i tłumaczenia stopki generuj z modułu `footer` w `@games-chest/ui`. Gra podaje wersję i adres licencji oraz obsługuje błąd zapisu. Sprawdzaj zgodność pakietu, A+ i RTL.
+
+- Rozmiar tekstu i interlinię tabel renderowanych przez `scorecard` określa biblioteka UI. Sprawdzaj czytelność punktacji na telefonie z A+ oraz RTL.
