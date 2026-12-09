@@ -1,3 +1,7 @@
+## 1.23.22
+
+- Ujednolicono kolor etykiet aktywnych pól w Ustawieniach we wszystkich motywach.
+
 ## 1.23.21
 
 - W oknie „Nowa gra” lista wariantów w zakładce „Trening” przewija się osobno. Strzałka wskazuje dalsze opcje.
