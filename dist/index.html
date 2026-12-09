@@ -17,11 +17,11 @@
 <link rel="stylesheet" href="./shared-victory.css?v=1.17.1">
 <link rel="stylesheet" href="./games-chest-menu.css?v=1.16.1">
 <script defer src="./games-chest-menu.js?v=1.16.1" data-game="kierki"></script>
-<link rel="stylesheet" href="vendor/games-chest-ui/shared-settings.css?v=1.24.4">
+<link rel="stylesheet" href="vendor/games-chest-ui/shared-settings.css?v=1.24.6">
 <link rel="stylesheet" href="./progress-bar.css?v=1.21.8">
 <link rel="stylesheet" href="./progress-summary.css?v=points-levels-1">
 <link rel="stylesheet" href="./card-backs.css?v=deck-themes-2">
-<link rel="stylesheet" href="./style.css?v=1.24.5">
+<link rel="stylesheet" href="./style.css?v=1.24.6">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=0.23.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-button.css?v=0.26.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-toolbar.css?v=0.25.1">
@@ -29,7 +29,7 @@
 <script defer src="vendor/games-chest-ui/new-game-button.js?v=0.11.0"></script>
 <script defer src="vendor/games-chest-ui/game-toolbar.js?v=0.12.1"></script>
 <script defer src="vendor/games-chest-ui/new-game-dialog.js?v=0.23.0"></script>
-<script type="module" src="./app.js?v=1.24.5"></script>
+<script type="module" src="./app.js?v=1.24.6"></script>
 <link rel="stylesheet" href="shared-footer.css?v=safari-install-guide-1">
 <script defer src="shared-footer.js?v=resume-game-1"></script>
 <link rel="stylesheet" href="vendor/games-chest-ui/game-update.css">
@@ -216,22 +216,26 @@
       <fieldset class="settings-section">
         <legend data-t="Komputer">Komputer</legend>
         <div class="setting-item">
-          <div class="setting-row difficulty-row">
+          <div class="setting-row">
             <label for="difficulty"><span class="setting-caption"><span data-t="Poziom trudności">Poziom trudności</span><small data-t="Od następnej partii" class="setting-timing">Od następnej partii</small></span></label>
-            <select id="difficulty"><option value="easy" data-t="Łatwy">Łatwy</option><option value="medium" data-t="Średni">Średni</option><option value="hard" data-t="Trudny">Trudny</option></select>
             <button type="button" class="setting-info gc-dialog-button" aria-expanded="false" aria-controls="difficulty-note">ⓘ</button>
+          </div>
+          <div class="setting-select">
+              <select id="difficulty"><option value="easy" data-t="Łatwy">Łatwy</option><option value="medium" data-t="Średni">Średni</option><option value="hard" data-t="Trudny">Trudny</option></select>
           </div>
           <p id="difficulty-note" class="setting-description" data-t="Opis poziomów z trudnym" hidden></p>
         </div>
         <div class="setting-item">
-          <div class="setting-row difficulty-row puzzle-choice-row">
+          <div class="setting-row puzzle-choice-row">
             <label for="play-pace"><span class="setting-caption"><span data-t="Tempo gry">Tempo gry</span><small data-t="Działa od razu" class="setting-timing">Działa od razu</small></span></label>
-            <select id="play-pace">
-              <option value="fast" data-t="Szybkie">Szybkie</option>
-              <option value="normal" data-t="Normalne" selected>Normalne</option>
-              <option value="slow" data-t="Wolne">Wolne</option>
-            </select>
             <button type="button" class="setting-info gc-dialog-button" aria-expanded="false" aria-controls="play-pace-note">ⓘ</button>
+          </div>
+          <div class="setting-select">
+              <select id="play-pace">
+                <option value="fast" data-t="Szybkie">Szybkie</option>
+                <option value="normal" data-t="Normalne" selected>Normalne</option>
+                <option value="slow" data-t="Wolne">Wolne</option>
+              </select>
           </div>
           <p id="play-pace-note" class="setting-description" data-t="Opis tempa gry" hidden></p>
         </div>
@@ -369,7 +373,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="./credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.24.5</span>
+    <span id="footer-version" translate="no">v1.24.6</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>

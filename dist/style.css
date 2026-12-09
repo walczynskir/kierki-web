@@ -373,7 +373,7 @@ dialog p { margin-block: 8px 12px; }
     align-items: center;
   }
 }
-.difficulty-row select, #training-dealer {
+#training-dealer {
   min-height: 44px;
   max-width: 40%;
   padding: 4px 6px;
