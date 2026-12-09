@@ -65,3 +65,5 @@ Obowiązują [wspólne zasady Games Chest](../projekt/AGENTS.md).
 - Przy wyborze wariantu w „Nowej grze” włącz `data-gc-dialog-fixed-height`. Lista każdej zakładki przewija się osobno. Położenie zakładek i stopki, wraz z widocznym ostrzeżeniem, jest wspólne także na niskim ekranie poziomym. Krótkie potwierdzenie rozpoczęcia partii zachowuje wysokość dopasowaną do treści.
 
 - Typografię, obramowania i kolory wspólnych kontrolek nagłówka, paska postępów, belki i okien określa `@games-chest/ui`. Arkusze gry mapują paletę na własną planszę, stół i kontrolki rozgrywki.
+
+- HTML, style i tłumaczenia stopki generuj z modułu `footer` w `@games-chest/ui`. Gra podaje wersję i adres licencji oraz obsługuje błąd zapisu. Sprawdzaj zgodność pakietu, A+ i RTL.
