@@ -52,7 +52,7 @@ const progressKey = 'games-chest-kierki-progress-v1';
 const profileKey = 'games-chest-kierki-profile-v1';
 const themes = {
   sage: 'Klasyczny', porcelain: 'Porcelana', ink: 'Atrament i papier', herbal: 'Szałwia',
-  studio: 'Pracownia', forma: 'Forma', energy: 'Energia', tangerine: 'Mandarynka',
+  studio: 'Pracownia', aurora: 'Zorza', forma: 'Forma', energy: 'Energia', tangerine: 'Mandarynka',
   ukraine: 'Ukraina', navy: 'Granat',
   garden: 'Ogród', tropics: 'Tropiki', beach: 'Plaża',
   'orange-grove': 'Pomarańcze', copper: 'Miedź i patyna', 'night-sky': 'Nocne niebo'

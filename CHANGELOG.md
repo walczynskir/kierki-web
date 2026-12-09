@@ -1,3 +1,7 @@
+## 1.25.0
+
+- Zorza jest dostępna od razu w galerii motywów. Pracownię zachowano dla graczy z zapisanym wyborem.
+
 ## 1.24.6
 
 - Ustawienia korzystają ze wspólnego układu opcji Games Chest UI.
