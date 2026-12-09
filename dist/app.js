@@ -1,3 +1,4 @@
+import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js';
 import { mountScorecard } from './vendor/games-chest-ui/scorecard.js';
 import { avatarEditingText, createAvatarEditor } from './vendor/games-chest-ui/shared-player-editor.js';
 import { pointsRecord, completionOutcome, validPointsRecord, summarizePoints, completedMatchWeight, cyclePartRecords } from './points-statistics.js?v=variant-rewards-1';
@@ -24,6 +25,7 @@ const past = [];
 const future = [];
 const optionsKey = 'games-chest-kierki-options-v1';
 const optionIds = ['show-scores', 'show-history', 'show-trick-history', 'lift-playable', 'auto-puzzle-pass', 'lock-avatar-editing', 'large'];
+const optionInput = key => $(key === 'show-history' ? 'undo-redo' : key);
 const includesPuzzle = (variant = preferredVariant) => !variant.endsWith('without');
 const selectedFormat = (variant = preferredVariant) => ['classic', 'cycle'].find(format => variant.startsWith(format + '-')) ?? 'robbers';
 const formatOption = preferences => (['classic', 'cycle'].includes(preferences?.['match-format']) ? preferences['match-format'] + '-' : '')
@@ -110,9 +112,24 @@ function write(key, value) {
   try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
 }
 
+const settingsButton = $('open-options');
+const settingsDialog = $('options');
+const settings = mountSettingsDialog(settingsDialog, {
+  opener: settingsButton,
+  onOpen: () => settings.showSaveResult(optionsSaved, { scroll: false }),
+  restoreFocus: () => GamesChestToolbar.focus(settingsButton),
+  undoRedo: {
+    read: () => optionInput('show-history').checked,
+    write: saveOptions,
+    description: language => translate('Cofnij ostatnie zagranie', language)
+  },
+  backupScope: language => translate('Zakres kopii Kierek', language)
+});
+const backupControls = settings.backup;
+
 const profile = read(profileKey);
 const options = profile?.preferences ?? read(optionsKey);
-for (const id of optionIds) $(id).checked = options?.[id] === true;
+for (const id of optionIds) optionInput(id).checked = options?.[id] === true;
 let preferredVariant = formatOption(options);
 $('language').value = languages.includes(options?.language) ? options.language : 'pl';
 $('difficulty').value = difficulties.includes(options?.difficulty) ? options.difficulty : 'medium';
@@ -178,7 +195,7 @@ function freshSession(single = null, variant = preferredVariant, dealer) {
 }
 
 function currentPreferences() {
-  const settings = Object.fromEntries(optionIds.map(id => [id, $(id).checked]));
+  const settings = Object.fromEntries(optionIds.map(id => [id, optionInput(id).checked]));
   return { ...settings, contrast, theme, language: $('language').value,
     difficulty: $('difficulty').value, 'include-puzzle': includesPuzzle(), 'match-format': selectedFormat(), 'play-pace': $('play-pace').value };
 }
@@ -345,7 +362,7 @@ function renderShell() {
   const completed = completedCount(results);
   const earned = earnedThemes(results, unlockedThemes);
   const available = id => !Object.hasOwn(themeRewards, id) || earned.includes(id);
-  $('settings-save-error').hidden = optionsSaved;
+  settings.showSaveResult(optionsSaved, { scroll: false });
   renderProgress();
   renderBackup();
   if (!available(theme)) theme = 'sage';
@@ -361,13 +378,13 @@ function renderShell() {
   $('contrast').textContent = t('Kontrast');
   for (const [id, label] of Object.entries({
     contrast: 'Wysoki kontrast', large: 'Większy tekst', language: 'Język', table: 'Stół',
-    'open-options': 'Ustawienia', 'help-button': 'Jak grać', 'welcome-close': 'Zamknij',
+    'help-button': 'Jak grać', 'welcome-close': 'Zamknij',
     undo: 'Cofnij', redo: 'Przywróć'
   })) {
     $(id).setAttribute('aria-label', t(label));
     if ($(id).hasAttribute('title')) $(id).title = t(label);
   }
-  for (const [selector, label] of [['.game-toolbar', 'Sterowanie grą'], ['.game', 'Rozgrywka'], ['#options form button', 'Zamknij'], ['#help form button', 'Zamknij']]) {
+  for (const [selector, label] of [['.game-toolbar', 'Sterowanie grą'], ['.game', 'Rozgrywka'], ['#help form button', 'Zamknij']]) {
     document.querySelector(selector).setAttribute('aria-label', t(label));
   }
   for (const element of document.querySelectorAll('[data-t]')) element.textContent = t(element.dataset.t);
@@ -380,8 +397,12 @@ function renderShell() {
     item.append(title, ' · ' + t(rule));
     return item;
   }));
-  for (const info of $('options').querySelectorAll('.setting-info')) {
-    info.setAttribute('aria-label', t('Informacje o ustawieniu') + ': ' + info.parentElement.querySelector('label [data-t]').textContent);
+  const settingsTitle = settings.render(language);
+  settingsButton.title = settingsTitle;
+  $('toolbar-settings-label').textContent = settingsTitle;
+  for (const info of settingsDialog.querySelectorAll('.setting-item:not([data-gc-settings-undo]) .setting-info')) {
+    const label = info.parentElement.querySelector('.setting-caption > span').textContent;
+    info.setAttribute('aria-label', t('Informacje o ustawieniu') + ': ' + label);
   }
   updateThemeTrigger(themeName(theme), t('Motyw'));
   const full = $('game-area').classList.contains('game-fullscreen');
@@ -832,7 +853,7 @@ function render() {
     recordCompleted([[gameId, pointsRecord(match, activeDifficulty, totals[0], outcomeFor(totals))]]);
   }
   const showScores = $('show-scores').checked;
-  const showHistory = $('show-history').checked;
+  const showHistory = optionInput('show-history').checked;
   const trickHistory = $('trick-history');
   trickHistory.hidden = !$('show-trick-history').checked;
   if (trickHistory.hidden) trickHistory.open = false;
@@ -1410,19 +1431,13 @@ document.addEventListener('keydown', event => {
     setFullscreen(false);
   }
 });
-$('open-options').onclick = () => $('options').showModal();
-for (const [dialog, button] of [['options', 'open-options'], ['help', 'help-button'], ['game-picker', 'game-picker-button']]) {
+for (const [dialog, button] of [['help', 'help-button'], ['game-picker', 'game-picker-button']]) {
   $(dialog).addEventListener('close', () => {
     const source = $(button);
     const opener = source.hasAttribute('data-gc-folded') ? $('gc-toolbar-more') : source;
     opener.focus({ preventScroll: true });
   });
 }
-for (const info of $('options').querySelectorAll('.setting-info')) info.onclick = () => {
-  const note = $(info.getAttribute('aria-controls'));
-  note.hidden = !note.hidden;
-  info.setAttribute('aria-expanded', String(!note.hidden));
-};
 $('undo').onclick = () => restoreHistory(past, future);
 $('redo').onclick = () => restoreHistory(future, past);
 function saveOptions() {
@@ -1504,10 +1519,7 @@ const errorLabels = { locked: 6, unavailable: 7, invalid: 8, game: 9, version: 1
 
 function renderBackup() {
   const copy = transferCopy();
-  $('preferences-file-heading').textContent = copy[0];
-  $('export-preferences').textContent = copy[1];
-  $('import-preferences').textContent = copy[2];
-  $('preferences-status').textContent = (backupNotice ?? []).map(code => code === 'success'
+  backupControls.status.textContent = (backupNotice ?? []).map(code => code === 'success'
     ? copy[4] : transferErrors()[errorLabels[code] ?? errorLabels.invalid]).join(' ');
 }
 
@@ -1527,7 +1539,7 @@ function showImport(candidate) {
   $('confirm-progress').showModal();
 }
 
-$('export-preferences').onclick = () => {
+backupControls.exportButton.onclick = () => {
   try {
     const text = GamesChestBackup.stringify(currentPreferences(), mergeProgress(), backupSchema);
     const link = document.createElement('a');
@@ -1541,9 +1553,8 @@ $('export-preferences').onclick = () => {
   } catch { backupNotice = ['export']; }
   renderBackup();
 };
-$('import-preferences').onclick = () => $('preferences-file').click();
-$('preferences-file').onchange = async () => {
-  const input = $('preferences-file');
+backupControls.importButton.onclick = () => backupControls.file.click();
+backupControls.file.onchange = async ({ currentTarget: input }) => {
   const [file] = input.files;
   input.value = '';
   if (!file) return;
@@ -1568,7 +1579,7 @@ $('options').addEventListener('close', () => {
 });
 $('confirm-progress').addEventListener('close', () => {
   pendingBackup = undefined;
-  if ($('options').open) $('import-preferences').focus();
+  if (settingsDialog.open) backupControls.importButton.focus();
 });
 $('restore-progress').onclick = () => {
   if (!pendingBackup || !$('confirm-progress').open) return;
@@ -1581,7 +1592,7 @@ $('restore-progress').onclick = () => {
     return;
   }
   const preferences = imported.preferences;
-  for (const id of optionIds) $(id).checked = preferences[id];
+  for (const id of optionIds) optionInput(id).checked = preferences[id];
   $('language').value = preferences.language;
   $('difficulty').value = preferences.difficulty;
   $('play-pace').value = preferences['play-pace'];
@@ -1594,7 +1605,9 @@ $('restore-progress').onclick = () => {
   $('confirm-progress').close();
   render();
 };
-for (const id of optionIds) $(id).onchange = saveOptions;
+for (const id of optionIds) {
+  if (id !== 'show-history') optionInput(id).onchange = saveOptions;
+}
 $('language').onchange = saveOptions;
 $('difficulty').onchange = saveOptions;
 $('play-pace').onchange = saveOptions;

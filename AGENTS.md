@@ -56,6 +56,8 @@ Obowiązują [wspólne zasady Games Chest](../projekt/AGENTS.md).
 
 - Wprowadzenie korzysta z `shared-welcome.css` i przycisku `gc-dialog-button gc-dialog-close` z biblioteki UI. Zachowuj ponowne otwarcie z Ustawień i zapis wyboru „Nie wyświetlaj więcej”.
 
+- Okno Ustawień montuj przez `mountSettingsDialog` z modułu `settings`. Zachowuj klucz zapisu `show-history`, format kopii, ponawianie zapisu i lokalną obsługę wprowadzenia.
+
 - Etykiety aktywnych pól w Ustawieniach, ich wartości i tekst terminu zastosowania opcji korzystają z głównego koloru tekstu aktywnego motywu. Termin wyróżnia mniejsza czcionka. Arkusz `shared-settings.css` pochodzi z modułu `settings` w `@games-chest/ui`.
 
 - Moduł `players` dostarcza portrety i edytor. Ustawienia i edytor udostępniają blokadę edycji awatarów i imion. Po włączeniu ukrywaj ołówki we wszystkich widokach i zachowuj portrety bez akcji. Edycję można przywrócić w Ustawieniach.

@@ -1,3 +1,7 @@
+## 1.24.4
+
+- Okno Ustawień korzysta ze wspólnej obsługi zamykania, opcji Cofnij i Przywróć oraz kontrolek kopii. Zachowano dotychczasowe opcje Kierek i ponawianie zapisu.
+
 ## 1.24.3
 
 - Poprawiono narożniki na styku przycisku „Nowa gra” i strzałki.

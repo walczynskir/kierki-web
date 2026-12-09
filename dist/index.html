@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="./shared-victory.css?v=1.17.1">
 <link rel="stylesheet" href="./games-chest-menu.css?v=1.16.1">
 <script defer src="./games-chest-menu.js?v=1.16.1" data-game="kierki"></script>
-<link rel="stylesheet" href="vendor/games-chest-ui/shared-settings.css?v=1.24.2">
+<link rel="stylesheet" href="vendor/games-chest-ui/shared-settings.css?v=1.24.4">
 <link rel="stylesheet" href="./progress-bar.css?v=1.21.8">
 <link rel="stylesheet" href="./progress-summary.css?v=points-levels-1">
 <link rel="stylesheet" href="./card-backs.css?v=deck-themes-2">
@@ -29,7 +29,7 @@
 <script defer src="vendor/games-chest-ui/new-game-button.js?v=0.11.0"></script>
 <script defer src="vendor/games-chest-ui/game-toolbar.js?v=0.12.1"></script>
 <script defer src="vendor/games-chest-ui/new-game-dialog.js?v=0.23.0"></script>
-<script type="module" src="./app.js?v=1.24.1"></script>
+<script type="module" src="./app.js?v=1.24.4"></script>
 <link rel="stylesheet" href="shared-footer.css?v=safari-install-guide-1">
 <script defer src="shared-footer.js?v=resume-game-1"></script>
 <link rel="stylesheet" href="vendor/games-chest-ui/game-update.css">
@@ -72,7 +72,7 @@
       <button id="redo" data-gc-action="redo" type="button" aria-label="Przywróć" title="Przywróć" hidden disabled><span data-gc-toolbar-icon aria-hidden="true">↷</span><span data-gc-toolbar-label data-t="Przywróć">Przywróć</span></button>
       <button id="fullscreen" data-gc-action="fullscreen" type="button" aria-pressed="false"><span data-gc-toolbar-icon aria-hidden="true">⛶</span><span id="fullscreen-label" data-gc-toolbar-label></span></button>
       <button id="help-button" data-gc-action="help" type="button" aria-haspopup="dialog" aria-controls="help"><span data-gc-toolbar-icon aria-hidden="true">?</span><span data-gc-toolbar-label data-t="Jak grać">Jak grać</span></button>
-      <button id="open-options" data-gc-action="settings" type="button" class="shared-settings-button" aria-label="Ustawienia" title="Ustawienia" aria-haspopup="dialog" aria-controls="options"><span data-gc-toolbar-label data-t="Ustawienia">Ustawienia</span></button>
+      <button id="open-options" data-gc-action="settings" type="button" class="shared-settings-button" aria-label="Ustawienia" title="Ustawienia" aria-haspopup="dialog" aria-controls="options"><span id="toolbar-settings-label" data-gc-toolbar-label>Ustawienia</span></button>
     </div>
   </div>
   <section class="game gc-theme-scene-shell" data-gc-game-panel aria-label="Rozgrywka">
@@ -208,14 +208,11 @@
 <dialog id="options" class="shared-settings" aria-labelledby="options-title" aria-describedby="options-note">
   <form method="dialog" class="settings-shell">
     <header class="settings-header">
-      <div class="settings-heading"><h2 id="options-title" data-t="Ustawienia">Ustawienia</h2><button aria-label="Zamknij" autofocus class="gc-dialog-button gc-dialog-close">×</button></div>
+      <div class="settings-heading"><h2 id="options-title">Ustawienia</h2><button type="button" aria-label="Zamknij" autofocus class="settings-close gc-dialog-button gc-dialog-close"></button></div>
       <p id="options-note" class="settings-summary" data-t="Zmiany zapisują się automatycznie.">Zmiany zapisują się automatycznie.</p>
     </header>
     <div class="settings-body">
-      <div id="settings-save-error" class="settings-save-error" role="alert" hidden>
-        <p data-t="Nie udało się zapisać ustawień.">Nie udało się zapisać ustawień.</p>
-        <button id="settings-save-retry" type="button" data-t="Spróbuj ponownie" class="gc-dialog-button">Spróbuj ponownie</button>
-      </div>
+      <button id="settings-save-retry" type="button" data-gc-settings-retry data-t="Spróbuj ponownie" class="gc-dialog-button">Spróbuj ponownie</button>
       <fieldset class="settings-section">
         <legend data-t="Komputer">Komputer</legend>
         <div class="setting-item">
@@ -241,13 +238,7 @@
       </fieldset>
       <fieldset class="settings-section">
         <legend data-t="Wygląd i informacje">Wygląd i informacje</legend>
-        <div class="setting-item">
-          <div class="setting-row">
-            <label><input id="show-history" type="checkbox"><span class="setting-caption"><span data-t="Cofnij i Przywróć">Cofnij i Przywróć</span><small data-t="Działa od razu" class="setting-timing">Działa od razu</small></span></label>
-            <button type="button" class="setting-info gc-dialog-button" aria-expanded="false" aria-controls="show-history-note">ⓘ</button>
-          </div>
-          <p id="show-history-note" class="setting-description" data-t="Cofnij ostatnie zagranie" hidden>Cofnij ostatnie zagranie razem z odpowiedziami komputerów lub przywróć cofnięty ruch.</p>
-        </div>
+        <div data-gc-settings-undo></div>
         <div class="setting-item">
           <div class="setting-row">
             <label><input id="show-scores" type="checkbox"><span class="setting-caption"><span data-t="Pokaż punkty za lewę">Pokaż punkty za lewę</span><small data-t="Działa od razu" class="setting-timing">Działa od razu</small></span></label>
@@ -285,18 +276,9 @@
         </div>
       </fieldset>
       <section class="settings-section">
-        <button id="open-welcome" type="button" data-t="Wprowadzenie do Kierek" class="gc-dialog-button">Wprowadzenie do Kierek</button>
+        <button id="open-welcome" type="button" aria-haspopup="dialog" aria-controls="welcome" data-t="Wprowadzenie do Kierek" class="gc-dialog-button">Wprowadzenie do Kierek</button>
       </section>
-      <section class="settings-section" aria-labelledby="preferences-file-heading">
-        <h3 id="preferences-file-heading"></h3>
-        <p id="preferences-file-scope" class="settings-file-scope" data-t="Zakres kopii Kierek"></p>
-        <div class="settings-backup-actions">
-          <button id="export-preferences" type="button" class="gc-dialog-button"></button>
-          <button id="import-preferences" type="button" class="gc-dialog-button"></button>
-        </div>
-        <input id="preferences-file" type="file" accept=".json,application/json" hidden>
-        <p id="preferences-status" role="status"></p>
-      </section>
+      <section data-gc-settings-backup></section>
     </div>
   </form>
   <dialog id="confirm-progress" aria-labelledby="progress-import-title" aria-describedby="progress-import-description" translate="no">
@@ -387,7 +369,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="./credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.24.3</span>
+    <span id="footer-version" translate="no">v1.24.4</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
