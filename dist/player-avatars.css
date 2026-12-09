@@ -37,7 +37,7 @@
   text-overflow: ellipsis;
 }
 .table .seat.current strong::before { display: none; }
-:is(.seat, .puzzle-player).current .player-avatar-button {
+:is(.seat, .puzzle-player).current :is(.player-avatar-button, .player-avatar-static) {
   outline: 2px solid var(--gc-theme-current, #f7db86);
   outline-offset: 1px;
 }
@@ -80,7 +80,7 @@
     gap: 2px 6px;
   }
   #table .puzzle-player:is([data-position="north"], [data-position="south"]) .kierki-player-identity { display: contents; }
-  #table .puzzle-player:is([data-position="north"], [data-position="south"]) .player-avatar-button { grid-area: avatar; }
+  #table .puzzle-player:is([data-position="north"], [data-position="south"]) :is(.player-avatar-button, .player-avatar-static) { grid-area: avatar; }
   #table .puzzle-player:is([data-position="north"], [data-position="south"]) .gc-player-name { grid-area: name; justify-self: start; }
   #table .puzzle-player:is([data-position="north"], [data-position="south"]) .puzzle-player-info { grid-area: info; justify-content: start; }
 }
@@ -101,7 +101,7 @@
     max-inline-size: 100%;
   }
   .game-fullscreen #table.puzzle-table .kierki-player-identity { display: contents; }
-  .game-fullscreen #table.puzzle-table .player-avatar-button {
+  .game-fullscreen #table.puzzle-table :is(.player-avatar-button, .player-avatar-static) {
     grid-area: avatar;
     inline-size: 36px;
     block-size: 36px;

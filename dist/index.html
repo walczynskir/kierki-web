@@ -29,14 +29,14 @@
 <script defer src="vendor/games-chest-ui/new-game-button.js?v=0.11.0"></script>
 <script defer src="vendor/games-chest-ui/game-toolbar.js?v=0.12.1"></script>
 <script defer src="vendor/games-chest-ui/new-game-dialog.js?v=0.20.0"></script>
-<script type="module" src="./app.js?v=1.23.21"></script>
+<script type="module" src="./app.js?v=1.24.0"></script>
 <link rel="stylesheet" href="shared-footer.css?v=safari-install-guide-1">
 <script defer src="shared-footer.js?v=resume-game-1"></script>
 <link rel="stylesheet" href="vendor/games-chest-ui/game-update.css">
 <script defer src="vendor/games-chest-ui/game-update.js" data-version-url="version.json"></script>
 <script defer src="vendor/games-chest-ui/game-install.js"></script>
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-theme-components.css?v=0.10.3">
-<link rel="stylesheet" href="./player-avatars.css?v=1.18.0"><link rel="stylesheet" href="./shared-player-editor.css?v=1">
+<link rel="stylesheet" href="./player-avatars.css?v=1.24.0"><link rel="stylesheet" href="vendor/games-chest-ui/shared-player-editor.css">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="a4d24ffd-fa55-44e7-8c3b-dc5a5e42a2f2" data-domains="barbu.games-chest.com" data-tag="kierki" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true"></script>
 <script src="vendor/games-chest-ui/shared-theme-gallery.js?v=0.13.0"></script>
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-theme-gallery.css?v=0.13.0">
@@ -276,6 +276,13 @@
           </div>
           <p id="trick-history-note" class="setting-description" data-t="Opis historii ruchów" hidden></p>
         </div>
+        <div class="setting-item">
+          <div class="setting-row">
+            <label for="lock-avatar-editing"><input id="lock-avatar-editing" type="checkbox"><span class="setting-caption"><span id="lock-avatar-editing-label"></span><small data-t="Działa od razu" class="setting-timing">Działa od razu</small></span></label>
+            <button type="button" class="setting-info gc-dialog-button" aria-controls="lock-avatar-editing-note" aria-expanded="false">ⓘ</button>
+          </div>
+          <p id="lock-avatar-editing-note" class="setting-description" hidden></p>
+        </div>
       </fieldset>
       <section class="settings-section">
         <button id="open-welcome" type="button" data-t="Wprowadzenie do Kierek" class="gc-dialog-button">Wprowadzenie do Kierek</button>
@@ -380,7 +387,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="./credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.23.22</span>
+    <span id="footer-version" translate="no">v1.24.0</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>

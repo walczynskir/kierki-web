@@ -1,5 +1,5 @@
 import { mountScorecard } from './vendor/games-chest-ui/scorecard.js';
-import { createAvatarEditor } from './shared-player-editor.js?v=3';
+import { avatarEditingText, createAvatarEditor } from './vendor/games-chest-ui/shared-player-editor.js';
 import { pointsRecord, completionOutcome, validPointsRecord, summarizePoints, completedMatchWeight, cyclePartRecords } from './points-statistics.js?v=variant-rewards-1';
 import { earnedThemes, previousThemeRewards, rewardProgress, themeRewards } from './theme-rewards.js?v=1.20.0';
 import { suits, suit, rank, setTrump, legalCards, play, advance, computerTrump, computerView, computerCard, dealFinished } from './engine.js?v=training-contracts-2';
@@ -23,7 +23,7 @@ let timer;
 const past = [];
 const future = [];
 const optionsKey = 'games-chest-kierki-options-v1';
-const optionIds = ['show-scores', 'show-history', 'show-trick-history', 'lift-playable', 'auto-puzzle-pass', 'large'];
+const optionIds = ['show-scores', 'show-history', 'show-trick-history', 'lift-playable', 'auto-puzzle-pass', 'lock-avatar-editing', 'large'];
 const includesPuzzle = (variant = preferredVariant) => !variant.endsWith('without');
 const selectedFormat = (variant = preferredVariant) => ['classic', 'cycle'].find(format => variant.startsWith(format + '-')) ?? 'robbers';
 const formatOption = preferences => (['classic', 'cycle'].includes(preferences?.['match-format']) ? preferences['match-format'] + '-' : '')
@@ -78,12 +78,23 @@ const avatarEditor = createAvatarEditor({
   playerName, language: () => $('language').value, translate,
   getName: player => customNames[player], defaultName: player => t(seatNames[player]),
   maxNameLength: maxPlayerNameLength, onSave: render,
-  saveName(player, value) {
-    const names = customNames.slice();
-    names[player] = limitPlayerName(value);
-    if (!write(playerNamesKey, names)) return false;
-    customNames[player] = names[player];
-    return true;
+  editing: {
+    isLocked: () => $('lock-avatar-editing').checked,
+    save(player, { name, locked }) {
+      const names = customNames.slice();
+      names[player] = limitPlayerName(name);
+      const nameChanged = names[player] !== customNames[player];
+      if (nameChanged && !write(playerNamesKey, names)) return false;
+      if (locked !== $('lock-avatar-editing').checked &&
+          !persistProfile({ ...currentPreferences(), 'lock-avatar-editing': locked }, mergeProgress())) {
+        if (nameChanged) write(playerNamesKey, customNames);
+        return false;
+      }
+      $('lock-avatar-editing').checked = locked;
+      customNames[player] = names[player];
+      return true;
+    },
+    focusWhenLocked: '#open-options:not([data-gc-folded]), #gc-toolbar-more'
   }
 });
 
@@ -321,6 +332,8 @@ let shellState;
 function renderShell() {
   const root = document.documentElement;
   const language = $('language').value;
+  $('lock-avatar-editing-label').textContent = avatarEditingText('label', language);
+  $('lock-avatar-editing-note').textContent = avatarEditingText('detail', language);
   if (root.lang !== language) root.lang = language;
   const layoutDirection = direction(language);
   if (root.dir !== layoutDirection) root.dir = layoutDirection;
@@ -711,7 +724,7 @@ function renderPuzzleTable(names, legal, orderedHand) {
     caption.className = 'puzzle-player-caption';
     const identity = document.createElement('span');
     identity.className = 'kierki-player-identity';
-    identity.append(avatarEditor.button(player), title);
+    identity.append(avatarEditor.avatar(player), title);
     caption.append(identity, info);
     seat.append(caption, handSlot);
     seats.push(seat);
@@ -962,7 +975,7 @@ function render() {
     seatCards.append(handSlot, count);
     const seatName = document.createElement('div');
     seatName.className = 'seat-name';
-    seatName.append(avatarEditor.button(player), heading);
+    seatName.append(avatarEditor.avatar(player), heading);
     seat.append(seatName, seatCards);
     const fan = handFan(player, orderedHand);
     if (fan) handSlot.append(fan);
@@ -1052,7 +1065,8 @@ function render() {
     });
     const playerLabel = document.createElement('span');
     playerLabel.className = 'score-player';
-    playerLabel.append(badge, avatarEditor.thumbnail(player), historyButton, edit);
+    playerLabel.append(badge, avatarEditor.thumbnail(player), historyButton);
+    if (!$('lock-avatar-editing').checked) playerLabel.append(edit);
     heading.append(playerLabel);
     row.append(heading);
     const negative = scores.negative[player];
@@ -1444,13 +1458,14 @@ const formatBackupOptions = {
   ...legacyBackupOptions,
   'match-format': value => ['robbers', 'classic', 'cycle'].includes(value)
 };
+const puzzlePassBackupOptions = {
+  ...formatBackupOptions,
+  'auto-puzzle-pass': value => typeof value === 'boolean'
+};
 const backupSchema = {
   game: 'kierki',
   languages,
-  options: {
-    ...formatBackupOptions,
-    'auto-puzzle-pass': value => typeof value === 'boolean'
-  },
+  options: { ...puzzlePassBackupOptions, 'lock-avatar-editing': value => typeof value === 'boolean' },
   validProgress(progress) {
     if (!progress || Object.keys(progress).length !== 2 || !Object.hasOwn(progress, 'results')
       || !Array.isArray(progress.unlockedThemes) || new Set(progress.unlockedThemes).size !== progress.unlockedThemes.length
@@ -1461,7 +1476,7 @@ const backupSchema = {
   }
 };
 function parseBackup(text) {
-  const optionSchemas = [backupSchema.options, formatBackupOptions, legacyBackupOptions, liftBackupOptions, paceBackupOptions, puzzleBackupOptions, difficultyBackupOptions, previousBackupOptions];
+  const optionSchemas = [backupSchema.options, puzzlePassBackupOptions, formatBackupOptions, legacyBackupOptions, liftBackupOptions, paceBackupOptions, puzzleBackupOptions, difficultyBackupOptions, previousBackupOptions];
   for (const options of optionSchemas) {
     try {
       const candidate = GamesChestBackup.parse(text, { ...backupSchema, options });
@@ -1472,6 +1487,7 @@ function parseBackup(text) {
       candidate.preferences['lift-playable'] ??= $('lift-playable').checked;
       candidate.preferences['show-trick-history'] ??= $('show-trick-history').checked;
       candidate.preferences['auto-puzzle-pass'] ??= false;
+      candidate.preferences['lock-avatar-editing'] ??= $('lock-avatar-editing').checked;
       return candidate;
     } catch (error) {
       if (error.code !== 'invalid' || options === previousBackupOptions) throw error;

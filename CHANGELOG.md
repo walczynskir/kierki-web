@@ -1,3 +1,7 @@
+## 1.24.0
+
+- Wspólny edytor awatarów pozwala zablokować ich edycję i zmianę imion. Blokada ukrywa ołówki przy stole i w punktacji, a edycję można przywrócić w Ustawieniach.
+
 ## 1.23.22
 
 - Ujednolicono kolor etykiet aktywnych pól w Ustawieniach we wszystkich motywach.
