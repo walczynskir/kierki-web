@@ -1097,7 +1097,7 @@ function renderMainScorecard(names, scores, totals) {
     badge.title = t('Miejsce {place}', place);
     badge.setAttribute('aria-hidden', 'true');
     const label = document.createElement('bdi');
-    label.className = 'score-player-name';
+    label.className = 'gc-scorecard__action-label';
     label.textContent = name;
     const portrait = avatarEditor.thumbnail(player);
     historyButton.className = 'score-history-button';
@@ -1108,12 +1108,12 @@ function renderMainScorecard(names, scores, totals) {
     historyButton.replaceChildren(badge, portrait, label);
 
     const playerControls = document.createElement('span');
-    playerControls.className = 'score-player';
+    playerControls.className = 'gc-scorecard__row-actions';
     historyButton.replaceWith(playerControls);
     playerControls.append(historyButton);
     if (!$('lock-avatar-editing').checked) {
       const edit = button('✎', () => avatarEditor.open(player, '#score-edit-player-' + player));
-      edit.className = 'score-edit-name';
+      edit.className = 'gc-scorecard__secondary-action';
       edit.id = 'score-edit-player-' + player;
       edit.setAttribute('aria-haspopup', 'dialog');
       edit.setAttribute('aria-controls', 'avatar-dialog');

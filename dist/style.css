@@ -1014,41 +1014,11 @@ body:has(.game-fullscreen) { overflow: hidden; }
 
 #match-scores-table { --gc-scorecard-category-width: 39%; }
 #scores tr { cursor: pointer; }
-.score-player {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-}
-#match-scores-table :is(.score-history-button, .score-edit-name) {
-  min-block-size: 28px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-}
-#match-scores-table .score-history-button {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  gap: 2px;
-  min-inline-size: 0;
-  color: inherit;
-}
 .score-place {
   flex: none;
   padding-inline: .15em;
   background: var(--palette-wash);
   text-align: center;
-}
-.score-player-name {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  text-decoration: underline;
-}
-#match-scores-table .score-edit-name {
-  flex: none;
-  min-inline-size: 22px;
-  color: var(--palette-accent);
 }
 #deal-score-history {
   border-top: 1px solid var(--line);

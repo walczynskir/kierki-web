@@ -1,3 +1,7 @@
+## 1.25.6
+
+- Kompaktowy wygląd akcji w głównej punktacji pochodzi ze wspólnego modułu `scorecard`.
+
 ## 1.25.5
 
 - W głównej punktacji miejsce, portret i nazwa gracza znów mieszczą się w jednym wierszu. Usunięto ramkę wokół nazwy gracza.
