@@ -1,3 +1,7 @@
+## 1.25.5
+
+- W głównej punktacji miejsce, portret i nazwa gracza znów mieszczą się w jednym wierszu. Usunięto ramkę wokół nazwy gracza.
+
 ## 1.25.4
 
 - Główna punktacja korzysta ze wspólnej tabeli. Wybór gracza rozwija punkty za rozdania i wyróżnia jego kolumnę.

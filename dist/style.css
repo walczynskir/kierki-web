@@ -1019,17 +1019,23 @@ body:has(.game-fullscreen) { overflow: hidden; }
   align-items: center;
   gap: 2px;
 }
-.gc-scorecard .score-history-button {
+#match-scores-table :is(.score-history-button, .score-edit-name) {
+  min-block-size: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+#match-scores-table .score-history-button {
   display: flex;
   flex: 1;
   align-items: center;
-  gap: .25em;
+  gap: 2px;
   min-inline-size: 0;
-  padding-inline: .25em;
+  color: inherit;
 }
 .score-place {
   flex: none;
-  padding-inline: .2em;
+  padding-inline: .15em;
   background: var(--palette-wash);
   text-align: center;
 }
@@ -1037,21 +1043,12 @@ body:has(.game-fullscreen) { overflow: hidden; }
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  text-decoration: underline;
 }
-.score-edit-name {
+#match-scores-table .score-edit-name {
   flex: none;
-  padding-inline: .2em;
-  border: 0;
-  background: transparent;
+  min-inline-size: 22px;
   color: var(--palette-accent);
-}
-@media (max-width: 420px) {
-  .gc-scorecard .score-history-button {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    row-gap: 0;
-  }
-  .score-player-name { grid-column: 1 / -1; }
 }
 #deal-score-history {
   border-top: 1px solid var(--line);
