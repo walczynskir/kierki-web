@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="./progress-bar.css?v=1.21.8">
 <link rel="stylesheet" href="./progress-summary.css?v=points-levels-1">
 <link rel="stylesheet" href="./card-backs.css?v=deck-themes-2">
-<link rel="stylesheet" href="./style.css?v=1.26.2">
+<link rel="stylesheet" href="./style.css?v=1.26.3">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=0.40.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-button.css?v=0.26.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-toolbar.css?v=0.25.1">
@@ -29,7 +29,7 @@
 <script defer src="vendor/games-chest-ui/new-game-button.js?v=0.11.0"></script>
 <script defer src="vendor/games-chest-ui/game-toolbar.js?v=0.12.1"></script>
 <script defer src="vendor/games-chest-ui/new-game-dialog.js?v=0.40.0"></script>
-<script type="module" src="./app.js?v=1.26.2"></script>
+<script type="module" src="./app.js?v=1.26.3"></script>
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-footer.css">
 <script defer src="vendor/games-chest-ui/shared-footer.js"></script>
 <link rel="stylesheet" href="vendor/games-chest-ui/game-update.css">
@@ -48,9 +48,10 @@
 <link rel="stylesheet" href="vendor/games-chest-ui/game-panel.css?v=0.13.10">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-header.css?v=0.25.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/trump-picker.css?v=0.39.0">
+<link rel="stylesheet" href="vendor/games-chest-ui/game-page.css?v=0.41.0">
 </head>
-<body class="gc-theme-scene-page">
-<header class="masthead gc-theme-header" data-gc-game-header>
+<body class="gc-theme-scene-page gc-game-page" data-gc-page-scroll="main">
+<header data-gc-page-part="header" class="masthead gc-theme-header" data-gc-game-header>
   <div class="round header-top"><h1 data-gc-header-brand><img src="./kierki-icon-proposal-v2.png" width="32" height="32" alt=""><bdi id="game-name" translate="no">Kierki</bdi></h1>
     <div class="accessibility-controls"><button id="contrast" data-gc-contrast aria-pressed="false">Kontrast</button><label data-gc-header-text-size><input id="large" type="checkbox"> A+</label></div>
   </div>
@@ -59,13 +60,13 @@
     <button id="theme" class="gc-theme-trigger" type="button">Klasyczny</button>
   </div>
 </header>
-<main id="game-area" class="gc-card-game-layout">
-  <button id="my-progress" class="progress-bar" aria-haspopup="dialog" aria-controls="progress-dialog" translate="no">
+<main id="game-area" class="gc-game-page__main">
+  <button id="my-progress" data-gc-page-part="progress" class="progress-bar" aria-haspopup="dialog" aria-controls="progress-dialog" translate="no">
     <strong id="progress-name">Moje postępy</strong>
     <span class="progress-count"><span aria-hidden="true">✓</span> <bdi id="progress-wins">0</bdi></span>
     <span class="progress-count" id="progress-next" hidden><span aria-hidden="true">🎁</span> <bdi id="progress-next-count"></bdi></span>
     <span class="progress-chevron" aria-hidden="true">›</span></button>
-  <div class="game-toolbar" aria-label="Sterowanie grą" role="group">
+  <div class="game-toolbar" data-gc-page-part="toolbar" aria-label="Sterowanie grą" role="group">
     <div id="new-game-controls" translate="no"></div>
     <div class="game-tools"><button id="game-picker-button" data-gc-action="games" type="button" aria-haspopup="dialog" aria-controls="game-picker" aria-label="Inne gry" translate="no">
 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg><span class="toolbar-label" data-gc-toolbar-label>Inne gry</span></button>
@@ -76,7 +77,7 @@
       <button id="open-options" data-gc-action="settings" type="button" class="shared-settings-button" aria-label="Ustawienia" title="Ustawienia" aria-haspopup="dialog" aria-controls="options"><span id="toolbar-settings-label" data-gc-toolbar-label>Ustawienia</span></button>
     </div>
   </div>
-  <section class="game gc-theme-scene-shell" data-gc-game-panel aria-label="Rozgrywka">
+  <section data-gc-page-part="board" class="game gc-theme-scene-shell" data-gc-game-panel aria-label="Rozgrywka">
     <div class="game-context">
       <div class="round"><h2 id="round"></h2><span id="trump"></span></div>
       <p id="dealer"></p>
@@ -373,7 +374,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.26.2</span>
+    <span id="footer-version" translate="no">v1.26.3</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>

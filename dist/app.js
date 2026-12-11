@@ -1423,6 +1423,7 @@ $('scorecard').querySelector('summary').addEventListener('click', event => {
 function setFullscreen(full) {
   const area = $('game-area');
   if (area.classList.toggle('game-fullscreen', full)) area.scrollTop = 0;
+  document.body.toggleAttribute('data-gc-page-fullscreen', full);
   renderScorecard();
   renderShell();
 }

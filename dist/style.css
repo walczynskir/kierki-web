@@ -1,7 +1,8 @@
 :root { color-scheme: light; font: 16px/1.45 system-ui, sans-serif; color: #20362d; background: #ecf0e5; --paper: #faf7ec; --green: #155941; --line: #aebcaf; }
 * { box-sizing: border-box; }
 body { margin: 0; }
-.masthead, main { max-width: 760px; margin: auto; padding: 12px clamp(10px, 3vw, 24px); }
+.masthead { max-width: 760px; margin: auto; padding: 12px clamp(10px, 3vw, 24px); }
+.gc-game-page { --gc-page-inline-inset: clamp(10px, 3vw, 24px); --gc-page-fullscreen-inset: 8px; --gc-page-fullscreen-gap: 0px; }
 .masthead, .round { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 h1, h2, h3, p { margin: 0; }
 h1 { font: bold 2rem Georgia, serif; }
@@ -516,17 +517,7 @@ footer .games-chest-menu .recent-games-icons a { background: var(--paper); color
 .opponent-hand { min-height: calc(var(--card-height) + 3px); }
 .opponent-hand i { width: var(--card-width); height: var(--card-height); }
 .opponent-hand i + i { margin-inline-start: calc(1.7px - var(--card-width)); }
-#game-area.game-fullscreen {
-  position: fixed;
-  z-index: 10;
-  inset: 0;
-  max-width: none;
-  overflow: auto;
-  background: var(--palette-bg, #ecf0e5);
-  padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
-}
-.game-fullscreen > :is(.game,.game-toolbar,.scorecard) { max-width: 720px; margin-inline: auto; }
-.game-fullscreen #my-progress { display: none; }
+.game-fullscreen > :is(.game,.game-toolbar,.scorecard) { inline-size: 100%; max-width: 720px; margin-inline: auto; }
 /* Thumbnails each start with an independent scenery value. */
 :where(.theme-preview) { --scenery-image: initial; }
 .theme-preview {
@@ -875,10 +866,7 @@ footer .games-chest-menu .recent-games-icons a { background: var(--paper); color
   #scorecard table:not(.gc-scorecard) :is(th, td) { padding-inline: 2px; overflow-wrap: anywhere; }
 }
 
-:root:has(.game-fullscreen),
-body:has(.game-fullscreen) { overflow: hidden; }
 #game-area.game-fullscreen {
-  overscroll-behavior: contain;
   container-type: size;
   overflow: clip;
 }

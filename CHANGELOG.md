@@ -1,3 +1,7 @@
+## 1.26.3
+
+- Nagłówek, pasek postępów, belka i stopka korzystają ze wspólnego szablonu strony Games Chest.
+
 ## 1.26.2
 
 - Ostrzeżenie w oknie nowej gry korzysta również z typografii i koloru tekstu wspólnego komponentu.
