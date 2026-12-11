@@ -1,8 +1,8 @@
 {
   "format": 1,
   "package": "@games-chest/ui",
-  "version": "0.37.0",
-  "revision": "6f1f6f748a63f9ddd9308cd148a109e28c457776",
+  "version": "0.39.0",
+  "revision": "488a8ca307fe38ded56ad66551a9dcf282f2fffb",
   "game": "kierki-web",
   "modules": [
     "contrast-control",
@@ -19,6 +19,7 @@
     "settings",
     "theme",
     "theme-gallery",
+    "trump-picker",
     "welcome"
   ],
   "files": {
@@ -39,11 +40,11 @@
     "garden.webp": "ab8054dc6ce251f6faa46d7988d969493fdf5199d19be291b6a0f7e9f01abdd7",
     "orange-grove.webp": "2c6a514f00f3115d4cb44735ab49c962cb64660ffc90eb92c21a56a6cd6f69bb",
     "shared-footer.css": "e6d65266e24ca2f29e517689065a3f011af18e93469670cbd5028942f2cefb69",
-    "shared-footer.js": "a57c348a07286de914dc8d2345633cef89b107c19dc748155b3fbde6e83f1888",
+    "shared-footer.js": "78e41e48b59190cb166fa64f88fe6e6469cc4c59da79a67a8b3f869353e9da9d",
     "classic-control-borders.css": "f5f974938624ef25d3cf49ab500fd168e61b898b52b46e8a45c26daaf2e83427",
     "shared-palettes.css": "67c29ace85a524fbfdc30bad8cbabe093edac66dd9a8aa789706cfc5167dc473",
     "game-panel.css": "80e2d056df299c714715dfd0a2315929347333ca2f3df4c80e0fdf7b225f70d0",
-    "game-header.css": "e8ceb1aa0fe9ab88b139bc78c22b0b7cbd2dadb588921a6b232d5680163b0c8c",
+    "game-header.css": "09bbb5fe63523d7c650554938a75c0a1eb8a7082ad62c72fb829219ce76b136f",
     "game-header.js": "7a257db7ee1af3ab211205bd3630443c3b38f961d583b450d0b7013d591e4dec",
     "language-menu.js": "c7b6ff524b5b36061356edc6bfad82bbfb7dcc850f90e0c73d7bdc23e3bbe962",
     "language-flags.png": "191ce25120ed6cd0a7d3763b59b66a5e13d89c09a1f01c6dc95e299ddad163b1",
@@ -68,6 +69,8 @@
     "scorecard.css": "cf7a710a548144f544c6129b94f68acb0e2272903b00b348099f6ace3eaecea2",
     "scorecard.js": "ca6dc6ad264a2d99fc62c12be50e0cb459deb05010e7d6b7f6af22f1b3030012",
     "player-avatar.js": "9d20ea03750e522916d99e716a183337a19387b491ea446db1297c15533f6a26",
-    "player-avatar.css": "eb0e70302197f386aab33fca2dc38964a46c3da13749dc536114907477e2be4b"
+    "player-avatar.css": "eb0e70302197f386aab33fca2dc38964a46c3da13749dc536114907477e2be4b",
+    "trump-picker.css": "342eba059c4a8fae5bd991ec3031acf90f253e1ddd7308048e5f6c7931ec9019",
+    "trump-picker.js": "ffd61f9168a631180e0f3289f036849bb0f3fab52e3ab2304dfb041671740bc1"
   }
 }

@@ -1,6 +1,7 @@
 import { withPlayerTurnIndicator } from './vendor/games-chest-ui/player-avatar.js';
 import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.31.1';
 import { mountScorecard } from './vendor/games-chest-ui/scorecard.js';
+import { createTrumpPicker } from './vendor/games-chest-ui/trump-picker.js?v=0.39.0';
 import { avatarEditingText, createAvatarEditor } from './vendor/games-chest-ui/shared-player-editor.js';
 import { pointsRecord, completionOutcome, validPointsRecord, summarizePoints, completedMatchWeight, cyclePartRecords } from './points-statistics.js?v=variant-rewards-1';
 import { earnedThemes, previousThemeRewards, rewardProgress, themeRewards } from './theme-rewards.js?v=1.20.0';
@@ -10,7 +11,7 @@ import { decideHardCard, decideHardPuzzleCard, decideHardTrump } from './hard-de
 import { newMatch, nextTrainingDealer, nextSeat, legacyMatch, matchLength, matchScores, nextMatchDeal, cycleLength, cycleTotals, nextCycleMatch } from './match.js?v=training-dealer-1';
 import { computerPuzzleCard, playPuzzle, puzzleCards } from './puzzle.js?v=puzzle-history-1';
 
-import { direction, gameName, languages, rankLabel, translate } from './locale.js?v=1.20.0';
+import { direction, gameName, languages, rankLabel, translate } from './locale.js?v=1.26.0';
 
 const seatNames = ['Ty', 'Zachód', 'Północ', 'Wschód'];
 const seatPositions = ['south', 'west', 'north', 'east'];
@@ -827,7 +828,6 @@ function render() {
   const robber = game.mode === 'robber';
   const contract = trainingContracts[game.mode];
   const choosingTrump = game.phase === 'trump' && game.leader === 0;
-  $('no-trump').hidden = !choosingTrump;
   const names = seatNames.map((_, player) => playerName(player));
   const lastDeal = match.number === matchLength(match);
   const scores = matchScores(match, game);
@@ -881,7 +881,7 @@ function render() {
     : rankLabel(rank(moveCard), $('language').value) + suit(moveCard)) : '';
   cue.hidden = !tableAction.hidden || (!choosingTrump
     && (game.phase !== 'play' || game.turn !== 0 || puzzle && !legal.length));
-  cue.textContent = t(choosingTrump ? 'Kliknij kartę poniżej stołu, aby wybrać atu.'
+  cue.textContent = t(choosingTrump ? 'Wybierz atu'
     : puzzle ? 'Kliknij kartę poniżej stołu, aby ją dołożyć.' : 'Kliknij kartę poniżej stołu, aby ją zagrać.');
   $('round').textContent = (cyclePart ? t('Partia') + ' ' + cyclePart + '/' + cycleLength + ' · ' : '')
     + (match.single ? t('Trening') : match.number + ' / ' + matchLength(match))
@@ -959,6 +959,13 @@ function render() {
   const result = game.phase === 'review' ? game.tricks.at(-1) : null;
   const collectedTricks = result ? game.tricks.slice(0, -1) : game.tricks;
   const hand = game.phase === 'done' ? [] : choosingTrump ? game.hands[0].slice(0, 7) : game.hands[0];
+  if (choosingTrump) actions.append(createTrumpPicker({
+    label: t('Wybierz atu'),
+    language: $('language').value,
+    availableSuits: hand.map(suit),
+    noTrumpLabel: t('Bez atu'),
+    onChoose: chooseTrump,
+  }));
   $('hand').closest('.hand-area').hidden = game.phase === 'done';
   const orderedHand = [...hand].sort((a, b) => a - b);
   $('table').classList.toggle('table-with-scores', showScores);
@@ -1029,15 +1036,11 @@ function render() {
   $('hand').classList.toggle('lift-playable', $('lift-playable').checked);
   $('hand').style.setProperty('--gaps', Math.max(1, hand.length - 1));
   $('hand').replaceChildren(...orderedHand.map((card, index) => {
-    const control = face(button('', () => {
-      if (choosingTrump) chooseTrump(suit(card));
-      else layCard(card, control);
-    }), card);
+    const control = face(choosingTrump ? document.createElement('span') : button('', () => layCard(card, control)), card);
     const offset = (index - (hand.length - 1) / 2) / Math.max(1, (hand.length - 1) / 2);
     control.style.setProperty('--drop', 9 * offset ** 2 + 'px');
-    control.disabled = !choosingTrump && !legal.includes(card);
-    if (choosingTrump) control.setAttribute('aria-label',
-      t('Wybierz atu') + ': ' + control.getAttribute('aria-label'));
+    if (choosingTrump) control.setAttribute('role', 'img');
+    else control.disabled = !legal.includes(card);
     return control;
   }));
   $('hand-title').textContent = choosingTrump ? t('Pierwsze siedem kart') : t('Twoje karty');
@@ -1350,7 +1353,6 @@ newGameDialog.addEventListener('close', () => {
 $('trick-history').addEventListener('toggle', event => {
   if (event.currentTarget.open) renderTrickHistory();
 });
-$('no-trump').onclick = () => chooseTrump(null);
 $('help-button').onclick = () => $('help').showModal();
 
 const welcomePreferenceKey = 'games-chest-kierki-hide-welcome';

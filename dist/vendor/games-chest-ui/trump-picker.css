@@ -1,0 +1,69 @@
+.gc-trump-picker {
+  flex: 1 1 100%;
+  min-inline-size: 0;
+  container-type: inline-size;
+}
+
+.gc-trump-picker__options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(3px, calc(3cqi - 2.5px), 6px);
+}
+
+.gc-trump-picker__options button {
+  box-sizing: border-box;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  border: 1px solid var(--palette-control-line);
+  border-radius: var(--palette-control-radius);
+  background: var(--palette-paper);
+  color: var(--palette-ink);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.gc-trump-picker__options > .gc-trump-picker__suit {
+  inline-size: 44px;
+  padding: 0;
+  font-size: 1.36em;
+  line-height: 1.05;
+}
+
+.gc-trump-picker__options > [data-suit="♥"],
+.gc-trump-picker__options > [data-suit="♦"] {
+  color: color-mix(in srgb, #cc3857 67%, var(--palette-ink));
+}
+
+.gc-trump-picker__alternative {
+  display: flex;
+  justify-content: center;
+  max-inline-size: 100%;
+}
+
+.gc-trump-picker__options .gc-trump-picker__no-trump {
+  max-inline-size: 100%;
+  padding: .35em .7em;
+  overflow-wrap: anywhere;
+}
+
+.gc-trump-picker__options button:enabled:hover {
+  background: var(--palette-wash);
+}
+
+.gc-trump-picker__options button:focus-visible {
+  outline: 2px solid var(--palette-accent);
+  outline-offset: 1px;
+}
+
+.gc-trump-picker__options button:disabled {
+  opacity: .48;
+  cursor: default;
+}
+
+@container (max-width: 290px) {
+  .gc-trump-picker__alternative {
+    flex-basis: 100%;
+  }
+}

@@ -1,4 +1,4 @@
-import { extraLanguages, extraTranslations } from './locale-extra.js?v=1.20.0';
+import { extraLanguages, extraTranslations } from './locale-extra.js?v=1.26.0';
 
 export const languages = ['pl', 'en', ...extraLanguages];
 const gameNames = { en: 'Barbu-King', de: 'Barbu', es: 'Barbu', fr: 'Barbu', it: 'Barbu', uk: 'Кєркі', ar: 'باربو كينغ', hi: 'क्येर्की', 'zh-Hans': '凯尔基' };
@@ -78,7 +78,7 @@ const english = {
   'Pomoc Kierek rozbojniki': 'Four Robber deals followed by four Recovery deals, with optional Eights at the end.',
   'Pomoc Kierek wyjscie w kiery': 'In No Hearts, No King of Hearts, and Robber, you can lead hearts only if you have no other suit. A penalty contract can end early once all its penalty cards have been taken.',
   'Pomoc Kierek punkty odgrywki': 'Try to take as many tricks as possible. Each trick earns 5 points in Classic and the four-match series, or 10 in Robber matches and single-contract practice.',
-  'Pomoc Kierek atu': 'The opening player chooses trump by tapping one of their first seven cards, or chooses No trump. Follow suit if you can. If you cannot, play a trump if possible and overtrump if you can. When following suit in no-trump play, you must beat the highest card already played if possible.',
+  'Pomoc Kierek atu': 'The opening player chooses a suit present in their first seven cards or chooses No trump. Follow suit if you can. If you cannot, play a trump if possible and overtrump if you can. When following suit in no-trump play, you must beat the highest card already played if possible.',
   'Pomoc Kierek pas automatyczny': 'If you have no legal move, tap the table to pass. In Settings, you can choose to pass automatically.',
   'Pomoc Kierek punktacja': 'The highest total wins. Open Scores under the table and tap a player’s row to see points by deal. The pencil lets you change that player’s name.',
   'Pomoc Kierek ustawienia': 'Set the computer difficulty and pace in Settings. You can also enable Undo, Redo and trick history, or reopen the introduction. Settings also contains backup and restore.',
@@ -144,7 +144,6 @@ const english = {
   'Zagraj ponownie': 'Play again', 'Ukończone partie': 'Completed games', 'Wygrane': 'Wins', 'Rozliczone partie': 'Games recorded',
   'Liczba wziętych lew': 'Tricks taken', 'Karty w ręce': 'Cards in hand', 'Twoje karty': 'Your cards',
   'Pierwsze siedem kart': 'First seven cards', 'Komputer wybiera atu.': 'Computer is choosing a trump suit.',
-  'Kliknij kartę poniżej stołu, aby wybrać atu.': 'Tap a card below the table to choose trump.',
   'Wybór atu': 'Trump selection',
   'Wybierz atu': 'Choose trump',
   'Ty': 'You', 'Zachód': 'West', 'Północ': 'North', 'Wschód': 'East',
@@ -180,7 +179,7 @@ const polish = {
   'Pomoc Kierek rozbojniki': 'Cztery Rozbójniki i cztery Odgrywki. Na końcu można dołączyć Układankę.',
   'Pomoc Kierek wyjscie w kiery': 'W „Nie brać kierów”, „Nie brać króla kier” i Rozbójniku możesz wyjść w kiery tylko wtedy, gdy nie masz innego koloru. Kontrakt ujemny może skończyć się wcześniej, gdy wszystkie karne karty zostały już wzięte.',
   'Pomoc Kierek punkty odgrywki': 'Staraj się wziąć jak najwięcej lew. Każda daje 5 pkt w partii klasycznej i w cyklu, a 10 pkt w wariancie Rozbójniki oraz w treningu.',
-  'Pomoc Kierek atu': 'Rozpoczynający wybiera atu, klikając jedną z pierwszych siedmiu kart, albo wybiera „Bez atu”. Jeśli możesz, dokładasz do koloru wyjścia. Jeśli nie możesz, zagrywasz atut, gdy go masz, i przebijasz wyższym atutem, jeśli możesz. Bez atu musisz przebić w kolorze wyjścia, jeśli masz wyższą kartę.',
+  'Pomoc Kierek atu': 'Rozpoczynający wybiera kolor z pierwszych siedmiu kart albo wybiera „Bez atu”. Jeśli możesz, dokładasz do koloru wyjścia. Jeśli nie możesz, zagrywasz atut, gdy go masz, i przebijasz wyższym atutem, jeśli możesz. Bez atu musisz przebić w kolorze wyjścia, jeśli masz wyższą kartę.',
   'Pomoc Kierek pas automatyczny': 'Jeśli nie masz pasującej karty, kliknij stół, aby spasować. W ustawieniach możesz włączyć automatyczne pasowanie.',
   'Pomoc Kierek punktacja': 'Wygrywa najwyższy wynik łączny. Rozwiń Punktację poniżej stołu i kliknij wiersz gracza, aby zobaczyć punkty za poszczególne rozdania. Ołówek pozwala zmienić imię gracza.',
   'Pomoc Kierek ustawienia': 'W Ustawieniach zmienisz poziom trudności komputerów i tempo gry. Możesz tam też włączyć cofanie i przywracanie ruchów, historię lew, ponownie otworzyć wprowadzenie oraz zapisać lub przywrócić kopię.',

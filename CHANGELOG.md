@@ -1,3 +1,7 @@
+## 1.26.0
+
+- W Odgrywce wybierasz atu na wspólnej belce. Dostępne są kolory z pierwszych siedmiu kart i opcja „Bez atu”.
+
 ## 1.25.6
 
 - Kompaktowy wygląd akcji w głównej punktacji pochodzi ze wspólnego modułu `scorecard`.

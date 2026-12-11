@@ -196,7 +196,6 @@ button:disabled { cursor: default; }
   padding-block: 3px 11px;
 }
 .hand.empty-hand { min-height: 0; padding: 0; }
-.hand-heading #no-trump { margin-block: 4px; }
 .hand .card {
   flex: 0 0 var(--card-width);
   height: var(--card-height);

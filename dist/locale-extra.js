@@ -173,7 +173,6 @@ Karty w ręce|Handkarten|Cartas en mano|Cartes en main|Carte in mano|Карти 
 Twoje karty|Deine Karten|Tus cartas|Vos cartes|Le tue carte|Ваші карти|بطاقاتك|आपके पत्ते|你的手牌
 Pierwsze siedem kart|Erste sieben Karten|Primeras siete cartas|Sept premières cartes|Prime sette carte|Перші сім карт|أول سبع بطاقات|पहले सात पत्ते|前七张牌
 Komputer wybiera atu.|Der Computer wählt Trumpf.|La computadora elige triunfo.|L’ordinateur choisit l’atout.|Il computer sceglie la briscola.|Комп’ютер обирає козир.|الحاسوب يختار الحكم.|कंप्यूटर तुरुप चुन रहा है।|电脑正在选将。
-Kliknij kartę poniżej stołu, aby wybrać atu.|Tippe unterhalb des Tisches auf eine Karte, um Trumpf zu wählen|Toca una carta debajo de la mesa para elegir triunfo|Touchez une carte sous la zone de jeu pour choisir l’atout|Tocca una carta sotto il tavolo per scegliere la briscola|Торкніться карти нижче столу, щоб обрати козир|المس بطاقة أسفل الطاولة لاختيار الحكم|तुरुप चुनने के लिए मेज़ के नीचे कोई पत्ता छुएँ|点按牌桌下方的一张牌来选将
 Wybór atu|Trumpfwahl|Elección del triunfo|Choix de l’atout|Scelta della briscola|Вибір козиря|اختيار الحكم|तुरुप का चुनाव|选择将牌
 Wybierz atu|Trumpf wählen|Elige triunfo|Choisissez l’atout|Scegli la briscola|Оберіть козир|اختر الحكم|तुरुप चुनें|选将
 Ty|Du|Tú|Vous|Tu|Ви|أنت|आप|你
