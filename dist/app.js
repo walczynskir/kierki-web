@@ -1252,7 +1252,6 @@ const showNewGameDialog = GamesChestNewGameDialog.mount(newGameDialog);
 const variantTabs = [$('choose-full-match'), $('choose-single-contract')];
 const trainingDealerSelect = $('training-dealer');
 const restartWarning = $('restart-warning');
-const newGameFooter = newGameDialog.querySelector('.gc-new-game-dialog__footer');
 let automaticTrainingDealer;
 function selectedTrainingDealer() {
   return trainingDealerSelect.value === '' ? automaticTrainingDealer : Number(trainingDealerSelect.value);
@@ -1310,8 +1309,6 @@ function openNewGameDialog(opener, chooseVariant) {
 
   $('variant-picker').hidden = !chooseVariant;
   newGameDialog.toggleAttribute('data-gc-dialog-fixed-height', chooseVariant);
-  if (chooseVariant) newGameFooter.prepend(restartWarning);
-  else $('training-save-error').before(restartWarning);
   if (chooseVariant) prepareTrainingDealer();
   selectNewGameVariant(practice ? preferredVariant : selection);
   selectNewGameVariant(practice ? selection : 'single-no-tricks');

@@ -1,3 +1,7 @@
+## 1.26.2
+
+- Ostrzeżenie w oknie nowej gry korzysta również z typografii i koloru tekstu wspólnego komponentu.
+
 ## 1.26.1
 
 - Ostrzeżenie o przerwaniu partii korzysta ze wspólnego układu i kolorów aktywnego motywu.
