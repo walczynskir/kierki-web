@@ -1,3 +1,7 @@
+## 1.26.1
+
+- Ostrzeżenie o przerwaniu partii korzysta ze wspólnego układu i kolorów aktywnego motywu.
+
 ## 1.26.0
 
 - W Odgrywce wybierasz atu na wspólnej belce. Dostępne są kolory z pierwszych siedmiu kart i opcja „Bez atu”.
