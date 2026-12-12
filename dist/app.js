@@ -23,6 +23,7 @@ const $ = id => document.getElementById(id);
 const tableFelt = $('table').querySelector('.table-felt');
 let match, game;
 let timer;
+let introduction;
 const past = [];
 const future = [];
 const optionsKey = 'games-chest-kierki-options-v1';
@@ -380,7 +381,7 @@ function renderShell() {
   $('contrast').textContent = t('Kontrast');
   for (const [id, label] of Object.entries({
     contrast: 'Wysoki kontrast', large: 'Większy tekst', language: 'Język', table: 'Stół',
-    'help-button': 'Jak grać', 'welcome-close': 'Zamknij',
+    'help-button': 'Jak grać',
     undo: 'Cofnij', redo: 'Przywróć'
   })) {
     $(id).setAttribute('aria-label', t(label));
@@ -1045,7 +1046,7 @@ function render() {
   }));
   $('hand-title').textContent = choosingTrump ? t('Pierwsze siedem kart') : t('Twoje karty');
   renderMainScorecard(names, scores, totals);
-  if ($('welcome').open || $('restart').open) clearTimeout(timer);
+  if (introduction?.open || $('restart').open) clearTimeout(timer);
   renderScoreHistory();
   renderMatchResult(names, totals, winners, matchFinished && !match.single, cyclePart, cycleFinished, seriesTotals, overallWinners);
 }
@@ -1352,34 +1353,6 @@ $('trick-history').addEventListener('toggle', event => {
 });
 $('help-button').onclick = () => $('help').showModal();
 
-const welcomePreferenceKey = 'games-chest-kierki-hide-welcome';
-const welcomeSessionKey = 'games-chest-kierki-welcome-shown';
-let welcomeOpener;
-function showWelcome(opener) {
-  welcomeOpener = opener;
-  $('welcome-skip').checked = read(welcomePreferenceKey) === true;
-  $('welcome-save-error').hidden = true;
-  clearTimeout(timer);
-  $('welcome').showModal();
-}
-$('open-welcome').onclick = event => showWelcome(event.currentTarget);
-$('welcome-skip').onchange = () => {
-  $('welcome-save-error').hidden = write(welcomePreferenceKey, $('welcome-skip').checked);
-};
-$('welcome').addEventListener('close', () => {
-  render();
-  welcomeOpener?.focus();
-  welcomeOpener = undefined;
-});
-
-function showWelcomeOnLaunch() {
-  if (read(welcomePreferenceKey) === true) return;
-  try {
-    if (sessionStorage.getItem(welcomeSessionKey)) return;
-    sessionStorage.setItem(welcomeSessionKey, '1');
-  } catch { /* The introduction still works without session storage. */ }
-  showWelcome();
-}
 $('next-trick').onclick = () => {
   if (game.mode === 'puzzle' && game.phase === 'play' && game.turn === 0 && !$('auto-puzzle-pass').checked) {
     humanMove(() => playPuzzle(game));
@@ -1640,4 +1613,19 @@ migrateThemes();
 migrateAchievementRewards();
 saveGame();
 render();
-showWelcomeOnLaunch();
+introduction = GamesChestWelcome.mount({
+  game: 'kierki',
+  destination: settingsDialog.querySelector('.settings-body'),
+  getTitle: language => translate('Wprowadzenie do Kierek', language),
+  getContent: language => {
+    const content = $('welcome-content').content.cloneNode(true);
+    for (const element of content.querySelectorAll('[data-t]')) {
+      element.textContent = translate(element.dataset.t, language);
+      element.removeAttribute('data-t');
+    }
+    return content;
+  },
+  showTips: false,
+  onOpen: () => clearTimeout(timer),
+  onClose: render,
+});

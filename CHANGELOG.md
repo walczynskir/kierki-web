@@ -1,3 +1,7 @@
+## 1.26.10
+
+- „Wprowadzenie do gry” używa wspólnego okna z treścią gry.
+
 ## 1.26.9
 
 - Kopie konfiguracji i postępów korzystają ze wspólnego modułu Games Chest UI.

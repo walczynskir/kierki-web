@@ -1008,8 +1008,6 @@ dialog p { margin-block: 8px 12px; }
 #cycle-standings :is(th, td):last-child { font-weight: 750; }
 #next-cycle-match:not([hidden]) { margin-top: 8px; }
 
-#welcome ul { margin-block: 8px 12px; padding-inline-start: 1.25em; }
-#welcome li + li { margin-block-start: 6px; }
 
 #help {
   inline-size: min(560px, calc(100% - 24px));

@@ -29,7 +29,8 @@
 <script defer src="vendor/games-chest-ui/new-game-button.js?v=0.11.0"></script>
 <script defer src="vendor/games-chest-ui/game-toolbar.js?v=0.12.1"></script>
 <script defer src="vendor/games-chest-ui/new-game-dialog.js?v=0.40.0"></script>
-<script type="module" src="./app.js?v=1.26.3"></script>
+<script defer src="vendor/games-chest-ui/shared-welcome.js"></script>
+<script type="module" src="./app.js?v=1.26.10"></script>
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-footer.css">
 <script defer src="vendor/games-chest-ui/shared-footer.js"></script>
 <link rel="stylesheet" href="vendor/games-chest-ui/game-update.css">
@@ -129,26 +130,15 @@
     <p id="trick-history-empty" data-t="Brak zapisanych ruchów" hidden></p>
     <div id="trick-history-list"></div>
   </details>
-  <dialog id="welcome" class="gc-welcome" aria-labelledby="welcome-title">
-    <form method="dialog">
-      <div class="gc-welcome-heading">
-        <h2 id="welcome-title" data-t="Wprowadzenie do Kierek">Wprowadzenie do Kierek</h2>
-        <button id="welcome-close" class="gc-dialog-button gc-dialog-close" type="submit" aria-label="Zamknij"></button>
-      </div>
-      <p data-t="Powitanie Kierek zasady">Grasz przeciwko trzem graczom komputerowym. W lewach dokładaj do koloru wyjścia. Kliknij kartę poniżej stołu, aby ją zagrać.</p>
-      <ul>
-        <li data-t="Powitanie Kierek warianty">Wybierz Rozbójniki, partię klasyczną albo cykl czterech partii. Każdy wariant możesz grać z Układanką lub bez niej.</li>
-        <li data-t="Powitanie Kierek cele">W kontraktach ujemnych unikaj kar. W Odgrywce zbieraj lewy, a w Układance dokładaj karty od ósemki w dół i w górę.</li>
-        <li data-t="Powitanie Kierek ustawienia">W Ustawieniach zmienisz poziom trudności i tempo gry. W „Nowej grze” możesz wybrać także pojedynczy kontrakt treningowy.</li>
-        <li data-t="Powitanie Kierek wyniki">Punktacja poniżej stołu pokazuje wyniki, a pod „?” znajdziesz pełne zasady.</li>
-      </ul>
-      <label class="gc-welcome-opt-out"><input id="welcome-skip" type="checkbox" autofocus> <span data-t="Nie wyświetlaj więcej">Nie wyświetlaj więcej</span></label>
-      <p id="welcome-save-error" role="status" data-t="Nie udało się zapisać ustawień." hidden></p>
-      <div class="gc-welcome-actions">
-        <button class="primary gc-dialog-button" type="submit" data-t="Zamknij">Zamknij</button>
-      </div>
-    </form>
-  </dialog>
+  <template id="welcome-content">
+    <p data-t="Powitanie Kierek zasady">Grasz przeciwko trzem graczom komputerowym. W lewach dokładaj do koloru wyjścia. Kliknij kartę poniżej stołu, aby ją zagrać.</p>
+    <ul>
+      <li data-t="Powitanie Kierek warianty">Wybierz Rozbójniki, partię klasyczną albo cykl czterech partii. Każdy wariant możesz grać z Układanką lub bez niej.</li>
+      <li data-t="Powitanie Kierek cele">W kontraktach ujemnych unikaj kar. W Odgrywce zbieraj lewy, a w Układance dokładaj karty od ósemki w dół i w górę.</li>
+      <li data-t="Powitanie Kierek ustawienia">W Ustawieniach zmienisz poziom trudności i tempo gry. W „Nowej grze” możesz wybrać także pojedynczy kontrakt treningowy.</li>
+      <li data-t="Powitanie Kierek wyniki">Punktacja poniżej stołu pokazuje wyniki, a pod „?” znajdziesz pełne zasady.</li>
+    </ul>
+  </template>
   <dialog id="help" aria-labelledby="help-title">
     <div class="round help-heading"><h2 id="help-title" data-t="Jak grać">Jak grać</h2><form method="dialog"><button aria-label="Zamknij" autofocus class="gc-dialog-button gc-dialog-close">×</button></form></div>
     <section aria-labelledby="help-play-title">
@@ -280,9 +270,6 @@
           <p id="lock-avatar-editing-note" class="setting-description" hidden></p>
         </div>
       </fieldset>
-      <section class="settings-section">
-        <button id="open-welcome" type="button" aria-haspopup="dialog" aria-controls="welcome" data-t="Wprowadzenie do Kierek" class="gc-dialog-button">Wprowadzenie do Kierek</button>
-      </section>
       <section data-gc-settings-backup></section>
     </div>
   </form>
@@ -374,7 +361,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.26.9</span>
+    <span id="footer-version" translate="no">v1.26.10</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
