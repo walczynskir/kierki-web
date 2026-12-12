@@ -6,7 +6,7 @@
     "game": "kierki-web",
     "site": "dist",
     "output": "dist/vendor/games-chest-ui",
-    "modules": "theme-gallery,contrast-control,game-toolbar,new-game-dialog,game-panel,game-header,pwa,welcome,scorecard,settings,players,footer,trump-picker,game-page,credits-page,credits-notices,victory",
+    "modules": "theme-gallery,contrast-control,game-toolbar,new-game-dialog,game-panel,game-header,pwa,welcome,scorecard,settings,players,footer,trump-picker,game-page,credits-page,credits-notices,victory,backup",
     "footer": {}
   },
   "scripts": {
