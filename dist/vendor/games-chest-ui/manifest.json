@@ -1,8 +1,8 @@
 {
   "format": 1,
   "package": "@games-chest/ui",
-  "version": "0.45.0",
-  "revision": "408108b3e5dcccf6a8e9cedbb0b614634ecfc51b",
+  "version": "0.47.0",
+  "revision": "5df1f847a83960db8152c424e26f8b21044c79c4",
   "game": "kierki-web",
   "modules": [
     "contrast-control",
@@ -83,7 +83,7 @@
     "trump-picker.css": "342eba059c4a8fae5bd991ec3031acf90f253e1ddd7308048e5f6c7931ec9019",
     "trump-picker.js": "ffd61f9168a631180e0f3289f036849bb0f3fab52e3ab2304dfb041671740bc1",
     "credits-page.css": "300412cdeddbe7b9b0b2d2673ee03fb36cb72109440da554e495eab9c620a585",
-    "credits-page.js": "d855758d7f5bf3110e238cb927876c675bb994c886f37a16eb044aca7a6971f9",
-    "credits-notices.js": "684d1d35045d4a0d5812c260b81dac2ab4d190b69ea0540137d266ec01fa55f5"
+    "credits-page.js": "386c801d7fd105d685ae877f070cdc79d503d2e2359d0ec8c13e585d23e2a7f4",
+    "credits-notices.js": "a754614fd0660609747952f120a6a8ebf57e648fccae935846529d2567518af8"
   }
 }

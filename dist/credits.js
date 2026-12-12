@@ -1,4 +1,3 @@
-import { gameName, translate } from './locale.js?v=29';
 
 const descriptions = {
   pl: ['Zasady i punktacja pochodzą ze źródeł [Kierek Roberta Walczyńskiego].', 'Wspólna ikona ustawień, palety, efekty zwycięstwa i ilustracje motywów pochodzą z Games Chest. Zobacz [autorów i licencje Ośmiu Asów].', 'Ilustracje figur pochodzą z [English Pattern · Dmitry Fomin], udostępnionej na licencji [CC0 1.0].', 'Ilustrację ikony wygenerowano za pomocą OpenAI ImageGen.'],
@@ -13,15 +12,12 @@ const descriptions = {
   'zh-Hans': ['游戏规则和计分来自[罗伯特·瓦尔钦斯基的 Kierki 源代码]。', '设置图标、配色、胜利特效和主题插图来自 Games Chest。请参见[八张王牌的制作人员与许可]。', '人头牌插图来自[English Pattern · Dmitry Fomin]，以 [CC0 1.0] 发布。', '游戏图标使用 OpenAI ImageGen 生成。']
 };
 const sources = [
-  'https://github.com/walczynskir/Kierki',
+  null,
   'https://eightaces.games-chest.com/credits.html',
   'https://commons.wikimedia.org/wiki/File:English_pattern_playing_cards_deck.svg',
   'https://creativecommons.org/publicdomain/zero/1.0/'
 ];
 const language = document.documentElement.lang;
-const heading = translate('Autorzy i licencje', language);
-document.title = heading + ' · ' + gameName(language);
-document.querySelector('h1').textContent = heading;
 
 let sourceIndex = 0;
 document.querySelector('#credits').replaceChildren(...descriptions[language].map(text => {
@@ -29,10 +25,13 @@ document.querySelector('#credits').replaceChildren(...descriptions[language].map
   for (const [index, part] of text.split(/\[([^\]]+)\]/).entries()) {
     if (index % 2 === 0) item.append(part);
     else {
-      const link = document.createElement('a');
-      link.href = sources[sourceIndex++];
-      link.textContent = part;
-      item.append(link);
+      const href = sources[sourceIndex++];
+      if (href) {
+        const link = document.createElement('a');
+        link.href = href;
+        link.textContent = part;
+        item.append(link);
+      } else item.append(part);
     }
   }
   return item;

@@ -1,0 +1,9 @@
+{
+  "gameName": "Kierki",
+  "preferences": {
+    "source": "games-chest-kierki-profile-v1 preferences",
+    "fallback": "games-chest-kierki-options-v1",
+    "night": "starry-sky",
+    "legacySage": true
+  }
+}
