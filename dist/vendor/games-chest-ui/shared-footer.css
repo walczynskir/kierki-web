@@ -1,16 +1,17 @@
 html .game-footer {
   box-sizing: border-box;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: stretch;
   align-items: start;
   gap: 0;
-  grid-template-columns: minmax(0, 1fr);
-  inline-size: min(712px, calc(100% - 2 * clamp(10px, 3vw, 24px)));
+  max-inline-size: 1200px;
   margin: 20px auto 0;
-  padding: 16px 12px 24px;
+  padding: 16px clamp(12px, 3vw, 24px) 24px;
   border-block-start: 1px solid var(--line, #b9c8bc);
   color: var(--ink, #253b30);
-  font: 400 .85rem/1.6 system-ui, sans-serif;
+  font: 400 medium/1.6 system-ui, sans-serif;
+  --gc-footer-text-size: .85em;
   text-align: start;
 }
 html .game-footer .support-causes {
@@ -25,9 +26,13 @@ html .game-footer .support-causes {
 }
 html .game-footer .support-causes h2 {
   margin: 0 0 6px;
-  font: 650 1rem/1.4 system-ui, sans-serif;
+  font: 650 1em/1.4 system-ui, sans-serif;
   letter-spacing: normal;
 }
+html .game-footer :where(.support-causes p, .support-links, .footer-details, .footer-navigation) {
+  font-size: var(--gc-footer-text-size);
+}
+
 html .game-footer .support-causes p { margin: 6px 0; max-inline-size: 75ch; }
 html .game-footer .support-links {
   display: flex;
@@ -41,7 +46,7 @@ html .game-footer[data-gc-footer] .support-links {
   justify-content: flex-start;
   text-align: start;
 }
-html .game-footer :is(.support-links a, .footer-details a) {
+html .game-footer :is(.support-links a, .footer-details a, .footer-navigation a) {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -56,11 +61,10 @@ html .game-footer .support-links a span { display: inline; overflow-wrap: anywhe
 html .game-footer .support-links b { flex: none; font-weight: 400; }
 html .game-footer .support-causes .support-note {
   color: var(--muted, var(--palette-muted, #4a5b53));
-  font-size: .8rem;
+  font-size: .8em;
 }
 .game-footer .footer-details {
   display: grid;
-  inline-size: 100%;
   grid-template-columns: minmax(0, 1fr) auto;
   direction: ltr;
   align-items: center;
@@ -74,24 +78,41 @@ html .game-footer .support-causes .support-note {
 .game-footer .footer-details > #save-note { grid-column: 1 / -1; }
 html[dir="rtl"] .game-footer .footer-details > :is(a, #save-note) { direction: rtl; }
 .game-footer #save-note:empty { display: none; }
-html:is(.larger, [data-text-size="large"]) .game-footer, html .large .game-footer { font-size: 1rem; }
-html:is(.larger, [data-text-size="large"]) .game-footer .support-causes h2, html .large .game-footer .support-causes h2 { font-size: 1.15rem; }
-html:is(.larger, [data-text-size="large"]) .game-footer .support-causes .support-note, html .large .game-footer .support-causes .support-note { font-size: .9rem; }
+.game-footer .footer-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+}
+.game-footer .footer-navigation nav:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.game-footer .footer-navigation nav img {
+  inline-size: 32px;
+  block-size: 32px;
+  object-fit: contain;
+}
+.game-footer .footer-navigation nav a { min-inline-size: 44px; justify-content: center; }
+html:is(.larger, [data-text-size="large"], [data-large-text]) .game-footer, html .large .game-footer { --gc-footer-text-size: 1em; }
+html:is(.larger, [data-text-size="large"], [data-large-text]) .game-footer .support-causes h2, html .large .game-footer .support-causes h2 { font-size: 1.15em; }
+html:is(.larger, [data-text-size="large"], [data-large-text]) .game-footer .support-causes .support-note, html .large .game-footer .support-causes .support-note { font-size: .9em; }
 
 @media (max-width: 540px) {
   html .game-footer .support-links { gap: 8px 16px; }
 }
 
 @media (max-width: 540px) {
-  .game-footer .footer-details {
+  html .game-footer .footer-details {
     column-gap: 8px;
-    font-size: .75rem;
+    font-size: .75em;
   }
   .game-footer .footer-details > :is(a, [id$="-version"]) {
     white-space: nowrap;
   }
-  html:is(.larger, [data-text-size="large"]) .game-footer .footer-details, html .large .game-footer .footer-details {
-    font-size: min(.82rem, 3.75vw);
+  html:is(.larger, [data-text-size="large"], [data-large-text]) .game-footer .footer-details, html .large .game-footer .footer-details {
+    font-size: min(.82em, 3.75vw);
   }
 }
 

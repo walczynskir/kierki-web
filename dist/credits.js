@@ -1,4 +1,4 @@
-import { direction, gameName, languages, translate } from './locale.js?v=29';
+import { gameName, translate } from './locale.js?v=29';
 
 const descriptions = {
   pl: ['Zasady i punktacja pochodzą ze źródeł [Kierek Roberta Walczyńskiego].', 'Wspólna ikona ustawień, palety, efekty zwycięstwa i ilustracje motywów pochodzą z Games Chest. Zobacz [autorów i licencje Ośmiu Asów].', 'Ilustracje figur pochodzą z [English Pattern · Dmitry Fomin], udostępnionej na licencji [CC0 1.0].', 'Ilustrację ikony wygenerowano za pomocą OpenAI ImageGen.'],
@@ -18,14 +18,10 @@ const sources = [
   'https://commons.wikimedia.org/wiki/File:English_pattern_playing_cards_deck.svg',
   'https://creativecommons.org/publicdomain/zero/1.0/'
 ];
-const requested = new URLSearchParams(location.search).get('lang');
-const language = languages.includes(requested) ? requested : 'pl';
-document.documentElement.lang = language;
-document.documentElement.dir = direction(language);
+const language = document.documentElement.lang;
 const heading = translate('Autorzy i licencje', language);
 document.title = heading + ' · ' + gameName(language);
 document.querySelector('h1').textContent = heading;
-document.querySelector('#back').textContent = '← ' + gameName(language);
 
 let sourceIndex = 0;
 document.querySelector('#credits').replaceChildren(...descriptions[language].map(text => {

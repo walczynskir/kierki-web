@@ -1,3 +1,8 @@
+## 1.26.4
+
+- Strona „Autorzy i licencje” korzysta ze wspólnego układu i ustawień wyglądu gry.
+- Stopka korzysta z tej samej typografii co pozostałe gry.
+
 ## 1.26.3
 
 - Nagłówek, pasek postępów, belka i stopka korzystają ze wspólnego szablonu strony Games Chest.
