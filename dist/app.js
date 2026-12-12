@@ -1164,18 +1164,22 @@ function renderMatchResult(names, totals, winners, finished, cyclePart, cycleFin
 
   const parts = finished ? [...match.cycle.results, totals] : match.cycle.results;
   const completedTotals = finished ? seriesTotals : cycleTotals(match, [0, 0, 0, 0]);
-  $('cycle-scores').replaceChildren(...names.map((name, player) => {
-    const row = document.createElement('tr');
-    const heading = document.createElement('th');
-    heading.scope = 'row';
-    heading.textContent = (parts.length ? playerPlace(completedTotals, player) + '. ' : '') + name;
-    row.append(heading);
-    for (let index = 0; index < cycleLength; index++) {
-      row.insertCell().textContent = parts[index] ? signedScore(parts[index][player]) : '—';
-    }
-    row.insertCell().textContent = parts.length ? signedScore(completedTotals[player]) : '—';
-    return row;
+  const columns = Array.from({ length: cycleLength }, (_, index) => ({
+    label: String(index + 1),
+    scores: parts[index]
   }));
+  columns.push({ label: t('Razem'), scores: parts.length ? completedTotals : null });
+  const categories = names.map((name, id) => ({
+    id,
+    label: parts.length ? playerPlace(completedTotals, id) + '. ' + name : name
+  }));
+  cycleScorecard.configure({ categoryLabel: t('Gracz'), columns, categories });
+  cycleScorecard.update({
+    categories: categories.map(({ id }) => ({
+      id,
+      cells: columns.map(({ scores }) => ({ text: scores ? signedScore(scores[id]) : '—' }))
+    }))
+  });
 }
 
 function startNextCyclePart() {
@@ -1191,6 +1195,7 @@ function startNextCyclePart() {
 }
 
 const mainScorecard = mountScorecard($('match-scores-table'), { onChoose: togglePlayerScoreHistory });
+const cycleScorecard = mountScorecard($('cycle-scores-table'));
 $('scores').addEventListener('click', event => {
   if (!event.target.closest('button')) event.target.closest('tr')?.querySelector('[data-scorecard-action]')?.click();
 });

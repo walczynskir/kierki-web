@@ -828,11 +828,6 @@ dialog p { margin-block: 8px 12px; }
 }
 :root[data-theme="contrast"] :is(.puzzle-player, .puzzle-slot.origin:not(.filled), .puzzle-slot.available) { background: #111; }
 :root[data-theme="contrast"] :is(.puzzle-player.current, .puzzle-slot.origin:not(.filled), .puzzle-slot.available) { color: #fff; }
-@media (max-width: 420px) {
-  #scorecard table:where(:not(.gc-scorecard)) { table-layout: fixed; font-size: .72rem; }
-  #scorecard table:not(.gc-scorecard) :is(th, td) { padding-inline: 2px; overflow-wrap: anywhere; }
-}
-
 #game-area.game-fullscreen {
   container-type: size;
   overflow: clip;
@@ -848,7 +843,7 @@ dialog p { margin-block: 8px 12px; }
   min-block-size: 30px;
 }
 .game-fullscreen #trick-history-list { padding-inline: 8px; }
-.game-fullscreen #scorecard table {
+.game-fullscreen :is(#match-scores-table, #deal-scores-table) {
   margin: 0 auto 8px;
   width: calc(100% - 16px);
 }
@@ -1002,10 +997,7 @@ dialog p { margin-block: 8px 12px; }
 .match-result h3 { margin: 0 0 4px; font-size: 1.1rem; }
 .match-result p { margin: 2px 0; }
 #match-result-winner { font-weight: 750; }
-#cycle-standings { margin: 8px; }
-#cycle-standings th { overflow-wrap: anywhere; }
-#cycle-standings th:first-child { width: 30%; }
-#cycle-standings :is(th, td):last-child { font-weight: 750; }
+#cycle-scores-table { --gc-scorecard-category-width: 25%; }
 #next-cycle-match:not([hidden]) { margin-top: 8px; }
 
 

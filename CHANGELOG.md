@@ -1,3 +1,7 @@
+## 1.26.12
+
+- „Klasyfikacja cyklu” używa wspólnej tabeli punktacji Games Chest UI.
+
 ## 1.26.11
 
 - „Autorzy i licencje” korzystają ze wspólnych sekcji źródeł reguł, grafiki i zasobów Games Chest. Zachowano dziesięć wersji językowych.

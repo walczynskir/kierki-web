@@ -20,5 +20,5 @@
     "@games-chest/ui": "github:walczynskir/games-chest-ui#8fc53a9a522787c904f0b83bc97751c19bc5278b",
     "playwright": "1.58.2"
   },
-  "version": "1.26.11"
+  "version": "1.26.12"
 }
