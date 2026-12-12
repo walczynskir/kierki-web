@@ -1,5 +1,6 @@
 {
   "gameName": "Kierki",
+  "sharedResources": ["theme-artwork", "court-cards"],
   "preferences": {
     "source": "games-chest-kierki-profile-v1 preferences",
     "fallback": "games-chest-kierki-options-v1",

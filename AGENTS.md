@@ -77,3 +77,5 @@ Obowiązują [wspólne zasady Games Chest](../projekt/AGENTS.md).
 - Kopie konfiguracji i postępów korzystają z modułu `backup` pakietu `@games-chest/ui`. Gra dostarcza adapter danych i zachowuje zgodność ze starszymi kopiami, bieżącą partię oraz historię ruchów.
 
 - Wprowadzenie podłącz przez `GamesChestWelcome.mount` z pakietu `@games-chest/ui`. Gra przekazuje tłumaczenia i akcje, zachowując istniejący identyfikator zapisu.
+
+- Stronę „Autorzy i licencje” generuj z `credits/page.json` i fragmentów `credits/sections/` przez moduły `credits-page` i `credits-notices`. Zachowuj adapter dziesięciu języków Kierek. Pakiet podaje źródła wspólnych ilustracji motywów i figur English Pattern.

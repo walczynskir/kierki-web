@@ -1,3 +1,7 @@
+## 1.26.11
+
+- „Autorzy i licencje” korzystają ze wspólnych sekcji źródeł reguł, grafiki i zasobów Games Chest. Zachowano dziesięć wersji językowych.
+
 ## 1.26.10
 
 - „Wprowadzenie do gry” używa wspólnego okna z treścią gry.
