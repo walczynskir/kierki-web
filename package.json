@@ -17,8 +17,8 @@
     "check:ui-latest": "node node_modules/@games-chest/ui/bin/game-ui.mjs latest"
   },
   "devDependencies": {
-    "@games-chest/ui": "github:walczynskir/games-chest-ui#376c5a2b704fff3d52875e2561b4541bf614d659",
+    "@games-chest/ui": "github:walczynskir/games-chest-ui#e7c7ce31223eb15959867a1c74fc1e9b07777fa1",
     "playwright": "1.58.2"
   },
-  "version": "1.27.2"
+  "version": "1.27.3"
 }

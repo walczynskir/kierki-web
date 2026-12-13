@@ -252,18 +252,12 @@ dialog p { margin-block: 8px 12px; }
 .new-game-types button {
   padding: 8px 5px;
   border: 0;
-  border-bottom: 3px solid var(--line);
-  border-radius: 8px 8px 0 0;
-  background: var(--wash);
-  color: var(--ink);
+  border-bottom: 3px solid;
   font-size: .95em;
   font-weight: 650;
   line-height: 1.2;
 }
 .new-game-types button[aria-selected="true"] {
-  background: var(--green);
-  color: var(--palette-primary-ink, white);
-  border-color: var(--palette-primary-ink, white);
   font-weight: 750;
 }
 .new-game-types { margin-block-end: 8px; }
@@ -310,12 +304,6 @@ dialog p { margin-block: 8px 12px; }
 }
 
 @media (orientation: landscape) and (max-height: 360px) {
-  :root #restart[data-gc-dialog-fixed-height] {
-    max-block-size: calc(100dvh - max(12px, env(safe-area-inset-top) + env(safe-area-inset-bottom)));
-  }
-  #restart[data-gc-dialog-fixed-height] :is(.gc-new-game-dialog__header, .gc-new-game-dialog__body, .gc-new-game-dialog__footer) {
-    padding-block: 4px;
-  }
   #restart[data-gc-dialog-fixed-height] .gc-new-game-dialog__body { gap: 4px; }
   #restart[data-gc-dialog-fixed-height] .new-game-types { margin-block-end: 4px; }
   #single-contract-options:not([hidden]) { flex-direction: row; }
@@ -330,21 +318,17 @@ dialog p { margin-block: 8px 12px; }
   gap: 6px;
   min-block-size: 44px;
   padding: 5px 7px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
+  border: 1px solid;
   font-size: .88em;
   line-height: 1.25;
   cursor: pointer;
 }
 .variant-option:has(:checked) {
-  border-color: var(--accent);
-  background: var(--wash);
   font-weight: 700;
 }
 .variant-option input {
   flex: none;
   margin: 0;
-  accent-color: var(--accent);
 }
 .variant-option span { overflow-wrap: anywhere; }
 #new-game-form p { margin: 0; }
@@ -352,10 +336,7 @@ dialog p { margin-block: 8px 12px; }
   min-height: 44px;
   max-width: 40%;
   padding: 4px 6px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  color: inherit;
-  background: var(--paper);
+  border: 1px solid;
   font: inherit;
 }
 #training-dealer {

@@ -1,3 +1,7 @@
+## 1.27.3
+
+- Okno „Nowa gra” korzysta ze wspólnej bazy i palety motywu Games Chest UI.
+
 ## 1.27.1
 
 - „Moje postępy” pokazują komunikat i licznik po odblokowaniu kompletu nagród.

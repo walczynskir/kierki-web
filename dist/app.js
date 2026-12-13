@@ -1266,7 +1266,7 @@ const updateNewGame = GamesChestNewGame.mount($('new-game-controls'), {
   onOptions: opener => openNewGameDialog(opener, true)
 });
 const refreshToolbar = GamesChestToolbar.mount(document.querySelector('.game-toolbar'));
-const showNewGameDialog = GamesChestNewGameDialog.mount(newGameDialog);
+const showNewGameDialog = GamesChestNewGameDialog.mount(newGameDialog, { sharedWindow: true });
 const variantTabs = [$('choose-full-match'), $('choose-single-contract')];
 const trainingDealerSelect = $('training-dealer');
 const restartWarning = $('restart-warning');
