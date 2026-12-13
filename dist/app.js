@@ -266,7 +266,11 @@ function recordCompleted(resultsToAdd) {
   else ({ results, unlockedThemes } = progress);
 }
 
-const statisticsReset = createStatisticsReset('kierki-statistics-baseline-v1', '#progress-dialog',
+const paintProgressOverview = GamesChestProgressOverview.mount({
+  trigger: $('my-progress'), dialog: $('progress-dialog'),
+  metricsList: $('progress-metrics'),
+});
+const statisticsReset = createStatisticsReset('kierki-statistics-baseline-v1', '#progress-dialog .gc-progress-overview__body',
   () => ({ ids: Object.keys(results) }), renderProgress);
 
 function renderProgress() {
@@ -277,12 +281,22 @@ function renderProgress() {
   const next = Object.keys(themeRewards).find(id => !earned.includes(id));
   const reward = next && { name: themeName(next), ...themeRewardDetail(next, rewardProgress(results)) };
   const withoutPoints = entries.filter(([, record]) => !validPointsRecord(record)).length;
-  GamesChestProgressBar($('language').value, completed, reward, () => [
-    [t('Ukończone partie'), completed],
-    ...(cycles ? [[t('Ukończone cykle'), cycles]] : []),
-    ...(withoutPoints ? [[t('W tym bez zapisanej punktacji'), withoutPoints]] : [])
-  ], true);
-  if ($('progress-dialog').open) renderPoints(entries);
+  paintProgressOverview({
+    language: $('language').value,
+    primary: { kind: 'completed', count: completed },
+    rewards: {
+      unlocked: earned.length, total: Object.keys(themeRewards).length,
+      next: reward && { ...reward, detail: [reward.label, reward.extra].filter(Boolean).join(' · ') }
+    },
+    metrics: () => {
+      renderPoints(entries);
+      return [
+        [t('Ukończone partie'), completed],
+        ...(cycles ? [[t('Ukończone cykle'), cycles]] : []),
+        ...(withoutPoints ? [[t('W tym bez zapisanej punktacji'), withoutPoints]] : [])
+      ];
+    }
+  });
 }
 
 const pointsVariants = {
@@ -345,8 +359,6 @@ function renderPoints(entries) {
   $('points-empty').hidden = groups.size > 0;
   cards.hidden = groups.size === 0;
 }
-
-$('my-progress').addEventListener('click', () => queueMicrotask(() => renderProgress()));
 
 let shellState;
 function renderShell() {

@@ -1020,3 +1020,37 @@ dialog p { margin-block: 8px 12px; }
 #help ul { margin-block: 8px 12px; padding-inline-start: 1.25em; }
 #help li + li { margin-block-start: 6px; }
 #help li p { margin-block: 3px 8px; }
+
+#points-title { margin-block: 1em .55em; font-size: 1em; }
+#points-groups:not([hidden]) { display: grid; gap: .65em; }
+.points-variant {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.points-variant h4 {
+  margin: 0;
+  padding: .5em .8em;
+  background: var(--wash);
+  font-size: .92em;
+}
+.points-levels {
+  table-layout: fixed;
+  margin-block: 0;
+  text-align: end;
+  font-size: .85em;
+}
+.points-levels :is(th, td) {
+  padding: .5em .35em;
+  overflow-wrap: break-word;
+}
+.points-levels th:first-child {
+  width: 32%;
+  text-align: start;
+}
+.points-levels thead {
+  color: var(--muted);
+  line-height: 1.2;
+}
+.points-levels tbody td { font-weight: 650; }
+.points-levels tbody tr:last-child > * { border-block-end: 0; }

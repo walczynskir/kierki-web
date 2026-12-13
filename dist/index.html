@@ -18,10 +18,10 @@
 <link rel="stylesheet" href="./games-chest-menu.css?v=1.16.1">
 <script defer src="./games-chest-menu.js?v=1.16.1" data-game="kierki"></script>
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-settings.css?v=1.25.2">
-<link rel="stylesheet" href="./progress-bar.css?v=1.21.8">
-<link rel="stylesheet" href="./progress-summary.css?v=points-levels-1">
+<link rel="stylesheet" href="./progress-bar.css?v=1.27.0">
+
 <link rel="stylesheet" href="./card-backs.css?v=deck-themes-2">
-<link rel="stylesheet" href="./style.css?v=1.26.12">
+<link rel="stylesheet" href="./style.css?v=1.27.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=0.40.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-button.css?v=0.26.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-toolbar.css?v=0.25.1">
@@ -30,7 +30,7 @@
 <script defer src="vendor/games-chest-ui/game-toolbar.js?v=0.12.1"></script>
 <script defer src="vendor/games-chest-ui/new-game-dialog.js?v=0.40.0"></script>
 <script defer src="vendor/games-chest-ui/shared-welcome.js"></script>
-<script type="module" src="./app.js?v=1.26.12"></script>
+<script type="module" src="./app.js?v=1.27.0"></script>
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-footer.css">
 <script defer src="vendor/games-chest-ui/shared-footer.js"></script>
 <link rel="stylesheet" href="vendor/games-chest-ui/game-update.css">
@@ -50,6 +50,8 @@
 <link rel="stylesheet" href="vendor/games-chest-ui/game-header.css?v=0.25.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/trump-picker.css?v=0.39.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-page.css?v=0.41.0">
+<link rel="stylesheet" href="vendor/games-chest-ui/progress-overview.css">
+<script src="vendor/games-chest-ui/progress-overview.js"></script>
 </head>
 <body class="gc-theme-scene-page gc-game-page" data-gc-page-scroll="main">
 <header data-gc-page-part="header" class="masthead gc-theme-header" data-gc-game-header>
@@ -62,11 +64,7 @@
   </div>
 </header>
 <main id="game-area" class="gc-game-page__main">
-  <button id="my-progress" data-gc-page-part="progress" class="progress-bar" aria-haspopup="dialog" aria-controls="progress-dialog" translate="no">
-    <strong id="progress-name">Moje postępy</strong>
-    <span class="progress-count"><span aria-hidden="true">✓</span> <bdi id="progress-wins">0</bdi></span>
-    <span class="progress-count" id="progress-next" hidden><span aria-hidden="true">🎁</span> <bdi id="progress-next-count"></bdi></span>
-    <span class="progress-chevron" aria-hidden="true">›</span></button>
+  <button id="my-progress" data-gc-page-part="progress" aria-haspopup="dialog" aria-controls="progress-dialog" translate="no"></button>
   <div class="game-toolbar" data-gc-page-part="toolbar" aria-label="Sterowanie grą" role="group">
     <div id="new-game-controls" translate="no"></div>
     <div class="game-tools"><button id="game-picker-button" data-gc-action="games" type="button" aria-haspopup="dialog" aria-controls="game-picker" aria-label="Inne gry" translate="no">
@@ -180,13 +178,9 @@
   </dialog>
 
 <dialog id="theme-gallery"></dialog>
-<dialog id="progress-dialog" class="progress-summary" aria-labelledby="progress-title" translate="no">
-  <div class="progress-heading">
-    <h2 id="progress-title">Moje postępy</h2>
-    <form method="dialog"><button id="progress-close" class="progress-summary-close gc-dialog-button gc-dialog-close" aria-label="Zamknij" autofocus>×</button></form>
-  </div>
+<dialog id="progress-dialog" aria-labelledby="progress-title" translate="no">
   <dl id="progress-metrics"></dl>
-  <p id="progress-reward-detail" hidden></p>
+
   <section aria-labelledby="points-title">
     <h3 id="points-title"></h3>
     <p id="points-empty"></p>
@@ -358,7 +352,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.26.12</span>
+    <span id="footer-version" translate="no">v1.27.0</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
@@ -366,7 +360,7 @@
 <script src="vendor/games-chest-ui/shared-progress-backup.js"></script>
 <script src="./preferences-strings.js"></script>
 <script src="./statistics-reset.js"></script>
-<script src="./progress-bar.js?v=variant-rewards-1"></script>
+
 <script type="module" src="vendor/games-chest-ui/game-header.js?v=0.15.2"></script>
 </body>
 </html>

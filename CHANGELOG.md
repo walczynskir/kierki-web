@@ -1,3 +1,7 @@
+## 1.27.0
+
+- „Moje postępy” korzystają ze wspólnego paska i okna Games Chest UI.
+
 ## 1.26.12
 
 - „Klasyfikacja cyklu” używa wspólnej tabeli punktacji Games Chest UI.

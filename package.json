@@ -6,7 +6,7 @@
     "game": "kierki-web",
     "site": "dist",
     "output": "dist/vendor/games-chest-ui",
-    "modules": "theme-gallery,contrast-control,game-toolbar,new-game-dialog,game-panel,game-header,pwa,welcome,scorecard,settings,players,footer,trump-picker,game-page,credits-page,credits-notices,victory,backup",
+    "modules": "theme-gallery,contrast-control,game-toolbar,new-game-dialog,game-panel,game-header,pwa,welcome,scorecard,settings,players,footer,trump-picker,game-page,credits-page,credits-notices,victory,backup,progress-overview",
     "footer": {}
   },
   "scripts": {
@@ -17,8 +17,8 @@
     "check:ui-latest": "node node_modules/@games-chest/ui/bin/game-ui.mjs latest"
   },
   "devDependencies": {
-    "@games-chest/ui": "github:walczynskir/games-chest-ui#8fc53a9a522787c904f0b83bc97751c19bc5278b",
+    "@games-chest/ui": "github:walczynskir/games-chest-ui#2645ebf361eed681efe6b6e599d0a527f6013293",
     "playwright": "1.58.2"
   },
-  "version": "1.26.12"
+  "version": "1.27.0"
 }
