@@ -81,3 +81,5 @@ Obowiązują [wspólne zasady Games Chest](../projekt/AGENTS.md).
 - Stronę „Autorzy i licencje” generuj z `credits/page.json` i fragmentów `credits/sections/` przez moduły `credits-page` i `credits-notices`. Zachowuj adapter dziesięciu języków Kierek. Pakiet podaje źródła wspólnych ilustracji motywów i figur English Pattern.
 
 - W module `progress-overview` pokazuj główny licznik z nazwą odpowiadającą jego znaczeniu, a dla gier z nagrodami 🎁 z liczbą odblokowanych i dostępnych nagród. Próg następnej nagrody jest widoczny w oknie „Moje postępy”. Gra przekazuje zapisane dane i własną treść.
+
+- W oknie „Jak grać?” używaj modułu `help-dialog` z `@games-chest/ui`. Gra zachowuje własną treść i przykłady, a biblioteka ustala nagłówek, ×, przewijanie i opcjonalną stopkę. Sprawdzaj A+, RTL i powrót fokusu do belki.

@@ -399,7 +399,7 @@ function renderShell() {
     $(id).setAttribute('aria-label', t(label));
     if ($(id).hasAttribute('title')) $(id).title = t(label);
   }
-  for (const [selector, label] of [['.game-toolbar', 'Sterowanie grą'], ['.game', 'Rozgrywka'], ['#help form button', 'Zamknij']]) {
+  for (const [selector, label] of [['.game-toolbar', 'Sterowanie grą'], ['.game', 'Rozgrywka']]) {
     document.querySelector(selector).setAttribute('aria-label', t(label));
   }
   for (const element of document.querySelectorAll('[data-t]')) element.textContent = t(element.dataset.t);
@@ -1368,7 +1368,13 @@ newGameDialog.addEventListener('close', () => {
 $('trick-history').addEventListener('toggle', event => {
   if (event.currentTarget.open) renderTrickHistory();
 });
-$('help-button').onclick = () => $('help').showModal();
+const renderHelp = GamesChestHelpDialog.mount($('help'), {
+  opener: $('help-button'),
+  beforeOpen: () => {
+    renderHelp({ heading: t('Jak grać'), closeLabel: t('Zamknij') });
+  },
+  restoreFocus: () => GamesChestToolbar.focus($('help-button')),
+});
 
 $('next-trick').onclick = () => {
   if (game.mode === 'puzzle' && game.phase === 'play' && game.turn === 0 && !$('auto-puzzle-pass').checked) {
@@ -1444,7 +1450,7 @@ document.addEventListener('keydown', event => {
     setFullscreen(false);
   }
 });
-for (const [dialog, button] of [['help', 'help-button'], ['game-picker', 'game-picker-button']]) {
+for (const [dialog, button] of [['game-picker', 'game-picker-button']]) {
   $(dialog).addEventListener('close', () => {
     const source = $(button);
     const opener = source.hasAttribute('data-gc-folded') ? $('gc-toolbar-more') : source;
