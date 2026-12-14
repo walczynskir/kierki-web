@@ -360,7 +360,8 @@ dialog p { margin-block: 8px 12px; }
 }
 
 .game-toolbar, .game-toolbar > .game-tools { display: flex; align-items: center; gap: 4px; }
-.game-toolbar { justify-content: space-between; margin-block-end: 8px; }
+.game-toolbar { justify-content: space-between; }
+:where([data-gc-page-fullscreen]) .game-toolbar { margin-block-end: 8px; }
 .game-toolbar > .game-tools > button {
   display: inline-flex;
   align-items: center;
