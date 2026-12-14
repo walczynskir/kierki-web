@@ -957,15 +957,6 @@ dialog p { margin-block: 8px 12px; }
 #deal-scores-table { --gc-scorecard-category-width: 34%; }
 #deal-scores-table [data-scorecard-highlight] { font-weight: 750; }
 #player-name-form { display: grid; gap: 8px; }
-#player-name-input {
-  width: 100%;
-  padding: .45rem;
-  color: var(--ink);
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  font: inherit;
-}
 
 .match-result {
   margin: 6px 8px;

@@ -1,3 +1,7 @@
+## 1.27.15
+
+- Pole imienia w edytorze awatara używa wspólnego stylu Games Chest UI i skaluje tekst z A+.
+
 ## 1.27.14
 
 - Edytor imienia i awatara korzysta ze wspólnej bazy okien Games Chest UI.
