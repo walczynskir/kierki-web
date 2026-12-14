@@ -984,6 +984,7 @@ function render() {
   }));
   $('hand').closest('.hand-area').hidden = game.phase === 'done';
   const orderedHand = [...hand].sort((a, b) => a - b);
+  const focusedAvatar = document.activeElement?.closest('#table .player-avatar-button');
   $('table').classList.toggle('table-with-scores', showScores);
   $('table').classList.toggle('puzzle-table', puzzle);
   if (puzzle) renderPuzzleTable(names, legal, orderedHand);
@@ -1047,6 +1048,7 @@ function render() {
     }
     return [seat, card];
   }));
+  if (focusedAvatar) $(focusedAvatar.id)?.focus({ preventScroll: true });
 
   $('hand').classList.toggle('empty-hand', !hand.length);
   $('hand').classList.toggle('lift-playable', $('lift-playable').checked);

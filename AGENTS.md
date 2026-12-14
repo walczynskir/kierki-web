@@ -3,6 +3,8 @@
 Obowiązują [wspólne zasady Games Chest](../projekt/AGENTS.md).
 
 - Za źródło zasad wariantu przyjmuj kod użytkownika w repozytorium Kierki. Rozbieżności z opisami zewnętrznymi dokumentuj i nie zmieniaj reguł bez uzgodnienia.
+- Edytor awatara z modułu `players` używa wspólnej bazy `dialog-window`. Sprawdzaj zapis, anulowanie, powrót fokusu oraz blokadę edycji.
+
 - Zachowaj rozdział silnika, decyzji graczy komputerowych i interfejsu. Gracz komputerowy korzysta wyłącznie z własnej ręki i informacji publicznych.
 - Dla każdego kontraktu zaimplementuj dwa poziomy komputera. Łatwy korzysta z prostych heurystyk wersji webowej. Średni korzysta z adaptacji odpowiedniej klasy Decider z oryginalnego silnika użytkownika.
 - Potwierdzenia pokazuj w oknach gry. Nie używaj przeglądarkowych `alert()`, `confirm()` ani `prompt()`.

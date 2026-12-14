@@ -1,3 +1,7 @@
+## 1.27.14
+
+- Edytor imienia i awatara korzysta ze wspólnej bazy okien Games Chest UI.
+
 ## 1.27.13
 
 - „Wprowadzenie do gry” korzysta ze wspólnego nagłówka, przewijanej treści i stopki Games Chest UI.
