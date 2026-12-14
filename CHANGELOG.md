@@ -2,6 +2,10 @@
 
 - Wspólny szablon Games Chest UI stosuje tło aktywnego motywu i dopasowuje ilustrację w zwykłym i pełnym ekranie.
 
+## 1.27.10
+
+- „Moje postępy” korzystają ze wspólnego nagłówka, przewijania i przycisku zamykania Games Chest UI.
+
 ## 1.27.9
 
 - Belka gry używa wspólnych odstępów 12 px w zwykłym widoku. Kontrola UI sprawdza oba odstępy.
