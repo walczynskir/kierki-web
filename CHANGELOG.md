@@ -1,3 +1,7 @@
+## 1.27.17
+
+- Wspólne potwierdzenia importu kopii i resetu statystyk z równymi przyciskami.
+
 ## 1.27.16
 
 - Awatary przy stole korzystają ze wspólnego pola dotykowego o wymiarach co najmniej 44 × 44 px.

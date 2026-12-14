@@ -30,7 +30,7 @@
 <script defer src="vendor/games-chest-ui/game-toolbar.js?v=0.12.1"></script>
 <script defer src="vendor/games-chest-ui/new-game-dialog.js?v=1.27.3"></script>
 <script defer src="vendor/games-chest-ui/shared-welcome.js?v=0.65.0"></script>
-<script type="module" src="./app.js?v=1.27.16"></script>
+<script type="module" src="app.js?v=1.27.17"></script>
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-footer.css?v=0.56.1">
 <script defer src="vendor/games-chest-ui/shared-footer.js"></script>
 <link rel="stylesheet" href="vendor/games-chest-ui/game-update.css">
@@ -52,9 +52,9 @@
 <link rel="stylesheet" href="vendor/games-chest-ui/game-page.css?v=0.61.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/progress-overview.css?v=0.62.0">
 <script src="vendor/games-chest-ui/progress-overview.js?v=0.62.0"></script>
-<link rel="stylesheet" href="vendor/games-chest-ui/dialog-window.css?v=0.64.0">
+<link rel="stylesheet" href="vendor/games-chest-ui/dialog-window.css?v=0.67.2">
 <link rel="stylesheet" href="vendor/games-chest-ui/help-dialog.css">
-<script src="vendor/games-chest-ui/dialog-window.js?v=0.63.0"></script>
+<script src="vendor/games-chest-ui/dialog-window.js?v=0.67.2"></script>
 <script src="vendor/games-chest-ui/help-dialog.js"></script>
 </head>
 <body class="gc-game-page" data-gc-page-scroll="main" data-gc-page-theme>
@@ -267,18 +267,15 @@
       <section data-gc-settings-backup></section>
     </div>
   </form>
-  <dialog id="confirm-progress" aria-labelledby="progress-import-title" aria-describedby="progress-import-description" translate="no">
-    <form method="dialog">
-      <h2 id="progress-import-title"></h2>
-      <p id="progress-import-description"></p>
-      <p id="progress-import-stats"></p>
-      <p id="progress-import-error" role="alert" hidden></p>
-      <div class="settings-backup-actions">
-        <button value="cancel" id="cancel-progress" autofocus class="gc-dialog-button"></button>
-        <button type="button" id="restore-progress" class="primary gc-dialog-button"></button>
-      </div>
-    </form>
-  </dialog>
+  <dialog id="confirm-progress" translate="no">
+  <p id="progress-import-description" data-gc-confirmation-description></p>
+  <p id="progress-import-stats"></p>
+  <p id="progress-import-error" role="alert" hidden></p>
+  <div data-gc-dialog-footer>
+    <button id="cancel-progress" type="button" class="gc-dialog-button" data-gc-confirmation-cancel></button>
+    <button id="restore-progress" type="button" class="primary gc-dialog-button" data-gc-confirmation-accept></button>
+  </div>
+</dialog>
 </dialog>
 <dialog id="restart" aria-labelledby="restart-title" class="gc-new-game-dialog">
   <form id="new-game-form" class="gc-new-game-dialog__layout">
@@ -348,14 +345,14 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.27.16</span>
+    <span id="footer-version" translate="no">v1.27.17</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
 <script src="vendor/games-chest-ui/shared-preferences.js"></script>
 <script src="vendor/games-chest-ui/shared-progress-backup.js"></script>
 <script src="./preferences-strings.js"></script>
-<script src="./statistics-reset.js"></script>
+<script src="vendor/games-chest-ui/statistics-reset.js?v=0.67.2"></script>
 
 <script type="module" src="vendor/games-chest-ui/game-header.js?v=0.15.2"></script>
 </body>

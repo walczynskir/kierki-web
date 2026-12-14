@@ -1540,11 +1540,15 @@ function renderBackup() {
     ? copy[4] : transferErrors()[errorLabels[code] ?? errorLabels.invalid]).join(' ');
 }
 
+const backupDialog = $('confirm-progress');
+const openBackupConfirmation = GamesChestDialogWindow.mountConfirmation(backupDialog, {
+  beforeConfirm: restoreBackup,
+});
+
 function showImport(candidate) {
   const copy = transferCopy();
   const merged = mergeProgress(candidate.progress);
   pendingBackup = candidate;
-  $('progress-import-title').textContent = copy[5];
   $('progress-import-description').textContent = copy[6];
   $('progress-import-stats').textContent = copy[12] + ': ' + [
     t('Ukończone partie') + ' ' + completedCount(results) + ' / ' + completedCount(merged.results),
@@ -1553,7 +1557,7 @@ function showImport(candidate) {
   $('cancel-progress').textContent = copy[7];
   $('restore-progress').textContent = copy[8];
   $('progress-import-error').hidden = true;
-  $('confirm-progress').showModal();
+  openBackupConfirmation({ opener: backupControls.importButton, heading: copy[5], closeLabel: t('Zamknij') });
 }
 
 backupControls.exportButton.onclick = () => {
@@ -1592,21 +1596,22 @@ backupControls.file.onchange = async ({ currentTarget: input }) => {
 };
 $('options').addEventListener('close', () => {
   importGeneration++;
-  if ($('confirm-progress').open) $('confirm-progress').close();
+  if (backupDialog.open) backupDialog.close();
 });
-$('confirm-progress').addEventListener('close', () => {
+backupDialog.addEventListener('close', () => {
   pendingBackup = undefined;
-  if (settingsDialog.open) backupControls.importButton.focus();
+  if (backupDialog.returnValue === 'confirm') render();
 });
-$('restore-progress').onclick = () => {
-  if (!pendingBackup || !$('confirm-progress').open) return;
+function restoreBackup() {
+  if (!pendingBackup) return false;
   const progress = mergeProgress(pendingBackup.progress);
   const imported = GamesChestPreferences.resolveTheme(pendingBackup.preferences, theme,
     id => Object.hasOwn(themes, id), id => !Object.hasOwn(themeRewards, id) || progress.unlockedThemes.includes(id));
   if (!persistProfile(imported.preferences, progress)) {
     $('progress-import-error').textContent = transferErrors()[errorLabels.write];
     $('progress-import-error').hidden = false;
-    return;
+    $('progress-import-error').scrollIntoView({ block: 'nearest' });
+    return false;
   }
   const preferences = imported.preferences;
   for (const id of optionIds) optionInput(id).checked = preferences[id];
@@ -1619,9 +1624,8 @@ $('restore-progress').onclick = () => {
   saveGame();
   optionsSaved = true;
   backupNotice = ['success', ...(imported.skipped ? [imported.skipped] : [])];
-  $('confirm-progress').close();
-  render();
-};
+  return true;
+}
 for (const id of optionIds) {
   if (id !== 'show-history') optionInput(id).onchange = saveOptions;
 }

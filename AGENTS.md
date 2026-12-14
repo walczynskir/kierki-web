@@ -61,6 +61,7 @@ Obowiązują [wspólne zasady Games Chest](../projekt/AGENTS.md).
 - Wprowadzenie korzysta z `dialog-window` dla nagłówka, przewijania, stopki i wspólnego × 44 × 44 px. Zachowuj zapis „Nie wyświetlaj więcej”, ponowne otwarcie z Ustawień i powrót fokusu.
 
 - Okno Ustawień montuj przez `mountSettingsDialog` z modułu `settings`. Zachowuj klucz zapisu `show-history`, format kopii, ponawianie zapisu i lokalną obsługę wprowadzenia.
+- Przyciski akcji w tym samym wierszu stopki okna mają domyślnie równą szerokość i wysokość. Dopasuj je do najdłuższej etykiety, uwzględniając A+ i RTL. Inny rozmiar stosuj, gdy uzasadnia go funkcja kontrolki. Wspólne reguły rozwijaj w bibliotece UI.
 
 - Ustawienia montuj przez `mountSettingsDialog(dialog, { opener, sharedWindow: true })` z pakietu `@games-chest/ui`. Wspólna baza `dialog-window` ustala pasek tytułowy w kolorach głównego przycisku motywu, ×, przewijanie i powrót fokusu.
 
