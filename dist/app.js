@@ -1,5 +1,5 @@
 import { withPlayerTurnIndicator } from './vendor/games-chest-ui/player-avatar.js';
-import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.58.1';
+import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.58.2';
 import { mountScorecard } from './vendor/games-chest-ui/scorecard.js';
 import { createTrumpPicker } from './vendor/games-chest-ui/trump-picker.js?v=0.39.0';
 import { avatarEditingText, createAvatarEditor } from './vendor/games-chest-ui/shared-player-editor.js';
