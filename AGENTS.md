@@ -56,7 +56,7 @@ Obowiązują [wspólne zasady Games Chest](../projekt/AGENTS.md).
 
 - Skrypt i style komunikatu o aktualizacji oraz skrypt instalacji generuj z modułu `pwa` przypiętej biblioteki `@games-chest/ui`. Gra wskazuje plik wersji względem strony i zachowuje własną obsługę service workera.
 
-- Wprowadzenie korzysta z `shared-welcome.css` i przycisku `gc-dialog-button gc-dialog-close` z biblioteki UI. Zachowuj ponowne otwarcie z Ustawień i zapis wyboru „Nie wyświetlaj więcej”.
+- Wprowadzenie korzysta z `dialog-window` dla nagłówka, przewijania, stopki i wspólnego × 44 × 44 px. Zachowuj zapis „Nie wyświetlaj więcej”, ponowne otwarcie z Ustawień i powrót fokusu.
 
 - Okno Ustawień montuj przez `mountSettingsDialog` z modułu `settings`. Zachowuj klucz zapisu `show-history`, format kopii, ponawianie zapisu i lokalną obsługę wprowadzenia.
 
