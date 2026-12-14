@@ -1,3 +1,7 @@
+## 1.27.11
+
+- „Inne gry” korzystają ze wspólnej bazy okien i katalogu Games Chest UI, dostępnego także bez połączenia.
+
 ## 1.27.5
 
 - Wspólny szablon Games Chest UI stosuje tło aktywnego motywu i dopasowuje ilustrację w zwykłym i pełnym ekranie.

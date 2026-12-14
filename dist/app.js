@@ -1453,13 +1453,6 @@ document.addEventListener('keydown', event => {
     setFullscreen(false);
   }
 });
-for (const [dialog, button] of [['game-picker', 'game-picker-button']]) {
-  $(dialog).addEventListener('close', () => {
-    const source = $(button);
-    const opener = source.hasAttribute('data-gc-folded') ? $('gc-toolbar-more') : source;
-    opener.focus({ preventScroll: true });
-  });
-}
 $('undo').onclick = () => restoreHistory(past, future);
 $('redo').onclick = () => restoreHistory(future, past);
 function saveOptions() {
