@@ -906,6 +906,9 @@ dialog p { margin-block: 8px 12px; }
     max-width: 720px;
     gap: 4px 8px;
   }
+  .game-fullscreen .table:not(.puzzle-table) {
+    --card-height: calc(var(--card-width) * 1.4);
+  }
   .game-fullscreen .table.puzzle-table {
     --card-width: clamp(20px, 12.5cqh, 36px);
     --table-center-height: calc(100cqh - var(--table-padding-top) - var(--table-padding-bottom) - 2 * var(--table-border));

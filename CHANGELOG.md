@@ -1,3 +1,7 @@
+## 1.27.16
+
+- Awatary przy stole korzystają ze wspólnego pola dotykowego o wymiarach co najmniej 44 × 44 px.
+
 ## 1.27.15
 
 - Pole imienia w edytorze awatara używa wspólnego stylu Games Chest UI i skaluje tekst z A+.

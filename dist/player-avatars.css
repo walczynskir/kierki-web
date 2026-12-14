@@ -37,6 +37,8 @@
   text-overflow: ellipsis;
 }
 .table .gc-player-turn-avatar { flex: none; }
+/* Allow avatar editing above overlapping cards and the whole-table action. */
+.table .gc-player-turn-avatar:has(> .player-avatar-button) { z-index: 8; }
 
 @media (max-width: 430px) {
   :is(.seat, .puzzle-player):is([data-position="west"], [data-position="east"]) :is(.seat-name, .kierki-player-identity) {
@@ -98,13 +100,14 @@
   }
   .game-fullscreen #table.puzzle-table .kierki-player-identity { display: contents; }
   .game-fullscreen #table.puzzle-table .gc-player-turn-avatar { grid-area: avatar; }
-  .game-fullscreen #table.puzzle-table :is(.player-avatar-button, .player-avatar-static) {
-    inline-size: 36px;
-    block-size: 36px;
+  .game-fullscreen #table.puzzle-table .gc-player-turn-avatar {
+    --gc-player-avatar-size: 36px;
   }
   .game-fullscreen #table.puzzle-table .gc-player-name { grid-area: name; justify-self: start; }
   .game-fullscreen #table.puzzle-table .puzzle-player-info { grid-area: info; justify-content: start; }
 }
 @media (orientation: landscape) and (max-height: 375px) {
   .game-fullscreen #table.puzzle-table .puzzle-hand-slot { display: none; }
+  .game-fullscreen #table:not(.puzzle-table) .seat[data-position="west"] .seat-cards { grid-row: 1; }
+  .game-fullscreen #table:not(.puzzle-table) .seat[data-position="west"] .seat-name { grid-row: 2; }
 }

@@ -763,7 +763,7 @@ function renderPuzzleTable(names, legal, orderedHand) {
     const identity = document.createElement('span');
     identity.className = 'kierki-player-identity';
     if (game.phase === 'play' && game.turn === player) identity.setAttribute('aria-current', 'true');
-    identity.append(withPlayerTurnIndicator(avatarEditor.avatar(player)), title);
+    identity.append(withPlayerTurnIndicator(avatarEditor.avatar(player), { minTouchTarget: true }), title);
     caption.append(identity, info);
     seat.append(caption, handSlot);
     seats.push(seat);
@@ -1021,7 +1021,7 @@ function render() {
     const seatName = document.createElement('div');
     seatName.className = 'seat-name';
     if (game.phase === 'play' && game.turn === player) seatName.setAttribute('aria-current', 'true');
-    seatName.append(withPlayerTurnIndicator(avatarEditor.avatar(player)), heading);
+    seatName.append(withPlayerTurnIndicator(avatarEditor.avatar(player), { minTouchTarget: true }), heading);
     seat.append(seatName, seatCards);
     const fan = handFan(player, orderedHand);
     if (fan) handSlot.append(fan);
