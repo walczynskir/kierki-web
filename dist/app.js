@@ -388,6 +388,8 @@ function renderShell() {
   root.dataset.theme = contrast ? 'contrast' : palette;
   root.dataset.gcPalette = contrast ? 'contrast' : paletteId(theme);
   root.dataset.scenery = contrast ? '' : theme;
+  if (!contrast && Object.hasOwn(themeRewards, theme)) root.dataset.scenicReward = paletteId(theme);
+  else delete root.dataset.scenicReward;
   root.classList.toggle('larger', $('large').checked);
   $('contrast').setAttribute('aria-pressed', String(contrast));
   $('contrast').textContent = t('Kontrast');
