@@ -3,6 +3,9 @@
   "private": true,
   "name": "kierki-web",
   "gamesChestUI": {
+    "pageLayout": {
+      "minimumGap": 12
+    },
     "game": "kierki-web",
     "site": "dist",
     "output": "dist/vendor/games-chest-ui",
@@ -17,8 +20,8 @@
     "check:ui-latest": "node node_modules/@games-chest/ui/bin/game-ui.mjs latest"
   },
   "devDependencies": {
-    "@games-chest/ui": "github:walczynskir/games-chest-ui#64aed37bcd964771cc6a9e5c63f769e2844a0f75",
+    "@games-chest/ui": "github:walczynskir/games-chest-ui#9fc3273fdbfc41e2c9cb54810c5eb388462afff6",
     "playwright": "1.58.2"
   },
-  "version": "1.27.7"
+  "version": "1.27.8"
 }

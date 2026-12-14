@@ -2,6 +2,10 @@
 
 - Wspólny szablon Games Chest UI stosuje tło aktywnego motywu i dopasowuje ilustrację w zwykłym i pełnym ekranie.
 
+## 1.27.8
+
+- Kontrola UI sprawdza odstęp między belką a panelem gry w mobilnym układzie, także z A+ i RTL.
+
 ## 1.27.7
 
 - Informacja o zapisie ustawień jest wyróżniona na początku treści okna, pod paskiem tytułowym.
