@@ -1,5 +1,5 @@
 import { withPlayerTurnIndicator } from './vendor/games-chest-ui/player-avatar.js';
-import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.31.1';
+import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.58.1';
 import { mountScorecard } from './vendor/games-chest-ui/scorecard.js';
 import { createTrumpPicker } from './vendor/games-chest-ui/trump-picker.js?v=0.39.0';
 import { avatarEditingText, createAvatarEditor } from './vendor/games-chest-ui/shared-player-editor.js';
@@ -118,6 +118,7 @@ function write(key, value) {
 const settingsButton = $('open-options');
 const settingsDialog = $('options');
 const settings = mountSettingsDialog(settingsDialog, {
+  sharedWindow: true,
   opener: settingsButton,
   onOpen: () => settings.showSaveResult(optionsSaved, { scroll: false }),
   restoreFocus: () => GamesChestToolbar.focus(settingsButton),

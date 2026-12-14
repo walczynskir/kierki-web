@@ -2,6 +2,10 @@
 
 - Wspólny szablon Games Chest UI stosuje tło aktywnego motywu i dopasowuje ilustrację w zwykłym i pełnym ekranie.
 
+## 1.27.6
+
+- Ustawienia korzystają ze wspólnej bazy okien i paska tytułowego w kolorach głównego przycisku motywu.
+
 ## 1.27.3
 
 ## 1.27.4
