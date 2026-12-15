@@ -444,16 +444,20 @@ function openGallery() {
     featured: featuredThemes, current: theme, trigger: $('theme'),
     preview({ id }) {
       const preview = document.createElement('span');
-      preview.className = 'theme-preview';
-      preview.dataset.scenery = id;
+      preview.className = 'theme-preview gc-theme-preview-scene';
+      preview.inert = true;
       preview.dataset.theme = paletteOf(id);
       preview.dataset.gcPalette = paletteId(id);
+      const trick = document.createElement('span');
+      trick.className = 'theme-preview__trick';
+      trick.dir = 'ltr';
       for (const [index, card] of [51, 23, 30, 43].entries()) {
         const sample = face(document.createElement('span'), card);
         sample.dataset.position = ['south', 'west', 'north', 'east'][index];
         sample.classList.add('played');
-        preview.append(sample);
+        trick.append(sample);
       }
+      preview.append(trick);
       return preview;
     },
     choose(id) { theme = id; saveOptions(); },

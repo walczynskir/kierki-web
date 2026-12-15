@@ -467,23 +467,19 @@ dialog p { margin-block: 8px 12px; }
 .opponent-hand i { width: var(--card-width); height: var(--card-height); }
 .opponent-hand i + i { margin-inline-start: calc(1.7px - var(--card-width)); }
 .game-fullscreen > :is(.game,.game-toolbar,.scorecard) { inline-size: 100%; max-width: 720px; margin-inline: auto; }
-/* Thumbnails each start with an independent scenery value. */
-:where(.theme-preview) { --scenery-image: initial; }
 .theme-preview {
-  --card-width: 17px;
-  --card-height: 24px;
   display: grid;
-  grid-template: repeat(3, 16px) / repeat(3, 16px);
-  place-content: center;
   place-items: center;
-  height: 68px;
-  border-radius: 6px;
-  background: var(--scenery-image, var(--palette-wash, #e2ead9)) center / cover;
 }
-.theme-preview[data-theme="classic"] { background: radial-gradient(ellipse at 50% 38%, #287846, #125032 78%); }
-.theme-preview[data-theme="ukraine"] { background: linear-gradient(#336997 50%, #ddba51 50%); }
+.theme-preview__trick {
+  --card-width: clamp(17px, 15cqw, 39px);
+  --card-height: clamp(24px, 21cqw, 55px);
+  display: grid;
+  grid-template: repeat(3, calc(var(--card-height) * .68)) / repeat(3, calc(var(--card-width) * .94));
+  place-items: center;
+}
 .theme-preview .played { padding: 2px; border-radius: 3px; transform: none; gap: 0; }
-.theme-preview .card-rank, .theme-preview .card-suit { font-size: 8px; }
+.theme-preview :is(.card-rank, .card-suit) { font-size: clamp(8px, 7cqw, 17px); }
 .theme-preview .played[data-position="south"] { grid-area: 3 / 2; }
 .theme-preview .played[data-position="west"] { grid-area: 2 / 1; }
 .theme-preview .played[data-position="north"] { grid-area: 1 / 2; }

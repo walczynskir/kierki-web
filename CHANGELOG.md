@@ -1,3 +1,7 @@
+## 1.27.18
+
+- Przykładowa lewa w galerii motywów korzysta ze wspólnego kadru i wyższego pasa koloru.
+
 ## 1.27.17
 
 - Wspólne potwierdzenia importu kopii i resetu statystyk z równymi przyciskami.
