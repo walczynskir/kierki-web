@@ -79,6 +79,7 @@ Obowiązują [wspólne zasady Games Chest](../projekt/AGENTS.md).
 - Rozmiar tekstu i interlinię tabel renderowanych przez `scorecard` określa biblioteka UI. Sprawdzaj czytelność punktacji na telefonie z A+ oraz RTL.
 
 - Główną punktację i „Punkty za rozdania” renderuj z modułu `scorecard`. Zachowuj kolumny właściwe dla wariantu, rozwijanie rozdań i wyróżnienie kolumny po wyborze gracza oraz osobną akcję ołówka. Główna tabela używa wspólnego wariantu `data-scorecard-compact-actions`. Przekazuj miejsce, portret i nazwę gracza jako treść akcji.
+- „Punktację” i opcjonalną „Historię lew i ruchów” montuj przez wspólny `history-panel`. W widoku gry półka przewija się ze stołem, a w pełnym ekranie zostawia miejsce na karty. Zachowuj pole `scorecardOpen` w starszych zapisach oraz stabilne klucze rozdań, lew i ruchów układanki. Test `npm run test:history-panel` sprawdza dotyk, rozwijanie punktów, wyróżnienie kolumny oraz obrót w A+ i RTL.
 
 - Efekt zwycięstwa pobieraj z modułu `victory` pakietu `@games-chest/ui`. Gra przekazuje tłumaczenie i element planszy lub stołu do `GameVictory`. Pliki modułu dołącz do pamięci offline.
 

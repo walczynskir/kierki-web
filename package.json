@@ -9,7 +9,7 @@
     "game": "kierki-web",
     "site": "dist",
     "output": "dist/vendor/games-chest-ui",
-    "modules": "theme-gallery,contrast-control,game-toolbar,new-game-dialog,game-panel,game-header,pwa,welcome,scorecard,settings,players,footer,trump-picker,game-page,credits-page,credits-notices,victory,backup,progress-overview,help-dialog,catalog",
+    "modules": "theme-gallery,contrast-control,game-toolbar,new-game-dialog,game-panel,game-header,pwa,welcome,scorecard,settings,players,footer,trump-picker,game-page,credits-page,credits-notices,victory,backup,progress-overview,help-dialog,catalog,history-panel",
     "footer": {}
   },
   "scripts": {
@@ -17,11 +17,12 @@
     "sync:ui": "node node_modules/@games-chest/ui/bin/game-ui.mjs sync",
     "check:ui": "node node_modules/@games-chest/ui/bin/game-ui.mjs check",
     "test:gallery": "node node_modules/@games-chest/ui/bin/game-ui.mjs test-gallery",
-    "check:ui-latest": "node node_modules/@games-chest/ui/bin/game-ui.mjs latest"
+    "check:ui-latest": "node node_modules/@games-chest/ui/bin/game-ui.mjs latest",
+    "test:history-panel": "node scripts/check-history-panel.mjs"
   },
   "devDependencies": {
-    "@games-chest/ui": "github:walczynskir/games-chest-ui#473e0db3c6fbc9fd06a02646983aaf5a6e9997e8",
+    "@games-chest/ui": "github:walczynskir/games-chest-ui#de22e0a6e9faee010f8b59dad209cd0faba93320",
     "playwright": "1.58.2"
   },
-  "version": "1.27.18"
+  "version": "1.28.0"
 }

@@ -12,16 +12,16 @@
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <script defer src="./pwa.js"></script>
 <link rel="icon" type="image/png" sizes="192x192" href="./kierki-icon-proposal-v2.png">
-<link id="theme-palettes" rel="stylesheet" href="vendor/games-chest-ui/shared-palettes.css?v=0.25.1">
+<link id="theme-palettes" rel="stylesheet" href="vendor/games-chest-ui/shared-palettes.css?v=0.73.0">
 <link rel="stylesheet" href="./shared-game.css">
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-victory.css">
 <link rel="stylesheet" href="vendor/games-chest-ui/games-chest-menu.css?v=0.63.0">
 <script defer src="vendor/games-chest-ui/games-chest-menu.js?v=0.63.0" data-game="kierki"></script>
-<link rel="stylesheet" href="vendor/games-chest-ui/shared-settings.css?v=0.65.0">
+<link rel="stylesheet" href="vendor/games-chest-ui/shared-settings.css?v=0.73.0">
 <link rel="stylesheet" href="./progress-bar.css?v=1.27.0">
 
 <link rel="stylesheet" href="./card-backs.css?v=deck-themes-2">
-<link rel="stylesheet" href="./style.css?v=1.27.18">
+<link rel="stylesheet" href="./style.css?v=1.28.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=0.58.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-button.css?v=0.26.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-toolbar.css?v=0.25.1">
@@ -30,7 +30,7 @@
 <script defer src="vendor/games-chest-ui/game-toolbar.js?v=0.12.1"></script>
 <script defer src="vendor/games-chest-ui/new-game-dialog.js?v=1.27.3"></script>
 <script defer src="vendor/games-chest-ui/shared-welcome.js?v=0.65.0"></script>
-<script type="module" src="app.js?v=1.27.18"></script>
+<script type="module" src="app.js?v=1.28.0"></script>
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-footer.css?v=0.56.1">
 <script defer src="vendor/games-chest-ui/shared-footer.js"></script>
 <link rel="stylesheet" href="vendor/games-chest-ui/game-update.css">
@@ -46,6 +46,7 @@
 <link rel="stylesheet" href="vendor/games-chest-ui/dialog-buttons.css?v=0.25.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-welcome.css?v=0.65.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/scorecard.css?v=0.37.0">
+<link rel="stylesheet" href="vendor/games-chest-ui/history-panel.css?v=0.73.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-panel.css?v=0.13.10">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-header.css?v=0.25.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/trump-picker.css?v=0.39.0">
@@ -104,31 +105,47 @@
       </section>
     </div>
   </section>
-  <details class="scorecard" id="scorecard">
-    <summary id="scorecard-title" data-t="Punktacja">Punktacja</summary>
-    <section class="match-result" id="match-result" aria-labelledby="match-result-title" hidden>
-      <h3 id="match-result-title"></h3>
-      <p id="match-result-winner"></p>
-      <p id="match-result-player"></p>
-      <p id="match-result-last" hidden></p>
+  <div id="game-history" class="gc-history-panel">
+    <div class="gc-history-panel__triggers">
+      <button id="scorecard-title" type="button" data-gc-history-trigger aria-controls="scorecard" aria-expanded="false" data-t="Punktacja">Punktacja</button>
+      <button id="trick-history-title" type="button" data-gc-history-trigger aria-controls="trick-history" aria-expanded="false" data-t="Historia lew i ruchów" hidden>Historia lew i ruchów</button>
+    </div>
+    <section id="scorecard" class="gc-history-panel__section" aria-labelledby="scorecard-title" hidden>
+      <div class="gc-history-panel__header">
+        <span data-t="Punktacja">Punktacja</span>
+        <button type="button" data-gc-history-close aria-label="Zamknij">×</button>
+      </div>
+      <div class="gc-history-panel__scroll" data-gc-history-scroll tabindex="0">
+        <section class="match-result" id="match-result" aria-labelledby="match-result-title" hidden>
+          <h3 id="match-result-title"></h3>
+          <p id="match-result-winner"></p>
+          <p id="match-result-player"></p>
+          <p id="match-result-last" hidden></p>
+        </section>
+        <table id="match-scores-table" data-scorecard-compact-actions aria-labelledby="scorecard-title"><tbody id="scores"></tbody></table>
+        <section id="cycle-standings" aria-labelledby="cycle-title" hidden>
+          <table id="cycle-scores-table">
+            <caption><h3 id="cycle-title" class="gc-scorecard-heading" data-t="Klasyfikacja cyklu">Klasyfikacja cyklu</h3></caption>
+          </table>
+        </section>
+        <details id="deal-score-history">
+          <summary id="deal-scores-title" data-t="Punkty za rozdania">Punkty za rozdania</summary>
+          <p id="deal-scores-empty" data-t="Brak zakończonych rozdań.">Brak zakończonych rozdań.</p>
+          <table id="deal-scores-table" aria-labelledby="deal-scores-title" hidden></table>
+        </details>
+      </div>
     </section>
-    <table id="match-scores-table" data-scorecard-compact-actions aria-labelledby="scorecard-title"><tbody id="scores"></tbody></table>
-    <section id="cycle-standings" aria-labelledby="cycle-title" hidden>
-      <table id="cycle-scores-table">
-        <caption><h3 id="cycle-title" class="gc-scorecard-heading" data-t="Klasyfikacja cyklu">Klasyfikacja cyklu</h3></caption>
-      </table>
+    <section id="trick-history" class="gc-history-panel__section" aria-labelledby="trick-history-title" hidden>
+      <div class="gc-history-panel__header">
+        <span data-t="Historia lew i ruchów">Historia lew i ruchów</span>
+        <button type="button" data-gc-history-close aria-label="Zamknij">×</button>
+      </div>
+      <div class="gc-history-panel__scroll" data-gc-history-scroll tabindex="0">
+        <p id="trick-history-empty" data-t="Brak zapisanych ruchów" hidden></p>
+        <div id="trick-history-list"></div>
+      </div>
     </section>
-    <details id="deal-score-history">
-      <summary id="deal-scores-title" data-t="Punkty za rozdania">Punkty za rozdania</summary>
-      <p id="deal-scores-empty" data-t="Brak zakończonych rozdań.">Brak zakończonych rozdań.</p>
-      <table id="deal-scores-table" aria-labelledby="deal-scores-title" hidden></table>
-    </details>
-  </details>
-  <details class="scorecard" id="trick-history" hidden>
-    <summary data-t="Historia lew i ruchów">Historia lew i ruchów</summary>
-    <p id="trick-history-empty" data-t="Brak zapisanych ruchów" hidden></p>
-    <div id="trick-history-list"></div>
-  </details>
+  </div>
   <template id="welcome-content">
     <p data-t="Powitanie Kierek zasady">Grasz przeciwko trzem graczom komputerowym. W lewach dokładaj do koloru wyjścia. Kliknij kartę poniżej stołu, aby ją zagrać.</p>
     <ul>
@@ -345,7 +362,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.27.18</span>
+    <span id="footer-version" translate="no">v1.28.0</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>

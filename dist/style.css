@@ -242,8 +242,6 @@ dialog { color: inherit; background: var(--paper); border: 1px solid var(--line)
 dialog::backdrop { background: #10231ab0; }
 dialog p { margin-block: 8px 12px; }
 
-.scorecard { margin-top: 4px; }
-.scorecard[hidden] { display: none; }
 .new-game-types, .variant-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -466,7 +464,7 @@ dialog p { margin-block: 8px 12px; }
 .opponent-hand { min-height: calc(var(--card-height) + 3px); }
 .opponent-hand i { width: var(--card-width); height: var(--card-height); }
 .opponent-hand i + i { margin-inline-start: calc(1.7px - var(--card-width)); }
-.game-fullscreen > :is(.game,.game-toolbar,.scorecard) { inline-size: 100%; max-width: 720px; margin-inline: auto; }
+.game-fullscreen > :is(.game, .game-toolbar) { inline-size: 100%; max-width: 720px; margin-inline: auto; }
 .theme-preview {
   display: grid;
   place-items: center;
@@ -808,32 +806,20 @@ dialog p { margin-block: 8px 12px; }
 :root[data-theme="contrast"] :is(.puzzle-player.current, .puzzle-slot.origin:not(.filled), .puzzle-slot.available) { color: #fff; }
 #game-area.game-fullscreen {
   container-type: size;
+  align-content: start;
   overflow: clip;
 }
-#game-area.game-fullscreen:has(> :is(#scorecard, #trick-history)[open]:not([hidden])) {
-  overflow: hidden auto;
-}
-.game-fullscreen > :is(#scorecard, #trick-history) {
-  padding: 0;
-}
-.game-fullscreen > :is(#scorecard, #trick-history) > summary {
-  padding: 4px 10px;
-  min-block-size: 30px;
-}
-.game-fullscreen #trick-history-list { padding-inline: 8px; }
-.game-fullscreen :is(#match-scores-table, #deal-scores-table) {
-  margin: 0 auto 8px;
-  width: calc(100% - 16px);
+#game-history {
+  --gc-history-max-width: calc(720px + 2 * var(--gc-page-gutter));
 }
 .game-fullscreen > .game {
   display: grid;
   grid-template: "context" minmax(min-content, calc(7.5rem - 34px))
     "felt" minmax(0, 1fr) "controls" minmax(0, 7.6rem) / minmax(0, 1fr);
-  block-size: calc(100cqh - 90px - var(--history-bar-height, 0px));
+  block-size: calc(100cqh - 48px - var(--gc-history-bar-size, 44px));
   padding: 5px;
   gap: 2px;
 }
-.game-fullscreen:has(> #trick-history:not([hidden])) > .game { --history-bar-height: 36px; }
 .game-fullscreen .game-context { grid-area: context; min-inline-size: 0; overflow-wrap: break-word; }
 .game-fullscreen #round { font-size: 1rem; }
 .game-fullscreen #status { min-height: 0; padding-block: 1px; font-size: .875rem; }

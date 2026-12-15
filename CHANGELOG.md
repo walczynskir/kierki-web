@@ -1,3 +1,8 @@
+## 1.28.0
+
+- „Punktacja” i opcjonalna „Historia lew i ruchów” wysuwają się ze wspólnej półki. W pełnym ekranie półka leży przy dolnej krawędzi, a w niskim poziomie panel otwiera się z boku.
+- Historia zachowuje rozwinięte rozdanie i miejsce na liście po ruchu oraz obrocie telefonu.
+
 ## 1.27.18
 
 - Przykładowa lewa w galerii motywów korzysta ze wspólnego kadru i wyższego pasa koloru.
