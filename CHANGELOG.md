@@ -1,3 +1,7 @@
+## 1.29.5
+
+- Po zwinięciu jednego panelu gestem można otworzyć drugi pierwszym stuknięciem, także gdy przeglądarka pomija kliknięcie po dotyku.
+
 ## 1.29.4
 
 - Po zwinięciu Punktacji lub Historii gestem lekkie przesunięcie palca przy kolejnym stuknięciu nie blokuje otwarcia panelu.
