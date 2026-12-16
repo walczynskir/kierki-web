@@ -1,6 +1,6 @@
 import { withPlayerTurnIndicator } from './vendor/games-chest-ui/player-avatar.js';
 import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.58.2';
-import { mountScorecard } from './vendor/games-chest-ui/scorecard.js';
+import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.79.0';
 import { mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=0.78.2';
 import { createTrumpPicker } from './vendor/games-chest-ui/trump-picker.js?v=0.39.0';
 import { avatarEditingText, createAvatarEditor } from './vendor/games-chest-ui/shared-player-editor.js';
@@ -12,7 +12,7 @@ import { decideHardCard, decideHardPuzzleCard, decideHardTrump } from './hard-de
 import { newMatch, nextTrainingDealer, nextSeat, legacyMatch, matchLength, matchScores, nextMatchDeal, cycleLength, cycleTotals, nextCycleMatch } from './match.js?v=training-dealer-1';
 import { computerPuzzleCard, playPuzzle, puzzleCards } from './puzzle.js?v=puzzle-history-1';
 
-import { direction, gameName, languages, rankLabel, translate } from './locale.js?v=1.26.0';
+import { direction, gameName, languages, rankLabel, translate } from './locale.js?v=1.29.7';
 
 const seatNames = ['Ty', 'Zachód', 'Północ', 'Wschód'];
 const seatPositions = ['south', 'west', 'north', 'east'];
@@ -1133,20 +1133,22 @@ function renderMainScorecard(names, scores, totals) {
   const { mode } = game;
   const columns = [];
   if (!match.single || mode === 'robber') {
+    const penalties = match.format === 'classic' && !match.single;
     columns.push({
-      label: t(match.format === 'classic' && !match.single ? 'Punkty karne' : 'Rozbójnik'),
+      label: t(penalties ? 'Punkty karne' : 'Rozbójnik'),
+      shortLabel: t(penalties ? 'Kary' : 'Rozb.'),
       points: player => scores.negative[player]
     });
   }
   if (!match.single || mode === 'recover') {
     columns.push({
-      label: t('Odgrywka'),
+      label: t('Odgrywka'), shortLabel: t('Odgr.'),
       points: player => (mode === 'robber' || trainingContracts[mode]) && scores.positive[player] === 0
         ? '—' : scores.positive[player]
     });
   }
   if (match.single ? mode === 'puzzle' : match.includePuzzle) {
-    columns.push({ label: t('Układanka'), points: player => mode === 'puzzle' ? scores.puzzle[player] : '—' });
+    columns.push({ label: t('Układanka'), shortLabel: t('Ukł.'), points: player => mode === 'puzzle' ? scores.puzzle[player] : '—' });
   }
   columns.push({ label: t('Razem'), points: player => totals[player] });
 
@@ -1243,7 +1245,7 @@ function renderMatchResult(names, totals, winners, finished, cyclePart, cycleFin
     id,
     label: parts.length ? playerPlace(completedTotals, id) + '. ' + name : name
   }));
-  cycleScorecard.configure({ categoryLabel: t('Gracz'), columns, categories });
+  cycleScorecard.configure({ categoryLabel: t('Gracz'), columns, categories, adaptiveHeaders: true });
   cycleScorecard.update({
     categories: categories.map(({ id }) => ({
       id,
@@ -1289,6 +1291,7 @@ function renderScoreHistory() {
     categoryLabel: t('Rozdanie'),
     columns: seatNames.map((_, player) => ({
       label: playerName(player),
+      truncateLabel: true,
       highlight: player === scoreHistoryPlayer
     })),
     categories: deals.map(deal => ({

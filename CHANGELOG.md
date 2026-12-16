@@ -1,3 +1,7 @@
+## 1.29.7
+
+- Nagłówki Punktacji dopasowują się do szerokości kolumn także z A+. W „Punktach za rozdania” długie imiona mają wielokropek.
+
 ## 1.29.6
 
 - W pełnym ekranie panel gry przylega do Punktacji, a belka przejmuje jego dolne narożniki zgodnie z motywem.

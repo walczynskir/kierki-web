@@ -89,6 +89,37 @@ async function cardPoints(hand) {
   });
 }
 
+async function checkScoreHeadings(page, language) {
+  const matchTable = page.locator('#match-scores-table');
+  const total = language === 'pl' ? 'Razem' : 'المجموع';
+  const puzzle = language === 'pl' ? 'Układanka' : 'الثمانيات';
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [320, 394, 900, 320]) {
+    await page.setViewportSize({ width, height: 640 });
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    const game = await matchTable.evaluate(table => {
+      const row = table.tHead.rows[0];
+      const style = getComputedStyle(row.cells[0]);
+      const height = parseFloat(style.lineHeight) + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+      return {
+        headers: [...row.cells].map(cell => cell.innerText.trim()),
+        singleLine: row.getBoundingClientRect().height <= height + 2,
+        overflow: table.closest('[data-gc-history-scroll]').scrollWidth - table.closest('[data-gc-history-scroll]').clientWidth,
+        size: parseFloat(style.fontSize),
+        bodySize: parseFloat(getComputedStyle(table.tBodies[0].rows[0].cells[1]).fontSize)
+      };
+    });
+    assert.ok(game.singleLine && game.overflow <= 1, JSON.stringify({ width, language, game }));
+    assert.equal(game.headers.length, 5);
+    assert.equal(game.headers.at(-1), total);
+    assert.equal(game.size, game.bodySize);
+    const heading = matchTable.getByRole('columnheader', { name: puzzle, exact: true });
+    assert.equal(await heading.getAttribute('title'), puzzle);
+    assert.equal(game.headers[3] === puzzle, width === 900);
+    if (language === 'pl' && width <= 394) assert.deepEqual(game.headers.slice(1, 4), ['Rozb.', 'Odgr.', 'Ukł.']);
+  }
+}
+
 async function check(browser, origin, language) {
   const context = await browser.newContext({
     viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true, serviceWorkers: 'block'
@@ -172,6 +203,7 @@ async function check(browser, origin, language) {
     const bar = await shelf.boundingBox();
     assert.ok(Math.abs(opened.y + opened.height - bar.y) <= 1 && Math.abs(opened.width - bar.width) <= 1);
     assert.ok(opened.height <= page.viewportSize().height * .82 + 1);
+    await checkScoreHeadings(page, language);
     const dealScores = page.locator('#deal-score-history');
     await dealScores.locator('summary').tap();
     assert.ok(await dealScores.evaluate(panel => panel.open));
@@ -181,6 +213,9 @@ async function check(browser, origin, language) {
     assert.equal(await player.getAttribute('aria-expanded'), 'true');
     const highlighted = page.locator('#deal-scores-table [data-scorecard-highlight]');
     assert.ok(await highlighted.count() >= 2);
+    const playerHeading = page.locator('#deal-scores-table thead [data-scorecard-highlight]');
+    assert.equal(await playerHeading.getAttribute('aria-label'), await player.getAttribute('title'));
+    assert.equal(await playerHeading.evaluate(node => getComputedStyle(node).whiteSpace), 'nowrap');
 
     await historyButton.tap();
     await score.waitFor({ state: 'hidden' });

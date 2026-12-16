@@ -1,4 +1,4 @@
-import { extraLanguages, extraTranslations } from './locale-extra.js?v=1.26.0';
+import { extraLanguages, extraTranslations } from './locale-extra.js?v=1.29.7';
 
 export const languages = ['pl', 'en', ...extraLanguages];
 const gameNames = { en: 'Barbu-King', de: 'Barbu', es: 'Barbu', fr: 'Barbu', it: 'Barbu', uk: 'Кєркі', ar: 'باربو كينغ', hi: 'क्येर्की', 'zh-Hans': '凯尔基' };
@@ -47,6 +47,7 @@ const english = {
   "Rozbójniki bez układanki": "Robber without Eights",
   "Klasyczna z układanką": "Classic with Eights",
   "Klasyczna bez układanki": "Classic without Eights",
+  'Kary': 'Pen.', 'Rozb.': 'Rob.', 'Odgr.': 'Rec.', 'Ukł.': '8s',
   "Punkty karne": "Penalties",
   "Opis wariantów partii": "Robber starts with four Robber deals. Classic starts with six penalty contracts and one Robber deal. Both then play four Recovery deals, with optional Eights at the end. Applies from the next match.",
   'Nie brać dam': 'No queens',

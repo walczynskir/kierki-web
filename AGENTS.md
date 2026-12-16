@@ -77,6 +77,7 @@ Obowiązują [wspólne zasady Games Chest](../projekt/AGENTS.md).
 
 - HTML, style i tłumaczenia stopki generuj z modułu `footer` w `@games-chest/ui`. Gra podaje wersję i adres licencji oraz obsługuje błąd zapisu. Sprawdzaj zgodność pakietu, A+ i RTL.
 
+- Od UI 0.79.0 przekazuj do głównej punktacji tłumaczone `label` oraz `shortLabel`. W klasyfikacji cyklu ustaw `adaptiveHeaders`, a dla imion w „Punktach za rozdania” używaj `truncateLabel`. Testuj `npm run test:history-panel` w Chrome i WebKit przy 320 i 394 px z A+ i RTL.
 - Rozmiar tekstu i interlinię tabel renderowanych przez `scorecard` określa biblioteka UI. Sprawdzaj czytelność punktacji na telefonie z A+ oraz RTL.
 
 - Główną punktację i „Punkty za rozdania” renderuj z modułu `scorecard`. Zachowuj kolumny właściwe dla wariantu, rozwijanie rozdań i wyróżnienie kolumny po wyborze gracza oraz osobną akcję ołówka. Główna tabela używa wspólnego wariantu `data-scorecard-compact-actions`. Przekazuj miejsce, portret i nazwę gracza jako treść akcji.

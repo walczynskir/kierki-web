@@ -1,8 +1,8 @@
 {
   "format": 1,
   "package": "@games-chest/ui",
-  "version": "0.78.2",
-  "revision": "abf5b49489a5b54a7ed2294f334583bcfa81719e",
+  "version": "0.79.0",
+  "revision": "26ebb27f983db2397d256a115e6cdda144f67847",
   "game": "kierki-web",
   "modules": [
     "backup",
@@ -107,8 +107,8 @@
     "new-game-dialog.css": "e07f5bfa88bf746557f56aa221109e81f0ea1afba5bb8eb5606082ec014d9ff7",
     "new-game-dialog.js": "cc189adfdfcb25b05929897e2b2d15ba8529eccba04b7291591d5794738653d2",
     "dialog-buttons.css": "8c9816a41e11e803a64366bb752da2ac8ed0ab870e1deb8b17d47dbed49bc6a6",
-    "scorecard.css": "cf7a710a548144f544c6129b94f68acb0e2272903b00b348099f6ace3eaecea2",
-    "scorecard.js": "ca6dc6ad264a2d99fc62c12be50e0cb459deb05010e7d6b7f6af22f1b3030012",
+    "scorecard.css": "1d15c4f516af32512135053234b01d83bba8cafe2c8dc23faeaac6ac99b4d581",
+    "scorecard.js": "8eecb7b8f62172c3dc8b0b374948e3c997d7d65e5cc3d2f8f47b8d5bd300ad9a",
     "player-avatar.js": "767d60ef0890a7ec71a7a0d0938794e69b4ae68f4b561a6c3fd4108af574811f",
     "player-avatar.css": "e4588e49d9cb9aa778751049722419402887b931f7dbbd542a92c7b8b5957d58",
     "game-page.js": "79eb451f20914194459710915536140f038aa50114772c655a3f6cb32d4447ef",
