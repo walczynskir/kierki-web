@@ -1,3 +1,7 @@
+## 1.29.1
+
+- Belka Punktacji i Historii przylega do stołu. Jej tło, ikony i dolne narożniki dopasowują się do motywu. Większy odstęp oddziela belkę od stopki.
+
 ## 1.29.0
 
 - Wspólna belka z wykresem i zegarem otwiera punktację i panel „Historia lew i ruchów”. Wysokość panelu zależy od treści. W niskim poziomym pełnym ekranie panel wysuwa się z boku.

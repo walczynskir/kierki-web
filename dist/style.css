@@ -603,7 +603,7 @@ dialog p { margin-block: 8px 12px; }
 .table-hand .card + .card { margin-inline-start: calc(3px - var(--card-width)); }
 .table-hand .card-rank, .table-hand .card-suit { font-size: .72rem; }
 @media (orientation: landscape) and (max-height: 520px) {
-  .game { max-width: 450px; margin-inline: auto; }
+  .gc-game-page__main { --gc-history-joined-max-width: 450px; }
 }
 
 .card-rank, .card-suit { position: relative; z-index: 1; }
