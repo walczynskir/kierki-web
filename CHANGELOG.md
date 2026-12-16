@@ -1,3 +1,7 @@
+## 1.29.6
+
+- W pełnym ekranie panel gry przylega do Punktacji, a belka przejmuje jego dolne narożniki zgodnie z motywem.
+
 ## 1.29.5
 
 - Po zwinięciu jednego panelu gestem można otworzyć drugi pierwszym stuknięciem, także gdy przeglądarka pomija kliknięcie po dotyku.

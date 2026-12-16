@@ -816,7 +816,6 @@ dialog p { margin-block: 8px 12px; }
   display: grid;
   grid-template: "context" minmax(min-content, calc(7.5rem - 34px))
     "felt" minmax(0, 1fr) "controls" minmax(0, 7.6rem) / minmax(0, 1fr);
-  block-size: calc(100cqh - 48px - var(--gc-history-bar-size, 44px));
   padding: 5px;
   gap: 2px;
 }

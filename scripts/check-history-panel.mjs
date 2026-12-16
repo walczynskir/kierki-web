@@ -134,7 +134,7 @@ async function check(browser, origin, language) {
       // The old scroll offset can still match before the newly wrapped bar is measured.
       const bar = document.querySelector('.gc-history-panel__triggers').getBoundingClientRect();
       const reserved = parseFloat(document.body.style.getPropertyValue('--gc-history-bar-size'));
-      if (reserved !== Math.ceil(bar.height)) return false;
+      if (reserved !== bar.height) return false;
       const row = document.querySelector('[data-gc-history-anchor="0/1/trick/6"]');
       const area = row.closest('[data-gc-history-scroll]');
       return Math.abs(row.getBoundingClientRect().top - area.getBoundingClientRect().top - expected) <= 2;

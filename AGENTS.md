@@ -1,5 +1,6 @@
 # Kierki
 
+- W pełnym ekranie `history-panel` od UI 0.78.2 łączy panel gry z dolną belką `data-gc-history-joined` i rezerwuje jej zmierzoną wysokość w `game-page`. W grze dopasuj zawartość do przydzielonego miejsca. Nie dodawaj ponownie odstępu pod stołem. Sprawdź `npm run check:ui` z A+ i RTL w obu orientacjach.
 Obowiązują [wspólne zasady Games Chest](../projekt/AGENTS.md).
 
 - Za źródło zasad wariantu przyjmuj kod użytkownika w repozytorium Kierki. Rozbieżności z opisami zewnętrznymi dokumentuj i nie zmieniaj reguł bez uzgodnienia.
@@ -80,10 +81,10 @@ Obowiązują [wspólne zasady Games Chest](../projekt/AGENTS.md).
 
 - Główną punktację i „Punkty za rozdania” renderuj z modułu `scorecard`. Zachowuj kolumny właściwe dla wariantu, rozwijanie rozdań i wyróżnienie kolumny po wyborze gracza oraz osobną akcję ołówka. Główna tabela używa wspólnego wariantu `data-scorecard-compact-actions`. Przekazuj miejsce, portret i nazwę gracza jako treść akcji.
 - Wspólny `history-panel` rysuje wykres dla `data-gc-history-trigger="score"` i zegar dla `data-gc-history-trigger="history"`. Gra przekazuje tłumaczenia „Punktacja” i „Historia lew i ruchów”. Pola są równe i mają co najmniej 44 px wysokości. Gdy historia jest wyłączona, punktacja wypełnia belkę.
-- W niskim poziomie ustaw jeden limit 450 px dla stołu i belki przez `--gc-history-joined-max-width` na głównym kontenerze. Oznacz wspólny panel atrybutem `data-gc-history-joined` tuż za panelem gry. W zwykłym widoku belka przejmuje dolne narożniki stołu z motywu. Zachowaj co najmniej 24 px do stopki i sprawdzaj geometrię przez `npm run check:ui`. W pełnym ekranie zachowaj dostęp do elementów gry po obrocie z A+ i RTL.
+- W niskim poziomie ustaw jeden limit 450 px dla stołu i belki przez `--gc-history-joined-max-width` na głównym kontenerze. Oznacz wspólny panel atrybutem `data-gc-history-joined` tuż za panelem gry. Dolna belka przejmuje narożniki stołu z motywu. W zwykłym widoku zachowaj co najmniej 24 px do stopki i sprawdzaj geometrię przez `npm run check:ui`. W pełnym ekranie zachowaj dostęp do elementów gry po obrocie z A+ i RTL.
 - Od Games Chest UI 0.77.2 moduł `history-panel` wyróżnia uchwyt pasem o grubości 28 px. Kolor pasa to 12% akcentu motywu i 88% tła panelu. Zachowaj pole dotykowe 80 × 44 px u góry.
 - Od UI 0.77.4 moduł `history-panel` steruje cieniem i przyciemnieniem planszy. Sprawdź oba panele po obrocie z A+ i RTL, także przy częściowym wysunięciu i po cofnięciu gestu.
-- Belka przewija się ze stołem, a w pełnym ekranie przylega do dołu. Uwzględniaj zmierzoną wysokość `--gc-history-bar-size` przy układaniu kart. Panel wysuwa się nad belką, a w niskim poziomym pełnym ekranie z boku. Zostaw tylko uchwyt nad treścią i zachowaj obsługę gestów oraz powrót fokusu.
+- Belka przewija się ze stołem, a w pełnym ekranie przylega do dołu. Układaj karty wewnątrz dostępnej przestrzeni nad belką. Panel wysuwa się nad belką, a w niskim poziomym pełnym ekranie z boku. Zostaw tylko uchwyt nad treścią i zachowaj obsługę gestów oraz powrót fokusu.
 - Zachowuj pole `scorecardOpen` w starszych zapisach oraz stabilne klucze rozdań, lew i ruchów układanki. Test `npm run test:history-panel` sprawdza dotyk, rozwijanie punktów, wyróżnienie kolumny oraz obrót w A+ i RTL.
 
 - Efekt zwycięstwa pobieraj z modułu `victory` pakietu `@games-chest/ui`. Gra przekazuje tłumaczenie i element planszy lub stołu do `GameVictory`. Pliki modułu dołącz do pamięci offline.

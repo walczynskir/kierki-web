@@ -51,3 +51,5 @@ Główna punktacja i „Punkty za rozdania” korzystają z modułu `scorecard` 
 Pod stołem wykres otwiera punktację, a zegar pokazuje panel „Historia lew i ruchów”. Historię można włączyć w Ustawieniach. Gdy jest wyłączona, punktacja zajmuje całą belkę.
 
 Dotknij wybranej części belki lub przeciągnij ją w górę. Panel dopasuje się do treści. W niskim poziomym pełnym ekranie otworzy się z boku. Dotknij uchwytu, pociągnij go w dół lub naciśnij Escape, żeby wrócić do gry.
+
+W pełnym ekranie panel gry przylega do Punktacji, a belka przejmuje jego dolne narożniki zgodnie z motywem.
