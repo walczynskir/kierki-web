@@ -1,7 +1,7 @@
 import { withPlayerTurnIndicator } from './vendor/games-chest-ui/player-avatar.js';
 import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.58.2';
 import { mountScorecard } from './vendor/games-chest-ui/scorecard.js';
-import { mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=0.77.4';
+import { mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=0.77.5';
 import { createTrumpPicker } from './vendor/games-chest-ui/trump-picker.js?v=0.39.0';
 import { avatarEditingText, createAvatarEditor } from './vendor/games-chest-ui/shared-player-editor.js';
 import { pointsRecord, completionOutcome, validPointsRecord, summarizePoints, completedMatchWeight, cyclePartRecords } from './points-statistics.js?v=variant-rewards-1';
