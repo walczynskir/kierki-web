@@ -1,3 +1,8 @@
+## 1.29.0
+
+- Wspólna belka z wykresem i zegarem otwiera punktację i panel „Historia lew i ruchów”. Wysokość panelu zależy od treści. W niskim poziomym pełnym ekranie panel wysuwa się z boku.
+- Zachowano rozwijanie „Punktów za rozdania” i wyróżnienie kolumny wybranego gracza.
+
 ## 1.28.0
 
 - „Punktacja” i opcjonalna „Historia lew i ruchów” wysuwają się ze wspólnej półki. W pełnym ekranie półka leży przy dolnej krawędzi, a w niskim poziomie panel otwiera się z boku.

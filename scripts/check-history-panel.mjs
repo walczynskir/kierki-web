@@ -143,6 +143,15 @@ async function check(browser, origin, language) {
 
     await shelf.evaluate(element => element.scrollIntoView({ block: 'center' }));
     await checkClosedHand(320);
+    const icons = await page.locator('#game-history [data-gc-history-trigger]').evaluateAll(buttons =>
+      buttons.map(button => {
+        const icon = getComputedStyle(button, '::before');
+        return [button.dataset.gcHistoryTrigger, icon.backgroundImage, parseFloat(icon.width), button.scrollWidth - button.clientWidth];
+      }));
+    assert.deepEqual(icons.map(([type]) => type), ['score', 'history']);
+    assert.notEqual(icons[0][1], icons[1][1]);
+    assert.ok(icons.every(([, image, width, overflow]) => image !== 'none' && width > 0 && overflow <= 1));
+    assert.equal(await page.locator('#game-history .gc-history-panel__header > :not([data-gc-history-close])').count(), 0);
     const first = await scoreButton.boundingBox();
     const second = await historyButton.boundingBox();
     assert.ok(Math.abs(first.width - second.width) <= 1 && first.height >= 44 && second.height >= 44);
@@ -155,6 +164,10 @@ async function check(browser, origin, language) {
     await swipe(page, scoreButton, -76);
     await score.waitFor();
     assert.equal((await saved()).scorecardOpen, true);
+    const opened = await score.boundingBox();
+    const bar = await shelf.boundingBox();
+    assert.ok(Math.abs(opened.y + opened.height - bar.y) <= 1 && Math.abs(opened.width - bar.width) <= 1);
+    assert.ok(opened.height <= page.viewportSize().height * .82 + 1);
     const dealScores = page.locator('#deal-score-history');
     await dealScores.locator('summary').tap();
     assert.ok(await dealScores.evaluate(panel => panel.open));
@@ -182,6 +195,8 @@ async function check(browser, origin, language) {
     assert.ok(Math.abs(landscapeShelf.y + landscapeShelf.height - 310) <= 1);
     const landscapeHistory = await history.boundingBox();
     assert.ok(landscapeHistory.width < landscapeShelf.width);
+    assert.ok(Math.abs(landscapeHistory.y + landscapeHistory.height - landscapeShelf.y) <= 1);
+    assert.equal(await page.evaluate(() => window.scrollY), 0);
     assert.ok(await scroll.evaluate(area => area.scrollHeight > area.clientHeight));
     const landscapeTable = await table.boundingBox();
     await scroll.focus();

@@ -79,7 +79,9 @@ Obowiązują [wspólne zasady Games Chest](../projekt/AGENTS.md).
 - Rozmiar tekstu i interlinię tabel renderowanych przez `scorecard` określa biblioteka UI. Sprawdzaj czytelność punktacji na telefonie z A+ oraz RTL.
 
 - Główną punktację i „Punkty za rozdania” renderuj z modułu `scorecard`. Zachowuj kolumny właściwe dla wariantu, rozwijanie rozdań i wyróżnienie kolumny po wyborze gracza oraz osobną akcję ołówka. Główna tabela używa wspólnego wariantu `data-scorecard-compact-actions`. Przekazuj miejsce, portret i nazwę gracza jako treść akcji.
-- „Punktację” i opcjonalną „Historię lew i ruchów” montuj przez wspólny `history-panel`. W widoku gry półka przewija się ze stołem, a w pełnym ekranie zostawia miejsce na karty. Zachowuj pole `scorecardOpen` w starszych zapisach oraz stabilne klucze rozdań, lew i ruchów układanki. Test `npm run test:history-panel` sprawdza dotyk, rozwijanie punktów, wyróżnienie kolumny oraz obrót w A+ i RTL.
+- Wspólny `history-panel` rysuje wykres dla `data-gc-history-trigger="score"` i zegar dla `data-gc-history-trigger="history"`. Gra przekazuje tłumaczenia „Punktacja” i „Historia lew i ruchów”. Pola są równe i mają co najmniej 44 px wysokości. Gdy historia jest wyłączona, punktacja wypełnia belkę.
+- Belka przewija się ze stołem, a w pełnym ekranie przylega do dołu. Uwzględniaj zmierzoną wysokość `--gc-history-bar-size` przy układaniu kart. Panel wysuwa się nad belką, a w niskim poziomym pełnym ekranie z boku. Zostaw tylko uchwyt nad treścią i zachowaj obsługę gestów oraz powrót fokusu.
+- Zachowuj pole `scorecardOpen` w starszych zapisach oraz stabilne klucze rozdań, lew i ruchów układanki. Test `npm run test:history-panel` sprawdza dotyk, rozwijanie punktów, wyróżnienie kolumny oraz obrót w A+ i RTL.
 
 - Efekt zwycięstwa pobieraj z modułu `victory` pakietu `@games-chest/ui`. Gra przekazuje tłumaczenie i element planszy lub stołu do `GameVictory`. Pliki modułu dołącz do pamięci offline.
 

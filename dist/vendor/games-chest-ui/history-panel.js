@@ -52,15 +52,42 @@ export function mountHistoryPanel(root, { layout, onCommit } = {}) {
     return [id, { button, section, scroll, surface }];
   }));
   let active;
+  const leftSide = view.matchMedia('(orientation: landscape) and (max-height: 560px)');
+  const landscape = view.matchMedia('(orientation: landscape) and (max-height: 520px)');
+  const reducedMotion = view.matchMedia('(prefers-reduced-motion: reduce)');
+  const triggers = root.querySelector('.gc-history-panel__triggers');
+  const toolbar = root.closest('.gc-game-page')?.querySelector('[data-gc-page-part="toolbar"]');
   root.addEventListener('pointerdown', () => { root.dataset.gcHistoryInput = 'pointer'; }, true);
   root.ownerDocument.addEventListener('keydown', () => { root.dataset.gcHistoryInput = 'keyboard'; }, true);
-  if (layout) {
-    const triggers = root.querySelector('.gc-history-panel__triggers');
-    const syncBarSize = () => {
-      layout.style.setProperty('--gc-history-bar-size', Math.ceil(triggers.getBoundingClientRect().height) + 'px');
-    };
-    syncBarSize();
-    new view.ResizeObserver(syncBarSize).observe(triggers, { box: 'border-box' });
+  function measure() {
+    const bar = triggers.getBoundingClientRect();
+    layout?.style.setProperty('--gc-history-bar-size', Math.ceil(bar.height) + 'px');
+    if (root.closest('[data-gc-page-fullscreen]')) {
+      const bottom = toolbar?.getBoundingClientRect().bottom ?? 0;
+      root.style.setProperty('--gc-history-toolbar-space', Math.ceil(bottom + 4) + 'px');
+    } else {
+      // The bar may be halfway up a scrolled page when the player opens it.
+      root.style.setProperty('--gc-history-available', Math.max(100, Math.floor(bar.top - 6)) + 'px');
+    }
+  }
+  const sizes = new view.ResizeObserver(measure);
+  sizes.observe(triggers, { box: 'border-box' });
+  sizes.observe(root, { box: 'border-box' });
+  if (toolbar) sizes.observe(toolbar, { box: 'border-box' });
+  measure();
+
+  function slideIn(panel, offset) {
+    if (reducedMotion.matches) return;
+    let from = 'translateY(' + offset + ')';
+    if (offset === '100%' && root.closest('[data-gc-page-fullscreen]')) {
+      if (root.dataset.gcHistorySide === 'left' && leftSide.matches) {
+        from = 'translateX(calc(-100% - max(4px, env(safe-area-inset-left))))';
+      } else if (landscape.matches) {
+        from = root.matches(':dir(rtl)') ? 'translateX(100%)' : 'translateX(-100%)';
+      }
+    }
+    panel.animation = panel.surface.animate([{ transform: from }, { transform: 'none' }],
+      { duration: 180, easing: 'ease-out' });
   }
 
   function capture({ scroll }) {
@@ -106,9 +133,11 @@ export function mountHistoryPanel(root, { layout, onCommit } = {}) {
       panel.button.setAttribute('aria-expanded', String(key === active));
     }
     if (next) {
+      measure();
       if (reveal) next.scroll.focus({ preventScroll: true });
       restore(next);
       next.position = capture(next);
+      if (reveal && !previous) slideIn(next, '100%');
     }
   }
 
@@ -124,6 +153,7 @@ export function mountHistoryPanel(root, { layout, onCommit } = {}) {
     let previous;
     bindVerticalSwipe(control, opening ? -1 : 1, {
       begin() {
+        if (root.dataset.gcHistorySide === 'left' && leftSide.matches && root.closest('[data-gc-page-fullscreen]')) return false;
         if (opening ? active === id : active !== id) return false;
         previous = active;
         if (opening) select(id);
@@ -154,12 +184,7 @@ export function mountHistoryPanel(root, { layout, onCommit } = {}) {
         }
         scroll.focus({ preventScroll: true });
         onCommit?.(active);
-        if (offset > 0 && !view.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          panel.animation = surface.animate([
-            { transform: 'translateY(' + offset + 'px)' },
-            { transform: 'translateY(0)' }
-          ], { duration: 180, easing: 'ease-out' });
-        }
+        if (offset > 0) slideIn(panel, offset + 'px');
       }
     });
   }
@@ -204,6 +229,17 @@ export function mountHistoryPanel(root, { layout, onCommit } = {}) {
   return {
     get active() { return active; },
     select,
+    placeIn(host) {
+      if (root.parentElement === host) return;
+      const panel = panels.get(active);
+      const focused = root.contains(root.ownerDocument.activeElement) ? root.ownerDocument.activeElement : null;
+      host.append(root);
+      focused?.focus({ preventScroll: true });
+      if (panel) {
+        restore(panel);
+        panel.position = capture(panel);
+      }
+    },
     setAvailable(id, available) {
       const panel = panels.get(id);
       const hadFocus = root.ownerDocument.activeElement === panel.button ||

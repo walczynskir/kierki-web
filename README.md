@@ -45,3 +45,9 @@ Ten sam pakiet dostarcza `game-toolbar` i `new-game-button`. Belka dopasowuje et
 Wprowadzenie zachowuje treść Kierek i korzysta ze wspólnego wyglądu okna oraz przycisku × z modułu `welcome`. Można je ponownie otworzyć w Ustawieniach.
 
 Główna punktacja i „Punkty za rozdania” korzystają z modułu `scorecard` biblioteki UI. Kliknięcie nazwy gracza lub jego wiersza rozwija punkty za rozdania i wyróżnia jego kolumnę. Osobny ołówek otwiera edytor, gdy edycja awatarów jest włączona.
+
+## Punktacja i historia
+
+Pod stołem wykres otwiera punktację, a zegar pokazuje panel „Historia lew i ruchów”. Historię można włączyć w Ustawieniach. Gdy jest wyłączona, punktacja zajmuje całą belkę.
+
+Dotknij wybranej części belki lub przeciągnij ją w górę. Panel dopasuje się do treści. W niskim poziomym pełnym ekranie otworzy się z boku. Dotknij uchwytu, pociągnij go w dół lub naciśnij Escape, żeby wrócić do gry.

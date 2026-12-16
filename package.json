@@ -21,8 +21,8 @@
     "test:history-panel": "node scripts/check-history-panel.mjs"
   },
   "devDependencies": {
-    "@games-chest/ui": "github:walczynskir/games-chest-ui#de22e0a6e9faee010f8b59dad209cd0faba93320",
+    "@games-chest/ui": "github:walczynskir/games-chest-ui#e1b9a8efa323b13760ef44422c1f456dd31e9f86",
     "playwright": "1.58.2"
   },
-  "version": "1.28.0"
+  "version": "1.29.0"
 }
