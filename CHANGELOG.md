@@ -1,3 +1,7 @@
+## 1.29.2
+
+- W Punktacji i Historii pas pod uchwytem ma teraz odcień aktywnego motywu.
+
 ## 1.29.1
 
 - Belka Punktacji i Historii przylega do stołu. Jej tło, ikony i dolne narożniki dopasowują się do motywu. Większy odstęp oddziela belkę od stopki.
