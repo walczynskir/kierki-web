@@ -395,19 +395,18 @@ dialog p { margin-block: 8px 12px; }
 .puzzle-columns {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  inline-size: 85%;
+  inline-size: 87%;
   block-size: 91%;
   gap: 2.5%;
   container-type: size;
   direction: ltr;
 }
-.puzzle-column { position: relative; }
+.puzzle-column { position: relative; font-size: 9cqh; }
 .puzzle-columns .puzzle-column > * {
   position: absolute;
   left: 50%;
   translate: -50% 0;
-  width: 16cqh;
-  height: 23.68%;
+  width: 100%;
   border-radius: 3px;
 }
 .puzzle-last-card { outline: 2px solid #ffc043; outline-offset: -1px; }

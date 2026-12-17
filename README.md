@@ -73,6 +73,6 @@ Test stołu zawsze sprawdza widoczność obu końców kolumny, także gdy jednym
 
 ## Kwadratowy stół
 
-Od 1.30.0 Kierki korzystają z Games Chest UI 0.85.0. Wszystkie rozdania używają tego samego stołu. W Odgrywce wybierasz atu nad pierwszymi siedmioma kartami. W Układance dotknij sukna, aby powiększyć kolumny. Gdy stół służy do pasowania lub przejścia dalej, użyj przycisku „Powiększ Układankę”.
+Od 1.30.0 Kierki korzystają z Games Chest UI 0.85.0. Wszystkie rozdania używają tego samego stołu. W Odgrywce wybierasz atu nad pierwszymi siedmioma kartami. W Układance na obu końcach kolumny widać rangę i symbol koloru. Dotknij sukna, aby powiększyć kolumny. Gdy stół służy do pasowania lub przejścia dalej, użyj przycisku „Powiększ Układankę”.
 
 W Ustawieniach wybierz „Układ kart w ręce”. Domyślny jest jeden wachlarz. „Dwa rzędy” dzielą 13 kart na 7 i 6. Zmiana działa od razu i zapisuje się w kopii konfiguracji. Starsze kopie przywracają wachlarz.

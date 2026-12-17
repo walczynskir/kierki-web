@@ -14,7 +14,7 @@ async function faces(cards) {
     const face = node.closest('.gc-playing-card') ?? node.querySelector('.gc-playing-card');
     const band = face.querySelector('.gc-pc-band');
     if (band) return band.textContent;
-    const value = face.querySelector('.gc-pc-index b, text').textContent;
+    const value = face.querySelector('.gc-pc-index b, .gc-pc-mini > b, text').textContent;
     const suit = face.getAttribute('aria-label').split(', ').at(-1);
     return [value, suit];
   })).then(values => values.map(value => {
@@ -185,6 +185,7 @@ async function check(browser, origin, language, width, height) {
       const eight = [...column.children].find(node => node.classList.contains('puzzle-hint') && node.textContent.startsWith('8') || Number(node.dataset.card) % 13 === 6);
       const cards = [...column.querySelectorAll('.gc-playing-card')];
       const boxes = cards.map(card => card.getBoundingClientRect());
+      const labels = cards.map(card => card.querySelector('.gc-pc-band, b')?.getBoundingClientRect());
       const pivot = cards.indexOf(eight);
       const oneSided = cards.length > 1 && (pivot === 0 || pivot === cards.length - 1);
       const failures = [];
@@ -193,10 +194,18 @@ async function check(browser, origin, language, width, height) {
       for (const [i, box] of boxes.entries()) {
         const card = cards[i];
         const rank = Number(card.dataset.card) % 13 + 2;
-        const previous = boxes[i - 1];
+        const index = labels[i];
+        if (!index || at(index, index.top + index.height / 2) !== card) failures.push(rank + ' unreadable');
         const nearOuterEight = oneSided && (i === pivot || i - 1 === pivot);
-        if (previous && (box.top <= previous.top || (!nearOuterEight && box.top >= previous.bottom))) {
-          failures.push(rank + ' overlap');
+        if (i > 0) {
+          // The compact ends are shorter than the faces under them. Compare
+          // visible indices and probe both layers where the two cards meet.
+          if (index.top <= labels[i - 1].top) failures.push(rank + ' order');
+          const y = i <= pivot ? boxes[i - 1].bottom - 2 : box.top + 2;
+          const stack = document.elementsFromPoint(box.left + box.width / 2, y);
+          if (!nearOuterEight && !(stack.includes(card) && stack.includes(cards[i - 1]))) {
+            failures.push(rank + ' overlap');
+          }
         }
         // Upward cards expose the lower index, downward cards the upper index.
         const outer = i === 0 || i === cards.length - 1;
@@ -206,7 +215,13 @@ async function check(browser, origin, language, width, height) {
         if (i === pivot && at(box, box.top + box.height / 2) !== card) failures.push('hidden eight');
         const band = outer ? undefined : i < pivot ? 'bottom' : i > pivot ? 'top' : 'center';
         if (card.dataset.gcBand !== band) failures.push(rank + ' wrong band');
-        if (outer && !(top && bottom)) failures.push(rank + ' covered');
+        if (outer) {
+          if (!(top && bottom)) failures.push(rank + ' covered');
+          const symbol = card.querySelector('.gc-pc-mini > svg')?.getBoundingClientRect();
+          if (!symbol || symbol.width < 5 || symbol.right > box.right || index.left < box.left ||
+            at(symbol, symbol.top + symbol.height / 2) !== card) failures.push(rank + ' indistinct suit');
+          if (parseFloat(getComputedStyle(card).fontSize) < 10) failures.push(rank + ' too small');
+        }
       }
       const box = eight.getBoundingClientRect();
       const axis = column.getBoundingClientRect();
@@ -271,6 +286,8 @@ async function check(browser, origin, language, width, height) {
     await page.locator('#magnify').tap();
     const expanded = page.locator('#puzzle-zoom[open] .puzzle-columns');
     assert.equal(await expanded.locator('.gc-playing-card').count(), 52);
+    assert.equal(await expanded.locator('.gc-pc-mini').count(), 8);
+    assert.deepEqual(await faces(expanded.locator('.gc-pc-mini')), await faces(page.locator('#middle .gc-pc-mini')));
     assert.ok((await expanded.boundingBox()).width > (await page.locator('#middle').boundingBox()).width);
     await page.keyboard.press('Escape');
     await page.locator('#puzzle-zoom').waitFor({ state: 'hidden' });

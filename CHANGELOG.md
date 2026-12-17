@@ -1,3 +1,7 @@
+## 1.30.1
+
+- W Układance końce kolumn i samotne ósemki pokazują powiększoną rangę i symbol koloru. W środku kolumn jest więcej miejsca na oznaczenia przykrytych kart. Ten sam układ widać po powiększeniu stołu.
+
 ## 1.30.0
 
 - Eksperymentalny kwadratowy stół z Games Chest UI 0.85.0 obsługuje wszystkie rozdania. Wybór atu pozostaje nad ręką.

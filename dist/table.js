@@ -11,17 +11,22 @@ export function playingCard(id, language, label) {
 
 // Reserve space for two complete faces and eleven exposed indices. A lone
 // eight is centred. A terminal eight stays flush against the opposing stack.
-const height = 23.68;
-const step = (100 - 2 * height) / 11;
+const endHeight = 14;
+const step = (100 - 2 * endHeight) / 11;
 const edge = 50 + step / 2;
-const centre = (100 - height) / 2;
+// Each exposed index occupies roughly one fifth of its face. Limit the
+// hidden part to the overlap with its neighbour, so it cannot protrude
+// past a compact end card.
+const coveredHeight = 5 * step;
+const centre = (100 - endHeight) / 2;
 function topOf(value, { low, high }) {
+  const height = value === low || value === high ? endHeight : coveredHeight;
   if (value > 8) return 100 - edge - height - step * (value - 9);
   if (value < 8) return edge + step * (7 - value);
   if (low === high) return centre;
   if (low === 8) return 100 - edge;
   if (high === 8) return edge - height;
-  return centre;
+  return (100 - height) / 2;
 }
 
 export function puzzleColumns(game, legal, card, suitName) {
@@ -49,17 +54,21 @@ export function puzzleColumns(game, legal, card, suitName) {
       column.append(target);
     }
     if (!range) {
-      hint(8, centre, height);
+      hint(8, centre, endHeight);
       continue;
     }
     const { low, high } = range;
     for (let value = high; value >= low; value--) {
       const data = card(id(value));
       const end = value === low || value === high;
-      const band = end ? undefined : value > 8 ? 'bottom' : value < 8 ? 'top' : 'center';
-      const face = GamesChestPlayingCard.face(data, 'full', { band });
+      const face = end ? GamesChestPlayingCard.face(data, 'mini')
+        : GamesChestPlayingCard.face(data, 'full', { band: value > 8 ? 'bottom' : value < 8 ? 'top' : 'center' });
       face.dataset.card = data.id;
+      face.style.height = (end ? endHeight : coveredHeight) + '%';
       face.style.top = topOf(value, range) + '%';
+      if (!end && value !== 8) {
+        face.style.clipPath = value > 8 ? 'inset(60% 0 0)' : 'inset(0 0 60%)';
+      }
       face.style.zIndex = end ? 8 : Math.abs(value - 8);
       face.classList.toggle('puzzle-last-card', game.lastMove?.card === data.id);
       column.append(face);
@@ -71,7 +80,7 @@ export function puzzleColumns(game, legal, card, suitName) {
       hint(high + 1, room - size - .6, size);
     }
     if (low > 2 && legal.includes(id(low - 1))) {
-      const top = topOf(low, range) + height + .6;
+      const top = topOf(low, range) + endHeight + .6;
       hint(low - 1, top, Math.min(10, 100 - top));
     }
   }
