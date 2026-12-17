@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { browserName, runInBrowser } from './browser-site.mjs';
+import { browserName, runInBrowser, toolbarAction } from './browser-site.mjs';
 import { advance, legalCards, play } from '../dist/engine.js';
 import { newMatch, nextMatchDeal } from '../dist/match.js';
 import { playPuzzle, puzzleCards } from '../dist/puzzle.js';
@@ -19,14 +19,6 @@ while (game.tricks.length < 7 || game.turn !== 0 || game.phase !== 'play') {
   else play(game, legalCards(game)[0]);
 }
 const session = { id: 'history-drawers', started: true, difficulty: 'easy', scorecardOpen: false, match, game };
-
-async function toolbarAction(page, id) {
-  const button = page.locator('#' + id);
-  if (await button.isVisible()) return button.tap();
-  const label = await button.getAttribute('aria-label');
-  await page.locator('#gc-toolbar-more').tap();
-  return page.getByRole('button', { name: label, exact: true }).tap();
-}
 
 async function swipe(page, control, distance) {
   const box = await control.boundingBox();
@@ -212,7 +204,12 @@ async function check(browser, origin, language) {
     const landscapeShelf = await shelf.boundingBox();
     assert.ok(Math.abs(landscapeShelf.y + landscapeShelf.height - 310) <= 1);
     const landscapeHistory = await history.boundingBox();
-    assert.ok(landscapeHistory.width < landscapeShelf.width);
+    const viewportWidth = page.viewportSize().width;
+    assert.ok(landscapeHistory.width < viewportWidth && landscapeHistory.x >= 0
+      && landscapeHistory.x + landscapeHistory.width <= viewportWidth);
+    const edge = box => language === 'ar' ? box.x + box.width : box.x;
+    assert.ok(Math.abs(edge(landscapeHistory) - edge(landscapeShelf)) <= 1);
+    assert.ok(Math.abs(landscapeShelf.width - (await page.locator('.game').boundingBox()).width) <= 1);
     assert.ok(Math.abs(landscapeHistory.y + landscapeHistory.height - landscapeShelf.y) <= 1);
     assert.equal(await page.evaluate(() => window.scrollY), 0);
     assert.ok(await scroll.evaluate(area => area.scrollHeight > area.clientHeight));

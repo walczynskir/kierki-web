@@ -20,8 +20,7 @@
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-settings.css?v=0.73.0">
 <link rel="stylesheet" href="./progress-bar.css?v=1.27.0">
 
-<link rel="stylesheet" href="./card-backs.css?v=deck-themes-2">
-<link rel="stylesheet" href="./style.css?v=1.29.6">
+<link rel="stylesheet" href="./style.css?v=1.30.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=0.58.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-button.css?v=0.26.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-toolbar.css?v=0.25.1">
@@ -30,14 +29,14 @@
 <script defer src="vendor/games-chest-ui/game-toolbar.js?v=0.12.1"></script>
 <script defer src="vendor/games-chest-ui/new-game-dialog.js?v=1.27.3"></script>
 <script defer src="vendor/games-chest-ui/shared-welcome.js?v=0.65.0"></script>
-<script type="module" src="app.js?v=1.29.7"></script>
+
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-footer.css?v=0.56.1">
 <script defer src="vendor/games-chest-ui/shared-footer.js"></script>
 <link rel="stylesheet" href="vendor/games-chest-ui/game-update.css">
 <script defer src="vendor/games-chest-ui/game-update.js" data-version-url="version.json"></script>
 <script defer src="vendor/games-chest-ui/game-install.js"></script>
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-theme-components.css?v=0.69.4">
-<link rel="stylesheet" href="./player-avatars.css?v=1.27.16"><link rel="stylesheet" href="vendor/games-chest-ui/shared-player-editor.css?v=0.66.2"><link rel="stylesheet" href="vendor/games-chest-ui/player-avatar.css?v=0.28.0">
+<link rel="stylesheet" href="vendor/games-chest-ui/shared-player-editor.css?v=0.66.2"><link rel="stylesheet" href="vendor/games-chest-ui/player-avatar.css?v=0.28.0">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="a4d24ffd-fa55-44e7-8c3b-dc5a5e42a2f2" data-domains="barbu.games-chest.com" data-tag="kierki" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true"></script>
 <script src="vendor/games-chest-ui/shared-theme-gallery.js?v=0.69.4"></script>
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-theme-gallery.css?v=0.69.4">
@@ -45,7 +44,7 @@
 <link rel="stylesheet" href="vendor/games-chest-ui/classic-control-borders.css?v=0.15.2">
 <link rel="stylesheet" href="vendor/games-chest-ui/dialog-buttons.css?v=0.25.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-welcome.css?v=0.65.0">
-<link rel="stylesheet" href="vendor/games-chest-ui/scorecard.css?v=0.79.0">
+<link rel="stylesheet" href="vendor/games-chest-ui/scorecard.css?v=0.85.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/history-panel.css?v=0.78.2">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-panel.css?v=0.13.10">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-header.css?v=0.25.1">
@@ -57,6 +56,17 @@
 <link rel="stylesheet" href="vendor/games-chest-ui/help-dialog.css">
 <script src="vendor/games-chest-ui/dialog-window.js?v=0.67.2"></script>
 <script src="vendor/games-chest-ui/help-dialog.js"></script>
+<link rel="stylesheet" href="vendor/games-chest-ui/game-prompt.css?v=0.85.0">
+<link rel="stylesheet" href="vendor/games-chest-ui/player-seat.css?v=0.85.0">
+<link rel="stylesheet" href="vendor/games-chest-ui/card-backs.css?v=0.85.0">
+<link rel="stylesheet" href="vendor/games-chest-ui/playing-card.css?v=0.85.0">
+<link rel="stylesheet" href="vendor/games-chest-ui/card-hand.css?v=0.85.0">
+<link rel="stylesheet" href="vendor/games-chest-ui/card-trick.css?v=0.85.0">
+<link rel="stylesheet" href="vendor/games-chest-ui/card-table.css?v=0.85.0">
+<script defer src="vendor/games-chest-ui/playing-card.js?v=0.85.0"></script>
+<script defer src="vendor/games-chest-ui/card-hand.js?v=0.85.0"></script>
+<script defer src="vendor/games-chest-ui/card-trick.js?v=0.85.0"></script>
+<script type="module" src="app.js?v=1.30.0"></script>
 </head>
 <body class="gc-game-page" data-gc-page-scroll="main" data-gc-page-theme>
 <header data-gc-page-part="header" class="masthead gc-theme-header" data-gc-game-header>
@@ -81,28 +91,25 @@
       <button id="open-options" data-gc-action="settings" type="button" class="shared-settings-button" aria-label="Ustawienia" title="Ustawienia" aria-haspopup="dialog" aria-controls="options"><span id="toolbar-settings-label" data-gc-toolbar-label>Ustawienia</span></button>
     </div>
   </div>
-  <section data-gc-page-part="board" class="game gc-theme-scene-shell" data-gc-game-panel aria-label="Rozgrywka">
-    <div class="game-context">
+  <section data-gc-page-part="board" class="game gc-card-panel gc-theme-scene-shell" data-gc-game-panel aria-label="Rozgrywka">
+    <div class="game-context gc-card-panel__header">
       <div class="round"><h2 id="round"></h2><span id="trump"></span></div>
       <p id="dealer"></p>
-      <p id="contract-rule" hidden></p>
       <p id="status" role="status"></p>
     </div>
-    <div class="table-wrap">
-      <div id="table" class="table gc-theme-table gc-theme-scene-table" data-gc-game-panel dir="ltr" aria-label="Stół">
-        <div class="table-felt gc-theme-panel gc-theme-felt" aria-hidden="true"></div>
-      </div>
-      <button id="next-trick" type="button" class="table-next" hidden><span class="table-cue"></span></button>
-      <span id="play-card-cue" class="table-cue" hidden></span>
-    </div>
-    <div class="game-controls">
-      <div id="actions" class="actions" data-gc-button-frames></div>
-      <section class="hand-area" aria-labelledby="hand-title">
-        <div class="round hand-heading">
-          <h3 id="hand-title">Twoje karty</h3>
+    <div id="table" class="gc-card-table gc-theme-table gc-theme-scene-table" data-gc-card-shape="square" data-gc-game-panel aria-label="Stół">
+      <div id="places" class="gc-card-table__seats" dir="ltr">
+        <div id="felt" class="gc-card-table__felt gc-theme-panel gc-theme-felt">
+          <div id="middle"></div>
+          <button type="button" class="gc-card-table__action" id="next-trick" aria-labelledby="play-card-cue" hidden></button>
+          <button type="button" class="gc-card-table__action" id="magnify" aria-haspopup="dialog" aria-controls="puzzle-zoom" hidden></button>
         </div>
-        <div id="hand" class="hand" dir="ltr"></div>
-      </section>
+      </div>
+      <p class="gc-game-prompt" id="play-card-cue" role="status"></p>
+    </div>
+    <div class="gc-card-panel__controls">
+      <div id="actions" class="gc-card-panel__actions" data-gc-button-frames></div>
+      <div id="hand" class="gc-card-hand" dir="ltr" role="group"></div>
     </div>
   </section>
   <div id="game-history" data-gc-history-joined class="gc-history-panel">
@@ -195,6 +202,7 @@
     </section>
   </dialog>
 
+<dialog id="puzzle-zoom"><div id="expanded-puzzle" dir="ltr"></div></dialog>
 <dialog id="theme-gallery"></dialog>
 <dialog id="progress-dialog" aria-labelledby="progress-title" translate="no">
   <dl id="progress-metrics"></dl>
@@ -243,6 +251,17 @@
       <fieldset class="settings-section">
         <legend data-t="Wygląd i informacje">Wygląd i informacje</legend>
         <div data-gc-settings-undo></div>
+        <div class="setting-item">
+          <div class="setting-row">
+            <label for="hand-layout"><span class="setting-caption"><span data-t="Układ kart w ręce">Układ kart w ręce</span><small data-t="Działa od razu" class="setting-timing">Działa od razu</small></span></label>
+          </div>
+          <div class="setting-select">
+            <select id="hand-layout">
+              <option value="fan" data-t="Jeden wachlarz">Jeden wachlarz</option>
+              <option value="rows" data-t="Dwa rzędy">Dwa rzędy</option>
+            </select>
+          </div>
+        </div>
         <div class="setting-item">
           <div class="setting-row">
             <label><input id="show-scores" type="checkbox"><span class="setting-caption"><span data-t="Pokaż punkty za lewę">Pokaż punkty za lewę</span><small data-t="Działa od razu" class="setting-timing">Działa od razu</small></span></label>
@@ -360,7 +379,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.29.7</span>
+    <span id="footer-version" translate="no">v1.30.0</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>

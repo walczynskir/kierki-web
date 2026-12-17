@@ -1,4 +1,4 @@
-import { extraLanguages, extraTranslations } from './locale-extra.js?v=1.29.7';
+import { extraLanguages, extraTranslations } from './locale-extra.js?v=1.30.0';
 
 export const languages = ['pl', 'en', ...extraLanguages];
 const gameNames = { en: 'Barbu-King', de: 'Barbu', es: 'Barbu', fr: 'Barbu', it: 'Barbu', uk: 'Кєркі', ar: 'باربو كينغ', hi: 'क्येर्की', 'zh-Hans': '凯尔基' };
@@ -13,6 +13,10 @@ const internationalRanks = ['J', 'Q', 'K', 'A'];
 export const rankLabel = (value, language) => (rankLetters[language] ?? internationalRanks)[value - 11] ?? value;
 
 const english = {
+  'Układ kart w ręce': 'Hand layout',
+  'Jeden wachlarz': 'Single fan',
+  'Dwa rzędy': 'Two rows',
+  'Powiększ Układankę': 'Enlarge Eights',
   'Ukończone główne warianty': 'Main formats completed',
   'Kto rozdaje?': 'Who deals?',
   'Pierwszy ruch': 'First to play',
@@ -115,7 +119,7 @@ const english = {
   'Nie udało się przełączyć rozgrywki.': 'Could not switch games.',
   'Z układanką': 'With Eights', 'Bez układanki': 'Without Eights',
   'Rozpocznij układankę': 'Start Eights', 'Pas': 'Pass', kart: 'cards', miejsce: 'place',
-  'Nie masz pasującej karty. Pasujesz automatycznie.': 'You have no playable card. You pass automatically.', 'Kliknij kartę poniżej stołu, aby ją dołożyć.': 'Tap a card below the table to add it.',
+  'Nie masz pasującej karty. Pasujesz automatycznie.': 'You have no playable card. You pass automatically.', 'Dołóż kartę': 'Add a card',
   'Opis opcji układanki': 'Adds an Eights deal after the four recovery deals. Applies from the next game.',
   'Zasady układanki': 'Eights is an optional final deal. Start each suit with its eight, then build out in order towards two and ace. Play one card per turn. Players score +10, +5, −5 and −10 in the order they empty their hands.',
   'Łatwy': 'Easy', 'Średni': 'Medium',
@@ -136,7 +140,7 @@ const english = {
   'Kliknij stół, aby przejść do następnej lewy': 'Tap the table to continue to the next trick',
   'Kliknij stół, aby przejść do następnego rozdania': 'Tap the table for the next deal',
   'Kliknij stół, aby zobaczyć wynik rozdania': 'Tap the table for the deal result',
-  'Kliknij kartę poniżej stołu, aby ją zagrać.': 'Tap a card below the table to play it.',
+  'Zagraj kartę': 'Play a card',
   'Pokaż wyniki': 'Show results',
   'Schowaj wyniki': 'Hide results',
   'Następna lewa': 'Next trick', 'Wynik rozdania': 'Deal result', 'Twój ruch': 'Your turn',

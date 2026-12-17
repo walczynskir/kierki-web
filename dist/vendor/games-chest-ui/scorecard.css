@@ -76,6 +76,8 @@
 .gc-scorecard[data-scorecard-adaptive] thead th:not(:first-child) {
   inline-size: calc((100% - var(--gc-scorecard-category-width, 44%)) / var(--gc-scorecard-columns));
 }
+/* Let the column and the scores set the width, even for an unbroken name. */
+.gc-scorecard[data-scorecard-adaptive] [data-scorecard-truncate] { max-inline-size: 0; }
 .gc-scorecard [data-scorecard-truncate] {
   overflow: hidden;
   text-overflow: ellipsis;

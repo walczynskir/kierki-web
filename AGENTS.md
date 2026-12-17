@@ -1,5 +1,7 @@
 # Kierki
 
+- Od UI 0.85.0 profil `kierki-web` obsługuje kwadratowy stół. Ustaw `data-gc-card-shape="square"` na `.gc-card-table`, a w `.gc-card-table__seats` umieść sukno i miejsca z `createCardTableSeat` jako rodzeństwo. Zachowuj miejsca fizyczne także w RTL (4 graczy S/W/N/E, 3 S/W/E, 2 S/N). Przykład w `@games-chest/ui/examples/square-table/`. W Odgrywce umieść `trump-picker` nad ręką w wierszu akcji. Przy przełączeniu wachlarza na dwa rzędy sprawdź, czy sukno i portrety zachowują rozmiar i położenie.
+- W Układance oba końce każdej kolumny pozostają w całości widoczne, także przy skrajnej ósemce. Przed wydaniem sprawdzaj to w obu silnikach przez `npm run test:table -- chromium` i `npm run test:table -- webkit`.
 - W pełnym ekranie `history-panel` od UI 0.78.2 łączy panel gry z dolną belką `data-gc-history-joined` i rezerwuje jej zmierzoną wysokość w `game-page`. W grze dopasuj zawartość do przydzielonego miejsca. Nie dodawaj ponownie odstępu pod stołem. Sprawdź `npm run check:ui` z A+ i RTL w obu orientacjach.
 Obowiązują [wspólne zasady Games Chest](../projekt/AGENTS.md).
 

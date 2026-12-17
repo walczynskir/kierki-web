@@ -38,3 +38,11 @@ export async function runInBrowser(check) {
     server.close();
   }
 }
+
+export async function toolbarAction(page, id) {
+  const button = page.locator('#' + id);
+  if (await button.isVisible()) return button.tap();
+  const label = await button.getAttribute('aria-label');
+  await page.locator('#gc-toolbar-more').tap();
+  return page.getByRole('button', { name: label, exact: true }).tap();
+}

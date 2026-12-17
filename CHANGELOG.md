@@ -1,3 +1,9 @@
+## 1.30.0
+
+- Eksperymentalny kwadratowy stół z Games Chest UI 0.85.0 obsługuje wszystkie rozdania. Wybór atu pozostaje nad ręką.
+- W Ustawieniach można przełączyć wachlarz na dwa rzędy kart. Wybór działa od razu i trafia do kopii konfiguracji.
+- W Układance oba końce kolumn są widoczne w całości, także przy skrajnej ósemce. Stół można powiększyć.
+
 ## 1.29.7
 
 - Nagłówki Punktacji dopasowują się do szerokości kolumn także z A+. W „Punktach za rozdania” długie imiona mają wielokropek.

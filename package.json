@@ -9,7 +9,7 @@
     "game": "kierki-web",
     "site": "dist",
     "output": "dist/vendor/games-chest-ui",
-    "modules": "theme-gallery,contrast-control,game-toolbar,new-game-dialog,game-panel,game-header,pwa,welcome,scorecard,settings,players,footer,trump-picker,game-page,credits-page,credits-notices,victory,backup,progress-overview,help-dialog,catalog,history-panel",
+    "modules": "theme-gallery,contrast-control,game-toolbar,new-game-dialog,game-panel,game-header,pwa,welcome,scorecard,settings,players,card-table,game-prompt,playing-card,card-hand,card-trick,footer,trump-picker,game-page,credits-page,credits-notices,victory,backup,progress-overview,help-dialog,catalog,history-panel",
     "footer": {}
   },
   "scripts": {
@@ -22,8 +22,8 @@
     "test:history-panel": "node scripts/check-history-panel.mjs"
   },
   "devDependencies": {
-    "@games-chest/ui": "github:walczynskir/games-chest-ui#26ebb27f983db2397d256a115e6cdda144f67847",
+    "@games-chest/ui": "github:walczynskir/games-chest-ui#44b6f4b52780f874067cc0022758161509429ebc",
     "playwright": "1.58.2"
   },
-  "version": "1.29.7"
+  "version": "1.30.0"
 }

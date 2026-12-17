@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { rank, suit, suits } from '../dist/engine.js';
 import { rankLabel, translate } from '../dist/locale.js';
-import { browserName, runInBrowser } from './browser-site.mjs';
+import { browserName, runInBrowser, toolbarAction } from './browser-site.mjs';
 import { beforeFourthCard, beforeTrump, oldMatch, oldTraining, puzzleAfter, tricks } from './table-scenarios.mjs';
 
 const gameKey = 'games-chest-kierki-game-v1';
@@ -9,23 +10,36 @@ const trainingKey = 'games-chest-kierki-training-v1';
 const positions = ['south', 'west', 'north', 'east'];
 
 async function faces(cards) {
-  return cards.evaluateAll(nodes => nodes.map(node =>
-    node.querySelector('.card-rank').textContent + node.querySelector('.card-suit').textContent));
+  return cards.evaluateAll(nodes => nodes.map(node => {
+    const face = node.closest('.gc-playing-card') ?? node.querySelector('.gc-playing-card');
+    const band = face.querySelector('.gc-pc-band');
+    if (band) return band.textContent;
+    const value = face.querySelector('.gc-pc-index b, text').textContent;
+    const suit = face.getAttribute('aria-label').split(', ').at(-1);
+    return [value, suit];
+  })).then(values => values.map(value => {
+    if (typeof value === 'string') return value;
+    const [rank, name] = value;
+    const colors = ['Trefle', 'Kara', 'Piki', 'Kiery'];
+    const index = colors.findIndex(key => ['pl', 'ar'].some(lang => translate(key, lang) === name));
+    assert.notEqual(index, -1, name);
+    return rank + suits[index];
+  }));
 }
 
 // Tap an exposed part, even when the centre of a card lies under the next card.
 async function tapCard(page, label) {
   await page.locator('#hand').evaluate(hand => hand.scrollIntoView({ block: 'center' }));
-  const point = await page.locator('#hand button:enabled').evaluateAll((buttons, label) => {
-    const button = buttons.find(b =>
-      b.querySelector('.card-rank').textContent + b.querySelector('.card-suit').textContent === label);
-    if (!button) return;
+  const buttons = page.locator('#hand button:enabled');
+  const index = (await faces(buttons)).indexOf(label);
+  assert.notEqual(index, -1, 'missing legal card ' + label);
+  const point = await buttons.nth(index).evaluate(button => {
     const rect = button.getBoundingClientRect();
     const y = rect.top + rect.height / 2;
     for (let x = rect.left + 5; x < rect.right - 4; x += 3) {
       if (document.elementFromPoint(x, y)?.closest('button') === button) return { x, y };
     }
-  }, label);
+  });
   assert.ok(point, 'unreachable card ' + label);
   await page.touchscreen.tap(point.x, point.y);
 }
@@ -34,12 +48,13 @@ async function check(browser, origin, language, width, height) {
   const page = await browser.newPage({
     viewport: { width, height }, isMobile: true, hasTouch: true, serviceWorkers: 'block', reducedMotion: 'reduce'
   });
+  await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }));
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   page.setDefaultTimeout(5000);
   const label = card => rankLabel(rank(card), language) + suit(card);
-  const hand = page.locator('#hand .card');
-  const played = page.locator('#table .played');
+  const hand = page.locator('#hand .gc-hand-slot');
+  const played = page.locator('#table .gc-pc-trick');
   const picker = page.locator('#actions .gc-trump-picker');
   const saved = () => page.evaluate(({ gameKey, trainingKey }) =>
     JSON.parse(localStorage.getItem(trainingKey))?.session ?? JSON.parse(localStorage.getItem(gameKey)),
@@ -83,19 +98,19 @@ async function check(browser, origin, language, width, height) {
       assert.equal(await played.count(), 4);
       for (const [i, card] of cards.entries()) {
         const seat = positions[(i + 1) % 4];
-        assert.deepEqual(await faces(page.locator(`.played[data-position="${seat}"]`)), [label(card)]);
+        assert.deepEqual(await faces(page.locator(`.gc-pc-trick[data-place="${seat}"]`)), [label(card)]);
       }
-      assert.equal(await page.locator('.played.winning-card').getAttribute('data-position'), positions[taker]);
-      assert.equal(await page.locator('.seat.winner').getAttribute('data-position'), positions[taker]);
+      assert.equal(await page.locator('.gc-pc-trick[data-state=winner]').getAttribute('data-place'), positions[taker]);
+      assert.equal(await page.locator('[data-gc-card-seat]:has([data-winner])').getAttribute('data-gc-card-seat'), positions[taker]);
       assert.equal((await saved()).game.points[taker], points);
       await page.reload();
       await page.clock.runFor(64);
-      assert.equal(await page.locator('.played.winning-card').getAttribute('data-position'), positions[taker]);
+      assert.equal(await page.locator('.gc-pc-trick[data-state=winner]').getAttribute('data-place'), positions[taker]);
       await page.locator('#next-trick').tap();
       assert.equal(await played.count(), 0);
       assert.equal((await saved()).game.turn, taker);
-      const seat = page.locator(`.seat[data-position="${positions[taker]}"]`);
-      assert.equal(await seat.locator('.trick-stack b').textContent(), '1');
+      const seat = page.locator(`[data-gc-card-seat="${positions[taker]}"]`);
+      assert.equal(await seat.locator('.gc-player-value').textContent(), '1');
       assert.equal(await seat.locator('[aria-current=true]').count(), 1);
     }
   }
@@ -109,7 +124,7 @@ async function check(browser, origin, language, width, height) {
     assert.deepEqual(await faces(hand), sorted(state.game.hands[0].slice(0, 7)));
     assert.equal(await page.locator('#hand button').count(), 0);
     assert.equal(await played.count(), 0);
-    assert.equal(await page.locator('#table .card:not(.table-hand .card)').count(), 0);
+    assert.equal(await page.locator('#table .gc-playing-card').count(), 0);
     assert.ok(await picker.isVisible());
     const tableBox = await page.locator('#table').boundingBox();
     const pickerBox = await picker.boundingBox();
@@ -137,16 +152,16 @@ async function check(browser, origin, language, width, height) {
 
   async function checkSeats(game) {
     for (const [player, position] of positions.entries()) {
-      const seat = page.locator(`.puzzle-player[data-position="${position}"]`);
+      const seat = page.locator(`[data-gc-card-seat="${position}"]`);
       const place = game.finishOrder.indexOf(player) + 1;
-      const count = place ? translate('Miejsce {place}', language).replace('{place}', place)
+      const count = place ? place + '.'
         : String(game.hands[player].length);
-      assert.equal(await seat.locator('.puzzle-player-count').textContent(), count);
+      assert.equal(await seat.locator('.gc-player-value').textContent(), count);
       const show = game.phase !== 'done' && (player !== 0 ||
         (game.lastMove?.player === 0 && game.lastMove.card === null));
       const move = game.lastMove?.player === player ? game.lastMove.card : game.lastMoves?.[player];
       const expected = !show || move === undefined ? [] : [move === null ? translate('Pas', language) : label(move)];
-      assert.deepEqual(await seat.locator('.puzzle-move-badge, .puzzle-pass-badge').allTextContents(), expected, position);
+      assert.deepEqual(await seat.locator('.gc-player-seat__status').allTextContents(), expected, position);
       assert.equal(await seat.locator('[aria-current=true]').count(), Number(game.phase === 'play' && game.turn === player));
     }
     const last = game.lastMove?.card;
@@ -159,7 +174,7 @@ async function check(browser, origin, language, width, height) {
     assert.equal(await columns.count(), 4);
     for (const [index, color] of suits.entries()) {
       const range = game.rows[color];
-      const cards = columns.nth(index).locator('.puzzle-slot.filled');
+      const cards = columns.nth(index).locator('.gc-playing-card');
       const expected = range ? Array.from({ length: range.high - range.low + 1 },
         (_, i) => label(index * 13 + range.high - 2 - i)) : [];
       assert.deepEqual(await faces(cards), expected);
@@ -167,16 +182,17 @@ async function check(browser, origin, language, width, height) {
     // Probe actual stacking rather than assuming a particular z-index scheme.
     await page.locator('.puzzle-columns').evaluate(node => node.scrollIntoView({ block: 'center' }));
     const layout = await columns.evaluateAll(nodes => nodes.map(column => {
-      const eight = column.querySelector('.origin');
-      const cards = [...column.querySelectorAll('.filled')];
+      const eight = [...column.children].find(node => node.classList.contains('puzzle-hint') && node.textContent.startsWith('8') || Number(node.dataset.card) % 13 === 6);
+      const cards = [...column.querySelectorAll('.gc-playing-card')];
       const boxes = cards.map(card => card.getBoundingClientRect());
       const pivot = cards.indexOf(eight);
       const oneSided = cards.length > 1 && (pivot === 0 || pivot === cards.length - 1);
       const failures = [];
-      const at = (box, y) => document.elementFromPoint(box.left + box.width / 2, y)?.closest('.filled');
+      const at = (box, y) => document.elementsFromPoint(box.left + box.width / 2, y)
+        .find(node => node.matches('.gc-playing-card, .puzzle-hint'));
       for (const [i, box] of boxes.entries()) {
         const card = cards[i];
-        const rank = card.querySelector('.card-rank').textContent;
+        const rank = Number(card.dataset.card) % 13 + 2;
         const previous = boxes[i - 1];
         const nearOuterEight = oneSided && (i === pivot || i - 1 === pivot);
         if (previous && (box.top <= previous.top || (!nearOuterEight && box.top >= previous.bottom))) {
@@ -188,19 +204,18 @@ async function check(browser, origin, language, width, height) {
         const bottom = at(box, box.bottom - 3) === card;
         if ((i < pivot && !bottom) || (i > pivot && !top)) failures.push(rank + ' hidden index');
         if (i === pivot && at(box, box.top + box.height / 2) !== card) failures.push('hidden eight');
-        if (outer && !(top && bottom) && (i !== pivot || cards.length === 1)) failures.push(rank + ' covered');
+        const band = outer ? undefined : i < pivot ? 'bottom' : i > pivot ? 'top' : 'center';
+        if (card.dataset.gcBand !== band) failures.push(rank + ' wrong band');
+        if (outer && !(top && bottom)) failures.push(rank + ' covered');
       }
       const box = eight.getBoundingClientRect();
-      const coveredEight = oneSided && (at(box, box.top + 3) !== eight || at(box, box.bottom - 3) !== eight);
-      return { top: box.top, failures, coveredEight };
+      const axis = column.getBoundingClientRect();
+      if (box.top > axis.top + axis.height / 2 || box.bottom < axis.top + axis.height / 2) failures.push('eight off axis');
+      return { top: axis.top, failures };
     }));
     for (const [i, column] of layout.entries()) {
-      assert.ok(Math.abs(column.top - layout[0].top) < 1, 'aligned eights');
+      assert.ok(Math.abs(column.top - layout[0].top) < 1, 'aligned columns');
       assert.deepEqual(column.failures, [], suits[i] + ' puzzle stack');
-      // v1.29.7 covers part of an eight if only one side has been extended.
-      if (process.argv.includes('--full-eights')) {
-        assert.ok(!column.coveredEight, 'one-sided stack must leave 8' + suits[i] + ' fully visible');
-      }
     }
   }
 
@@ -209,7 +224,7 @@ async function check(browser, origin, language, width, height) {
     await load(start);
     await checkSeats(start.game);
     await checkColumns(start.game);
-    assert.equal(await page.locator('.puzzle-slot.origin:not(.filled)').count(), 4);
+    assert.equal(await page.locator('.puzzle-column > .puzzle-hint').count(), 4);
     await page.locator('#next-trick').tap();
     await checkSeats(puzzleAfter(1, 12023).game);
     await page.clock.runFor(2500); // exactly one computer move after a pass at slow pace
@@ -253,9 +268,151 @@ async function check(browser, origin, language, width, height) {
     await page.clock.runFor(400);
     await checkSeats(end);
     await checkColumns(end);
-    assert.equal(await page.locator('.puzzle-slot.filled').count(), 52);
+    await page.locator('#magnify').tap();
+    const expanded = page.locator('#puzzle-zoom[open] .puzzle-columns');
+    assert.equal(await expanded.locator('.gc-playing-card').count(), 52);
+    assert.ok((await expanded.boundingBox()).width > (await page.locator('#middle').boundingBox()).width);
+    await page.keyboard.press('Escape');
+    await page.locator('#puzzle-zoom').waitFor({ state: 'hidden' });
+    await page.clock.runFor(64);
+    assert.equal(await page.locator('#middle .puzzle-column > .gc-playing-card').count(), 52);
     assert.equal(await hand.count(), 0);
-    assert.equal(await page.locator('.opponent-hand').count(), 0);
+    assert.equal(await page.locator('.gc-card-table__back').count(), 0);
+  }
+
+  async function checkLayout() {
+    // Let ResizeObserver and requestAnimationFrame complete the toolbar layout on rotation.
+    await page.clock.resume();
+    const felt = page.locator('#felt');
+    const layout = page.locator('#hand-layout');
+    const settle = () => page.evaluate(() => new Promise(resolve =>
+      requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(resolve)))));
+    async function settings(change) {
+      await toolbarAction(page, 'open-options');
+      await change();
+      await page.keyboard.press('Escape');
+      await settle();
+    }
+    const rows = () => page.locator('#hand .gc-hand-row').evaluateAll(list => list.map(row => row.childElementCount));
+    async function checkSurface() {
+      await settle();
+      await checkWidth();
+      const f = await felt.boundingBox();
+      assert.ok(f.width >= 120 && Math.abs(f.width - f.height) <= 1, JSON.stringify(f));
+      const limits = page.viewportSize();
+      for (const seat of positions) {
+        const avatar = page.locator(`[data-gc-card-seat="${seat}"] .player-avatar-button`);
+        const b = await avatar.boundingBox();
+        assert.ok(b.width >= 44 && b.height >= 44 && b.x >= 0 && b.y >= 0 &&
+          b.x + b.width <= limits.width && b.y + b.height <= limits.height, seat + ' ' + JSON.stringify(b));
+        assert.ok(({ north: b.y + b.height <= f.y, south: b.y >= f.y + f.height,
+          west: b.x + b.width <= f.x, east: b.x >= f.x + f.width })[seat], seat);
+        assert.ok(await avatar.evaluate(el => {
+          const r = el.getBoundingClientRect();
+          return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+        }), seat);
+      }
+      const lost = await hand.evaluateAll(list => list.filter(el => {
+        const r = el.getBoundingClientRect();
+        for (const y of [.23, .42, .6]) for (const x of [.15, .25, .4, .65]) {
+          if (el.contains(document.elementFromPoint(r.x + x * r.width, r.y + y * r.height))) return false;
+        }
+        return true;
+      }).map(el => el.dataset.card));
+      assert.deepEqual(lost, [], 'inaccessible cards');
+      assert.ok(await page.locator('#game-area').evaluate(el => el.scrollHeight <= el.clientHeight + 1));
+      return f;
+    }
+    await load(beforeTrump());
+    assert.equal(await layout.inputValue(), 'fan');
+    await page.evaluate(() => localStorage.setItem('games-chest-kierki-player-names-v1',
+      JSON.stringify(['Aleksandra Maria', 'Konstantynopolski', 'Maksymilian Adam', 'عبد الرحمن محمد'])));
+    await page.reload();
+    await settle();
+    await page.locator('#contrast').tap();
+    await toolbarAction(page, 'fullscreen');
+    const portrait = await checkSurface();
+    await page.setViewportSize({ width: 568, height: 300 });
+    const landscape = await checkSurface();
+    assert.equal(await hand.count(), 7);
+    assert.ok((await picker.boundingBox()).y + (await picker.boundingBox()).height <= (await page.locator('#hand').boundingBox()).y + 1);
+    await picker.locator('.gc-trump-picker__no-trump').tap();
+    const dealt = (await saved()).game;
+    assert.equal(await page.locator('#hand button:enabled').count(), 13);
+    for (const mode of ['fan', 'rows']) {
+      await settings(async () => {
+        await layout.selectOption(mode);
+        assert.deepEqual(await rows(), mode === 'rows' ? [7, 6] : [13]);
+        await page.locator('#lift-playable').check();
+      });
+      assert.deepEqual(await checkSurface(), landscape);
+      assert.equal(await page.locator('#hand [aria-pressed=true]').count(), 13);
+      await hand.first().focus();
+      await page.keyboard.press('ArrowRight');
+      assert.ok(await hand.nth(1).evaluate(el => el === document.activeElement));
+      if (mode === 'rows') {
+        await page.keyboard.press('ArrowDown');
+        assert.ok(await hand.nth(8).evaluate(el => el === document.activeElement));
+      }
+      for (const index of [0, 6, 12]) {
+        const card = Number(await hand.nth(index).getAttribute('data-card'));
+        await tapCard(page, label(card));
+        assert.deepEqual((await saved()).game.trick, [{ player: 0, card }]);
+        await page.locator('#undo').tap();
+        assert.deepEqual((await saved()).game, dealt);
+      }
+      await page.setViewportSize({ width, height });
+      assert.deepEqual(await checkSurface(), portrait);
+      if (mode === 'fan') {
+        await page.setViewportSize({ width: 568, height: 300 });
+        await settle();
+      }
+    }
+    const west = page.locator('[data-gc-card-seat="west"]');
+    await west.locator('.player-avatar-button').tap();
+    await page.locator('#player-name-input').fill('Jan');
+    await page.locator('#avatar-dialog [type=submit]').tap();
+    await settle();
+    assert.equal(await west.locator('.gc-player-name > :first-child').textContent(), 'Jan');
+    assert.ok(await west.locator('.player-avatar-button').evaluate(b => b === document.activeElement));
+    await settings(() => page.locator('#lock-avatar-editing').check());
+    assert.equal(await page.locator('#places .player-avatar-button').count(), 0);
+    await settings(() => page.locator('#lock-avatar-editing').uncheck());
+    assert.equal(await page.locator('#places .player-avatar-button').count(), 4);
+    await page.reload();
+    await settle();
+    assert.deepEqual(await rows(), [7, 6]);
+    assert.deepEqual((await saved()).game, dealt);
+    await settings(async () => {
+      const transfer = page.waitForEvent('download');
+      await page.locator('#export-preferences').tap();
+      const copy = JSON.parse(await readFile(await (await transfer).path(), 'utf8'));
+      assert.equal(copy.configuration.options['hand-layout'], 'rows');
+      const legacy = structuredClone(copy);
+      delete legacy.configuration.options['hand-layout'];
+      for (const [data, mode] of [[legacy, 'fan'], [copy, 'rows']]) {
+        await page.locator('#preferences-file').setInputFiles({
+          name: 'backup.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(data))
+        });
+        await page.locator('#restore-progress').tap();
+        await settle();
+        assert.equal(await layout.inputValue(), mode);
+        assert.equal(await page.locator('#hand').getAttribute('data-layout'), mode);
+        assert.deepEqual((await saved()).game, dealt);
+      }
+    });
+    await load(puzzleAfter(6));
+    await toolbarAction(page, 'fullscreen');
+    await page.setViewportSize({ width: 568, height: 300 });
+    await checkSurface();
+    await checkColumns((await saved()).game);
+    await page.locator('#magnify').tap();
+    const zoom = page.locator('#expanded-puzzle .puzzle-columns');
+    assert.ok((await zoom.boundingBox()).width > (await felt.boundingBox()).width);
+    await page.setViewportSize({ width, height });
+    await settle();
+    await page.keyboard.press('Escape');
+    await checkSurface();
   }
 
   async function checkLegacy() {
@@ -300,7 +457,7 @@ async function check(browser, origin, language, width, height) {
     const now = new Date('2026-01-01T10:00:00Z');
     await page.clock.install({ time: now });
     await page.clock.pauseAt(new Date(now.getTime() + 60000));
-    for (const scenario of [checkTricks, checkTrump, checkPuzzle, checkLegacy]) {
+    for (const scenario of [checkTricks, checkTrump, checkPuzzle, checkLegacy, checkLayout]) {
       await scenario();
       assert.deepEqual(errors, []);
       console.log(`Kierki · ${browserName} · ${language} · ${width} × ${height} · A+ · ${scenario.name} OK`);

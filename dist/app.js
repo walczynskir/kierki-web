@@ -1,4 +1,4 @@
-import { withPlayerTurnIndicator } from './vendor/games-chest-ui/player-avatar.js';
+import { playingCard, positions as seatPositions, renderTable } from './table.js?v=1.30.0';
 import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.58.2';
 import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.79.0';
 import { mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=0.78.2';
@@ -12,16 +12,30 @@ import { decideHardCard, decideHardPuzzleCard, decideHardTrump } from './hard-de
 import { newMatch, nextTrainingDealer, nextSeat, legacyMatch, matchLength, matchScores, nextMatchDeal, cycleLength, cycleTotals, nextCycleMatch } from './match.js?v=training-dealer-1';
 import { computerPuzzleCard, playPuzzle, puzzleCards } from './puzzle.js?v=puzzle-history-1';
 
-import { direction, gameName, languages, rankLabel, translate } from './locale.js?v=1.29.7';
+import { direction, gameName, languages, rankLabel, translate } from './locale.js?v=1.30.0';
 
 const seatNames = ['Ty', 'Zachód', 'Północ', 'Wschód'];
-const seatPositions = ['south', 'west', 'north', 'east'];
 const suitNames = { '♣': 'Trefle', '♦': 'Kara', '♠': 'Piki', '♥': 'Kiery' };
 const figureNames = { 11: 'Walet', 12: 'Dama', 13: 'Król', 14: 'As' };
-const courtRanks = { 11: 'jack', 12: 'queen', 13: 'king' };
-const courtSuits = { '♣': 'clubs', '♦': 'diamonds', '♠': 'spades', '♥': 'hearts' };
 const $ = id => document.getElementById(id);
-const tableFelt = $('table').querySelector('.table-felt');
+const tableFelt = $('felt');
+const zoom = GamesChestDialogWindow.mount($('puzzle-zoom'), {
+  accentHeader: true,
+  restoreFocus: () => ($('magnify').hidden ? $('zoom-action') : $('magnify'))?.focus({ preventScroll: true })
+});
+function magnify() {
+  clearTimeout(timer);
+  zoom.render({ heading: t('Układanka'), closeLabel: t('Zamknij') });
+  const copy = $('middle').cloneNode(true);
+  copy.removeAttribute('id');
+  $('expanded-puzzle').replaceChildren(copy);
+  zoom.open();
+}
+$('magnify').onclick = magnify;
+$('puzzle-zoom').addEventListener('close', () => {
+  $('expanded-puzzle').replaceChildren();
+  render();
+});
 const historyPanel = mountHistoryPanel($('game-history'), {
   layout: document.body,
   onCommit(id) {
@@ -143,6 +157,7 @@ const backupControls = settings.backup;
 const profile = read(profileKey);
 const options = profile?.preferences ?? read(optionsKey);
 for (const id of optionIds) optionInput(id).checked = options?.[id] === true;
+$('hand-layout').value = options?.['hand-layout'] === 'rows' ? 'rows' : 'fan';
 let preferredVariant = formatOption(options);
 $('language').value = languages.includes(options?.language) ? options.language : 'pl';
 $('difficulty').value = difficulties.includes(options?.difficulty) ? options.difficulty : 'medium';
@@ -210,7 +225,7 @@ function freshSession(single = null, variant = preferredVariant, dealer) {
 
 function currentPreferences() {
   const settings = Object.fromEntries(optionIds.map(id => [id, optionInput(id).checked]));
-  return { ...settings, contrast, theme, language: $('language').value,
+  return { ...settings, 'hand-layout': $('hand-layout').value, contrast, theme, language: $('language').value,
     difficulty: $('difficulty').value, 'include-puzzle': includesPuzzle(), 'match-format': selectedFormat(), 'play-pace': $('play-pace').value };
 }
 
@@ -462,12 +477,9 @@ function openGallery() {
       const trick = document.createElement('span');
       trick.className = 'theme-preview__trick';
       trick.dir = 'ltr';
-      for (const [index, card] of [51, 23, 30, 43].entries()) {
-        const sample = face(document.createElement('span'), card);
-        sample.dataset.position = ['south', 'west', 'north', 'east'][index];
-        sample.classList.add('played');
-        trick.append(sample);
-      }
+      GamesChestCardTrick.render(trick, [51, 23, 30, 43].map((id, i) => ({
+        place: seatPositions[i], card: cardData(id)
+      })), { seats: 4 });
       preview.append(trick);
       return preview;
     },
@@ -497,7 +509,7 @@ function layCard(card, handCard) {
   const position = seatPositions[player];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const source = card !== null && !reducedMotion
-    ? (handCard ?? $('table').querySelector(`[data-position="${position}"] :is(.seat-hand-slot, .puzzle-hand-slot)`))
+    ? (handCard ?? $('table').querySelector(`[data-gc-card-seat="${position}"] .gc-card-table__rack`))
       ?.getBoundingClientRect() : null;
   let played;
   const move = () => {
@@ -508,14 +520,14 @@ function layCard(card, handCard) {
   else update(move);
   if (!played || !source?.width || !source.height) return;
 
-  const target = $('table').querySelector(puzzle ? '.puzzle-last-card' : `.played[data-position="${position}"]`);
+  const target = $('table').querySelector(puzzle ? '.puzzle-last-card' : `.gc-card-trick [data-place="${position}"]`);
   if (!target) return;
   const destination = target.getBoundingClientRect();
   const dx = source.x + source.width / 2 - destination.x - destination.width / 2;
   const dy = source.y + source.height / 2 - destination.y - destination.height / 2;
   target.animate([
-    { translate: dx + 'px ' + dy + 'px', opacity: .55 },
-    { translate: '0 0', opacity: 1 }
+    { translate: dx + 'px ' + dy + 'px', composite: 'add' },
+    { translate: '0 0', composite: 'add' }
   ], { duration: Math.min(340, playPace().move * .75), easing: 'cubic-bezier(.22,.75,.25,1)' });
 }
 
@@ -560,31 +572,8 @@ function cardName(card) {
   return (figureNames[value] ? t(figureNames[value]) : value) + ', ' + t(suitNames[suit(card)]);
 }
 
-function face(element, card) {
-  const color = suit(card);
-  const value = rank(card);
-  element.classList.add('card');
-  element.classList.toggle('red', color === '♥' || color === '♦');
-  const number = document.createElement('span');
-  number.className = 'card-rank';
-  number.textContent = rankLabel(value, $('language').value);
-  const symbol = document.createElement('span');
-  symbol.className = 'card-suit';
-  symbol.textContent = color;
-  element.replaceChildren(number, symbol);
-  if (courtRanks[value]) {
-    const portrait = document.createElement('span');
-    portrait.className = 'court-portrait';
-    portrait.setAttribute('aria-hidden', 'true');
-    const illustration = document.createElement('img');
-    illustration.src = './court/' + courtRanks[value] + '-' + courtSuits[color] + '.svg?v=portrait-1';
-    illustration.alt = '';
-    illustration.draggable = false;
-    portrait.append(illustration);
-    element.append(portrait);
-  }
-  element.setAttribute('aria-label', cardName(card));
-  return element;
+function cardData(id) {
+  return playingCard(id, $('language').value, cardName(id));
 }
 
 function fillHistoryDeal(section) {
@@ -690,8 +679,7 @@ function renderHistoryTricks(tricks, key) {
       const item = document.createElement('li');
       const name = document.createElement('span');
       name.textContent = playerName(player);
-      const played = face(document.createElement('span'), card);
-      played.setAttribute('role', 'img');
+      const played = GamesChestPlayingCard.face(cardData(card));
       item.classList.toggle('took-trick', player === trick.taker);
       item.append(name, played);
       cards.append(item);
@@ -721,160 +709,6 @@ function update(move, previousPhase = game.phase) {
   }
 }
 
-function handFan(player, orderedHand, angle = 2.5) {
-  if (game.phase === 'done') return null;
-  const cardsLeft = game.hands[player].length;
-  if (player === 0 && orderedHand.length) {
-    const faces = document.createElement('span');
-    faces.className = 'table-hand';
-    faces.setAttribute('aria-hidden', 'true');
-    faces.append(...orderedHand.map((card, index) => {
-      const front = face(document.createElement('span'), card);
-      front.style.setProperty('--angle', (index - (orderedHand.length - 1) / 2) * angle + 'deg');
-      return front;
-    }));
-    return faces;
-  } else if (player !== 0 && cardsLeft) {
-    const backs = document.createElement('span');
-    backs.className = 'opponent-hand';
-    backs.setAttribute('role', 'img');
-    backs.setAttribute('aria-label', t('Karty w ręce') + ': ' + cardsLeft);
-    const visible = cardsLeft;
-    for (let index = 0; index < visible; index++) {
-      const back = document.createElement('i');
-      back.style.setProperty('--angle', (index - (visible - 1) / 2) * angle + 'deg');
-      backs.append(back);
-    }
-    return backs;
-  }
-}
-
-const puzzlePipPositions = {
-  2: [2, 14],
-  3: [2, 8, 14],
-  4: [1, 3, 13, 15],
-  5: [1, 3, 8, 13, 15],
-  6: [1, 3, 7, 9, 13, 15],
-  7: [1, 3, 5, 7, 9, 13, 15],
-  8: [1, 3, 5, 7, 9, 11, 13, 15],
-  9: [1, 3, 4, 6, 8, 10, 12, 13, 15],
-  10: [1, 3, 4, 5, 6, 10, 11, 12, 13, 15],
-  14: [8]
-};
-
-function renderPuzzleTable(names, legal, orderedHand) {
-  const seats = [];
-  for (const [player, name] of names.entries()) {
-    const seat = document.createElement('div');
-    seat.className = 'puzzle-player';
-    seat.classList.toggle('puzzle-result', game.phase === 'done');
-    seat.dataset.position = seatPositions[player];
-    const place = game.finishOrder.indexOf(player) + 1;
-    const title = document.createElement('strong');
-    title.className = 'gc-player-name';
-    title.textContent = name;
-    const info = document.createElement('span');
-    info.className = 'puzzle-player-info gc-player-value';
-    const madeLastMove = game.lastMove?.player === player;
-    const lastMove = madeLastMove ? game.lastMove.card : game.lastMoves?.[player];
-    const showMove = game.phase !== 'done' && (player !== 0 || (madeLastMove && lastMove === null));
-    const lastCard = showMove ? lastMove : undefined;
-    title.classList.toggle('puzzle-last-player', madeLastMove && game.lastMove.card !== null);
-    const move = document.createElement('span');
-    if (lastCard === null) {
-      move.classList.add('puzzle-pass-badge');
-      move.textContent = t('Pas');
-    } else if (lastCard !== undefined) {
-      const color = suit(lastCard);
-      move.classList.add('puzzle-move-badge');
-      move.classList.toggle('red', color === '♥' || color === '♦');
-      move.setAttribute('role', 'img');
-      move.setAttribute('aria-label', cardName(lastCard));
-      move.textContent = rankLabel(rank(lastCard), $('language').value) + color;
-    }
-    const count = game.hands[player].length;
-    const status = document.createElement('span');
-    status.className = 'puzzle-player-count';
-    status.textContent = place ? t('Miejsce {place}', place) : count;
-    if (!place) {
-      const countLabel = t('Karty: {count}', count);
-      status.title = countLabel;
-      status.setAttribute('role', 'img');
-      status.setAttribute('aria-label', countLabel);
-    }
-    if (lastCard !== undefined) info.append(move);
-    info.append(status);
-    const handSlot = document.createElement('div');
-    handSlot.className = 'puzzle-hand-slot';
-    const fan = handFan(player, orderedHand, 1.6);
-    if (fan) handSlot.append(fan);
-    const caption = document.createElement('div');
-    caption.className = 'puzzle-player-caption';
-    const identity = document.createElement('span');
-    identity.className = 'kierki-player-identity';
-    if (game.phase === 'play' && game.turn === player) identity.setAttribute('aria-current', 'true');
-    identity.append(withPlayerTurnIndicator(avatarEditor.avatar(player), { minTouchTarget: true }), title);
-    caption.append(identity, info);
-    seat.append(caption, handSlot);
-    seats.push(seat);
-  }
-
-  const columns = document.createElement('div');
-  columns.className = 'puzzle-columns';
-  const language = $('language').value;
-  for (const [suitIndex, color] of suits.entries()) {
-    const column = document.createElement('div');
-    column.className = 'puzzle-column';
-    column.setAttribute('role', 'group');
-    column.setAttribute('aria-label', t(suitNames[color]));
-    const range = game.rows[color];
-    for (let value = 14; value >= 2; value--) {
-      const slot = document.createElement('span');
-      const card = suitIndex * 13 + value - 2;
-      const placed = range && range.low <= value && value <= range.high;
-      const available = legal.includes(card);
-      slot.className = 'puzzle-slot';
-      slot.style.gridRow = String(15 - value);
-      if (placed) {
-        face(slot, card);
-        slot.classList.add('filled');
-        slot.classList.toggle('puzzle-last-card', game.lastMove?.card === card);
-        const oppositeCorner = document.createElement('span');
-        oppositeCorner.className = 'puzzle-opposite-corner';
-        oppositeCorner.setAttribute('aria-hidden', 'true');
-        oppositeCorner.textContent = rankLabel(value, language) + ' ' + color;
-        slot.append(oppositeCorner);
-        const pipPositions = puzzlePipPositions[value];
-        if (pipPositions) {
-          const pips = document.createElement('span');
-          pips.className = 'puzzle-pips';
-          pips.classList.toggle('ace', value === 14);
-          pips.setAttribute('aria-hidden', 'true');
-          for (const position of pipPositions) {
-            const pip = document.createElement('span');
-            pip.style.gridArea = (Math.floor((position - 1) / 3) + 1) + ' / ' + ((position - 1) % 3 + 1);
-            pip.textContent = color;
-            pips.append(pip);
-          }
-          slot.append(pips);
-        }
-        slot.classList.toggle('origin', value === 8);
-        if (value > 8) slot.style.zIndex = String(value);
-      } else if (available || value === 8 && !range) {
-        slot.classList.toggle('available', available);
-        slot.classList.toggle('origin', value === 8);
-        slot.textContent = rankLabel(value, language) + ' ' + color;
-        if (!available) slot.setAttribute('aria-hidden', 'true');
-      } else {
-        continue;
-      }
-      column.append(slot);
-    }
-    columns.append(column);
-  }
-  $('table').replaceChildren(tableFelt, ...seats, columns);
-}
-
 const trainingContracts = {
   'no-tricks': ['Nie brać lew', 'Za każdą wziętą lewę: −2 pkt.'],
   'no-hearts': ['Nie brać kierów', 'Za każdego wziętego kiera: −2 pkt.'],
@@ -891,7 +725,6 @@ function dealTitle(mode) {
 function render() {
   clearTimeout(timer);
   const puzzle = game.mode === 'puzzle';
-  const robber = game.mode === 'robber';
   const contract = trainingContracts[game.mode];
   const choosingTrump = game.phase === 'trump' && game.leader === 0;
   const names = seatNames.map((_, player) => playerName(player));
@@ -943,15 +776,26 @@ function render() {
   const moveCard = puzzleMove?.card;
   const moveLabel = puzzleMove ? names[puzzleMove.player] + ' · ' + (moveCard === null ? t('Pas')
     : rankLabel(rank(moveCard), $('language').value) + suit(moveCard)) : '';
-  cue.hidden = !tableAction.hidden || (!choosingTrump
-    && (game.phase !== 'play' || game.turn !== 0 || puzzle && !legal.length));
-  cue.textContent = t(choosingTrump ? 'Wybierz atu'
-    : puzzle ? 'Kliknij kartę poniżej stołu, aby ją dołożyć.' : 'Kliknij kartę poniżej stołu, aby ją zagrać.');
+  cue.textContent = choosingTrump ? t('Wybierz atu') :
+    game.phase === 'play' && game.turn === 0 && legal.length
+      ? t(puzzle ? 'Dołóż kartę' : 'Zagraj kartę') : '';
+  $('magnify').hidden = !puzzle || !tableAction.hidden;
+  $('magnify').setAttribute('aria-label', t('Powiększ Układankę'));
+  if (puzzle && !tableAction.hidden) {
+    const expand = button(t('Powiększ Układankę'), magnify);
+    expand.id = 'zoom-action';
+    expand.setAttribute('aria-haspopup', 'dialog');
+    actions.append(expand);
+  }
   $('round').textContent = (cyclePart ? t('Partia') + ' ' + cyclePart + '/' + cycleLength + ' · ' : '')
     + (match.single ? t('Trening') : match.number + ' / ' + matchLength(match))
     + ' · ' + t(dealTitle(game.mode));
-  $('contract-rule').hidden = !contract;
-  $('contract-rule').textContent = contract ? t(contract[1]) : '';
+  if (contract && game.phase !== 'done') {
+    const rule = document.createElement('p');
+    rule.id = 'contract-rule';
+    rule.textContent = t(contract[1]);
+    actions.append(rule);
+  }
   $('dealer').textContent = t('Rozdaje') + ': ' + names[match.dealer];
   const trumpLabel = $('trump');
   const showTrump = game.mode === 'recover' && game.phase !== 'trump' && game.tricks.length < 13;
@@ -964,13 +808,12 @@ function render() {
     trumpLabel.append(symbol);
   }
   if (showTrump) trumpLabel.append(' (' + names[game.leader] + ')');
-  $('status').classList.toggle('puzzle-live-status', puzzle && game.phase === 'play');
   if (puzzle && game.phase === 'play') {
     const lastMove = moveLabel ? moveLabel + ' · ' : '';
     $('status').textContent = lastMove + (game.turn === 0
       ? t(legal.length ? 'Twój ruch' : confirmPass ? 'Kliknij stół, aby spasować' : 'Nie masz pasującej karty. Pasujesz automatycznie.')
       : t('Gra {player}', names[game.turn]));
-    if (confirmPass) tableAction.firstElementChild.textContent = t('Kliknij stół, aby spasować');
+    if (confirmPass) cue.textContent = t('Kliknij stół, aby spasować');
     else if (game.turn !== 0 || !legal.length) {
       timer = setTimeout(() => {
         const card = game.turn === 0 ? null : activeDifficulty === 'hard' ? decideHardPuzzleCard(game)
@@ -991,17 +834,17 @@ function render() {
     const { taker, points } = game.tricks.at(-1);
     $('status').textContent = (taker === 0 ? t('Bierzesz lewę') : t('Lewę bierze {player}', names[taker]))
       + (showScores && points !== 0 ? ' · ' + (points > 0 ? '+' : '−') + Math.abs(points) + ' ' + t('pkt') : '');
-    tableAction.firstElementChild.textContent = t(dealFinished(game)
+    cue.textContent = t(dealFinished(game)
       ? 'Kliknij stół, aby zobaczyć wynik rozdania'
       : taker === 0 ? 'Kliknij stół, aby wziąć lewę' : 'Kliknij stół, aby przejść do następnej lewy');
   } else if (game.phase === 'done') {
     if (!lastDeal) {
       $('status').textContent = t('Rozdanie zakończone.');
-      tableAction.firstElementChild.textContent = t('Kliknij stół, aby przejść do następnego rozdania');
+      cue.textContent = t('Kliknij stół, aby przejść do następnego rozdania');
     } else {
       $('status').textContent = match.single ? winnerText(winners, names)
         : t(cycleFinished ? 'Koniec cyklu' : 'Koniec partii');
-      if (canContinueCycle) tableAction.firstElementChild.textContent = t('Kliknij stół, aby rozpocząć kolejną partię');
+      if (canContinueCycle) cue.textContent = t('Kliknij stół, aby rozpocząć kolejną partię');
       window.GameVictory?.(won && !canContinueCycle, t('Wygrywasz!'), tableFelt);
       if (match.single) actions.append(button(t('Zagraj ponownie'), restartTraining, true));
     }
@@ -1020,8 +863,6 @@ function render() {
   if (!lastDeal || game.phase !== 'done') window.GameVictory?.(false);
   renderShell();
   if (showTrickHistory) renderTrickHistory(names);
-  const result = game.phase === 'review' ? game.tricks.at(-1) : null;
-  const collectedTricks = result ? game.tricks.slice(0, -1) : game.tricks;
   const hand = game.phase === 'done' ? [] : choosingTrump ? game.hands[0].slice(0, 7) : game.hands[0];
   if (choosingTrump) actions.append(createTrumpPicker({
     label: t('Wybierz atu'),
@@ -1030,88 +871,20 @@ function render() {
     noTrumpLabel: t('Bez atu'),
     onChoose: chooseTrump,
   }));
-  $('hand').closest('.hand-area').hidden = game.phase === 'done';
-  const orderedHand = [...hand].sort((a, b) => a - b);
-  const focusedAvatar = document.activeElement?.closest('#table .player-avatar-button');
-  $('table').classList.toggle('table-with-scores', showScores);
-  $('table').classList.toggle('puzzle-table', puzzle);
-  if (puzzle) renderPuzzleTable(names, legal, orderedHand);
-  else $('table').replaceChildren(tableFelt, ...names.flatMap((name, player) => {
-    const seat = document.createElement('section');
-    const position = seatPositions[player];
-    seat.className = 'seat';
-    seat.dataset.position = position;
-    seat.classList.toggle('winner', result?.taker === player);
-    const heading = document.createElement('strong');
-    heading.className = 'gc-player-name';
-    heading.textContent = name;
-    const signedPoints = result?.points > 0 ? '+' + result.points : '−' + Math.abs(result?.points ?? 0);
-    const tricksWon = collectedTricks.filter(trick => trick.taker === player).length;
-    const count = document.createElement('span');
-    count.className = 'trick-stack';
-    count.classList.toggle('stack-empty', tricksWon === 0);
-    count.style.setProperty('--stack-offsets', Math.max(0, tricksWon - 1));
-    count.setAttribute('aria-label', name + ' · ' + t('Liczba wziętych lew') + ': ' + tricksWon);
-    count.setAttribute('role', 'img');
-    for (let index = 0; index < tricksWon; index++) {
-      const back = document.createElement('i');
-      back.style.setProperty('--layer', index);
-      count.append(back);
-    }
-    const badge = document.createElement('b');
-    badge.textContent = tricksWon;
-    count.append(badge);
-    const seatCards = document.createElement('div');
-    seatCards.className = 'seat-cards';
-    const handSlot = document.createElement('div');
-    handSlot.className = 'seat-hand-slot';
-    seatCards.append(handSlot, count);
-    const seatName = document.createElement('div');
-    seatName.className = 'seat-name';
-    if (game.phase === 'play' && game.turn === player) seatName.setAttribute('aria-current', 'true');
-    seatName.append(withPlayerTurnIndicator(avatarEditor.avatar(player), { minTouchTarget: true }), heading);
-    seat.append(seatName, seatCards);
-    const fan = handFan(player, orderedHand);
-    if (fan) handSlot.append(fan);
-    if (showScores && result?.taker === player) {
-      const score = document.createElement('span');
-      score.className = 'trick-points gc-player-value';
-      score.textContent = signedPoints + ' ' + t('pkt');
-      seatName.append(score);
-    }
-    const entry = game.trick.find(item => item.player === player);
-    if (!entry) return [seat];
-    const card = face(document.createElement('span'), entry.card);
-    card.classList.add('played');
-    card.classList.toggle('winning-card', result?.taker === player);
-    card.dataset.position = position;
-    card.setAttribute('role', 'img');
-    card.setAttribute('aria-label', name + ': ' + card.getAttribute('aria-label'));
-    if (result?.taker === player) {
-      const mark = document.createElement('span');
-      mark.className = 'trick-mark';
-      mark.textContent = '✓';
-      mark.setAttribute('aria-hidden', 'true');
-      card.append(mark);
-    }
-    return [seat, card];
+  renderTable({ game, names, legal, showScores, t, avatar: player => avatarEditor.avatar(player),
+    card: cardData, suitName: color => t(suitNames[color]) });
+  const holder = $('hand');
+  holder.setAttribute('aria-label', t(choosingTrump ? 'Pierwsze siedem kart' : 'Twoje karty'));
+  const lift = $('lift-playable').checked;
+  const cards = [...hand].sort((a, b) => a - b).map(id => ({
+    ...cardData(id), disabled: !legal.includes(id), selected: lift && legal.includes(id) ? true : undefined
   }));
-  if (focusedAvatar) $(focusedAvatar.id)?.focus({ preventScroll: true });
-
-  $('hand').classList.toggle('empty-hand', !hand.length);
-  $('hand').classList.toggle('lift-playable', $('lift-playable').checked);
-  $('hand').style.setProperty('--gaps', Math.max(1, hand.length - 1));
-  $('hand').replaceChildren(...orderedHand.map((card, index) => {
-    const control = face(choosingTrump ? document.createElement('span') : button('', () => layCard(card, control)), card);
-    const offset = (index - (hand.length - 1) / 2) / Math.max(1, (hand.length - 1) / 2);
-    control.style.setProperty('--drop', 9 * offset ** 2 + 'px');
-    if (choosingTrump) control.setAttribute('role', 'img');
-    else control.disabled = !legal.includes(card);
-    return control;
-  }));
-  $('hand-title').textContent = choosingTrump ? t('Pierwsze siedem kart') : t('Twoje karty');
+  GamesChestCardHand.render(holder, cards, {
+    layout: $('hand-layout').value, capacity: choosingTrump ? 7 : 13,
+    onChoose: choosingTrump ? undefined : id => layCard(id, holder.querySelector(`[data-card="${id}"]`))
+  });
   renderMainScorecard(names, scores, totals);
-  if (introduction?.open || $('restart').open) clearTimeout(timer);
+  if (introduction?.open || $('restart').open || $('puzzle-zoom').open) clearTimeout(timer);
   renderScoreHistory();
   renderMatchResult(names, totals, winners, matchFinished && !match.single, cyclePart, cycleFinished, seriesTotals, overallWinners);
 }
@@ -1528,10 +1301,11 @@ const puzzlePassBackupOptions = {
   ...formatBackupOptions,
   'auto-puzzle-pass': value => typeof value === 'boolean'
 };
+const avatarBackupOptions = { ...puzzlePassBackupOptions, 'lock-avatar-editing': value => typeof value === 'boolean' };
 const backupSchema = {
   game: 'kierki',
   languages,
-  options: { ...puzzlePassBackupOptions, 'lock-avatar-editing': value => typeof value === 'boolean' },
+  options: { ...avatarBackupOptions, 'hand-layout': value => ['fan', 'rows'].includes(value) },
   validProgress(progress) {
     if (!progress || Object.keys(progress).length !== 2 || !Object.hasOwn(progress, 'results')
       || !Array.isArray(progress.unlockedThemes) || new Set(progress.unlockedThemes).size !== progress.unlockedThemes.length
@@ -1542,10 +1316,11 @@ const backupSchema = {
   }
 };
 function parseBackup(text) {
-  const optionSchemas = [backupSchema.options, puzzlePassBackupOptions, formatBackupOptions, legacyBackupOptions, liftBackupOptions, paceBackupOptions, puzzleBackupOptions, difficultyBackupOptions, previousBackupOptions];
+  const optionSchemas = [backupSchema.options, avatarBackupOptions, puzzlePassBackupOptions, formatBackupOptions, legacyBackupOptions, liftBackupOptions, paceBackupOptions, puzzleBackupOptions, difficultyBackupOptions, previousBackupOptions];
   for (const options of optionSchemas) {
     try {
       const candidate = GamesChestBackup.parse(text, { ...backupSchema, options });
+      candidate.preferences['hand-layout'] ??= 'fan';
       candidate.preferences.difficulty ??= $('difficulty').value;
       candidate.preferences['include-puzzle'] ??= includesPuzzle();
       candidate.preferences['match-format'] ??= 'robbers';
@@ -1650,6 +1425,7 @@ function restoreBackup() {
   for (const id of optionIds) optionInput(id).checked = preferences[id];
   $('language').value = preferences.language;
   $('difficulty').value = preferences.difficulty;
+  $('hand-layout').value = preferences['hand-layout'];
   $('play-pace').value = preferences['play-pace'];
   preferredVariant = formatOption(preferences);
   contrast = preferences.contrast;
@@ -1665,6 +1441,7 @@ for (const id of optionIds) {
 $('language').onchange = saveOptions;
 $('difficulty').onchange = saveOptions;
 $('play-pace').onchange = saveOptions;
+$('hand-layout').onchange = saveOptions;
 const updateThemeTrigger = GamesChestThemeGallery.mountTrigger($('theme'), { dialog: $('theme-gallery'), open: openGallery });
 $('contrast').onclick = () => { contrast = !contrast; saveOptions(); };
 migrateThemes();

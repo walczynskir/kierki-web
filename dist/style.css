@@ -21,216 +21,6 @@ button { font: inherit; color: inherit; border: 1px solid var(--line); backgroun
 button:focus-visible, summary:focus-visible, #training-dealer:focus-visible { outline: 3px solid #b38420; outline-offset: 2px; }
 button:disabled { cursor: default; }
 .primary { background: var(--green); border-color: var(--green); color: white; font-weight: 700; }
-.game { --card-width: clamp(36px, 10.7vw, 42px); --card-height: calc(var(--card-width) * 1.4); padding: 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
-#status { min-height: 2.1rem; padding-block: 5px; }
-#status.puzzle-live-status {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  min-height: 0;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-#dealer, #contract-rule { color: var(--muted); font-size: .82rem; }
-.table {
-  --seat-name-height: 1em;
-  --table-gap: 3px;
-  --table-padding-top: 6px;
-  --table-padding-bottom: 39px;
-  --table-border: 3px;
-  --table-end-height: calc(var(--card-height) + 16px + 2em);
-  --puzzle-step: .95rem;
-  --puzzle-origin-step: calc(var(--card-height) * 2 / 3);
-  --table-center-height: max(
-    calc(3 * var(--card-height) + 2 * var(--table-gap)),
-    calc(10 * var(--puzzle-step) + 2 * var(--puzzle-origin-step) + var(--card-height))
-  );
-  block-size: calc(2 * var(--table-end-height) + var(--table-center-height) + 2 * var(--table-gap)
-    + var(--table-padding-top) + var(--table-padding-bottom) + 2 * var(--table-border));
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) repeat(3, var(--card-width)) minmax(0, 1fr);
-  grid-template-rows: var(--table-end-height)
-    repeat(3, calc((var(--table-center-height) - 2 * var(--table-gap)) / 3))
-    var(--table-end-height);
-  align-items: center;
-  justify-items: center;
-  gap: var(--table-gap);
-  padding: var(--table-padding-top) 5px var(--table-padding-bottom);
-  border-radius: 18px;
-  border: var(--table-border) solid #193d30;
-  background: radial-gradient(ellipse at center, #286b50, #124431);
-  color: #f8f5e9;
-  box-shadow: inset 0 0 18px #102c237a;
-}
-.table-with-scores { --seat-name-height: 2em; }
-.table-felt {
-  grid-area: 2 / 1 / 5 / -1;
-  align-self: stretch;
-  inline-size: 80%;
-  margin-block: 4px;
-  pointer-events: none;
-}
-.table > .puzzle-columns { z-index: 1; }
-.seat {
-  display: grid;
-  justify-items: center;
-  line-height: 1.2;
-  font-size: .75rem;
-  padding: 4px 3px;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  text-align: center;
-  position: relative;
-}
-.seat strong { overflow-wrap: anywhere; }
-.seat .trick-points { color: #d8e8db; font-variant-numeric: tabular-nums; }
-.seat.winner strong, .seat.winner .trick-points { color: #f7db86; }
-.seat[data-position="south"] { grid-area: 5 / 2 / 6 / 5; }
-.seat[data-position="west"] { grid-area: 3 / 1; }
-.seat[data-position="north"] { grid-area: 1 / 2 / 2 / 5; }
-.seat[data-position="east"] { grid-area: 3 / 5; }
-.seat:is([data-position="west"], [data-position="east"]) {
-  max-inline-size: 100%;
-  grid-template-columns: minmax(0, 1fr);
-}
-.card {
-  display: inline-grid;
-  justify-items: start;
-  align-content: start;
-  padding: 5px 0 0 4px;
-  line-height: 1;
-  gap: 2px;
-  font-weight: 750;
-  background: linear-gradient(#fffdf7, #f4ecda);
-  color: #20362d;
-}
-.card.red { color: #9c1835; }
-.card-rank { font-size: .98rem; }
-.card-suit { font-size: 1.12rem; }
-.played, .puzzle-slot.filled {
-  position: relative;
-  width: var(--card-width);
-  height: var(--card-height);
-  border: 1px solid #dfd5bf;
-  border-radius: 7px;
-  box-shadow: 0 2px 4px #09271ca6;
-}
-.played[data-position="south"] { grid-area: 4 / 3; }
-.played[data-position="west"] { grid-area: 3 / 2; }
-.played[data-position="north"] { grid-area: 2 / 3; }
-.played[data-position="east"] { grid-area: 3 / 4; }
-.trick-mark {
-  position: absolute;
-  inset: auto 3px 3px auto;
-  display: grid;
-  place-items: center;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: #f7db86;
-  color: #25352a;
-  font-size: .78rem;
-}
-.trick-stack {
-  --stack-x: 2px;
-  --stack-y: .65px;
-  position: relative;
-  display: inline-grid;
-  place-items: center;
-  margin-block: 2px;
-  width: calc(var(--card-height) + 12 * var(--stack-x));
-  height: calc(var(--card-width) + 12 * var(--stack-y));
-}
-.trick-stack.stack-empty { visibility: hidden; }
-.trick-stack i, .opponent-hand i {
-  border-radius: 3px;
-  border: 1px solid var(--card-back-edge);
-  background: var(--card-back-pattern) var(--card-back-color);
-}
-.trick-stack i {
-  position: absolute;
-  inset: 0 auto auto var(--card-height);
-  width: var(--card-width);
-  height: var(--card-height);
-  transform-origin: top left;
-  transform: translate(calc(var(--layer) * var(--stack-x)), calc(var(--layer) * var(--stack-y))) rotate(90deg);
-}
-.trick-stack b {
-  display: grid;
-  place-items: center;
-  min-width: 16px;
-  height: 16px;
-  position: absolute;
-  inset: calc(var(--card-width) - 15px + var(--stack-offsets) * var(--stack-y)) auto auto
-    calc(var(--card-height) - 14px + var(--stack-offsets) * var(--stack-x));
-  padding-inline: 2px;
-  border-radius: 5px;
-  background: #faf3dd;
-  color: #253a2d;
-  font-size: .72rem;
-  font-variant-numeric: tabular-nums;
-}
-.opponent-hand {
-  display: flex;
-  justify-content: center;
-  min-height: 32px;
-  padding-top: 2px;
-}
-.opponent-hand i {
-  flex: none;
-  width: 21px;
-  aspect-ratio: 5 / 7;
-  height: fit-content;
-  transform: rotate(var(--angle));
-  transform-origin: center bottom;
-}
-.opponent-hand i + i { margin-inline-start: -18.5px; }
-.seat .trick-points { font-weight: 750; white-space: nowrap; }
-.hand {
-  --step: clamp(0px, calc((100% - var(--card-width) - 6px) / var(--gaps)), var(--card-width));
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  min-height: calc(var(--card-width) * 1.4 + 14px);
-  padding-block: 3px 11px;
-}
-.hand.empty-hand { min-height: 0; padding: 0; }
-.hand .card {
-  flex: 0 0 var(--card-width);
-  height: var(--card-height);
-  position: relative;
-  min-width: 0;
-  border-radius: 7px;
-  transform: translateY(var(--drop));
-  box-shadow: 0 2px 4px #1a2d2440;
-}
-.hand .card + .card { margin-inline-start: calc(var(--step) - var(--card-width)); }
-.hand .card:disabled { color: #555c55; background: #e8e3d9; pointer-events: none; }
-.hand .card.red:disabled { color: #804b54; }
-.hand .card:enabled {
-  border: 1px solid #28785b;
-  touch-action: manipulation;
-}
-.hand .card:enabled::after {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: inset 0 -3px var(--playable-card-accent, #28785b);
-  pointer-events: none;
-  content: '';
-}
-.hand.lift-playable .card:enabled {
-  z-index: 2;
-  transform: translateY(calc(var(--drop) - 8px));
-}
-.hand.lift-playable .card:focus-visible {
-  z-index: 3;
-  transform: translateY(calc(var(--drop) - 10px));
-}
-.actions { display: flex; flex-wrap: wrap; gap: 5px; }
-#actions:not(:empty) { padding-block: 8px 0; }
 details { margin-top: 12px; border: 1px solid var(--line); border-radius: 11px; padding: 8px 12px; background: var(--paper); }
 summary { cursor: pointer; font-weight: 650; }
 details p { margin-top: 8px; }
@@ -384,19 +174,8 @@ dialog p { margin-block: 8px 12px; }
 :root.larger { font-size: 18px; }
 .primary { color: var(--palette-primary-ink, white); }
 :root[data-theme="contrast"] {
-  --felt-background: #141414;
   --palette-primary-bg: var(--palette-ink);
   --palette-primary-ink: var(--palette-bg);
-}
-[data-scenery="garden"] { --scenery-image: url("vendor/games-chest-ui/garden.webp"); }
-[data-scenery="tropics"] { --scenery-image: url("vendor/games-chest-ui/tropics.webp"); }
-[data-scenery="beach"] { --scenery-image: url("vendor/games-chest-ui/beach.webp"); }
-[data-scenery="orange-grove"] { --scenery-image: url("vendor/games-chest-ui/orange-grove.webp"); }
-[data-scenery="copper"] { --scenery-image: url("vendor/games-chest-ui/copper-table.webp"); }
-[data-scenery="night-sky"] { --scenery-image: url("vendor/games-chest-ui/starry-sky.webp"); }
-@media (orientation: portrait) {
-  [data-scenery="copper"] { --scenery-image: url("vendor/games-chest-ui/copper-portrait.webp"); }
-  [data-scenery="night-sky"] { --scenery-image: url("vendor/games-chest-ui/andromeda-portrait.webp"); }
 }
 .masthead {
   display: grid;
@@ -433,71 +212,15 @@ dialog p { margin-block: 8px 12px; }
   color: white;
 }
 .reward-tile[aria-pressed="true"] { outline: 2px solid var(--green); }
-.table {
-  background: var(--felt-background, radial-gradient(ellipse at center, #286b50, #124431));
-}
-:root:is([data-scenery="garden"], [data-scenery="tropics"], [data-scenery="beach"], [data-scenery="orange-grove"], [data-scenery="copper"], [data-scenery="night-sky"])
-  #game-area.game-fullscreen {
-  background: var(--scenery-image) center / cover no-repeat var(--palette-bg);
-  min-height: 100dvh;
-}
 :root:is([data-scenery="garden"], [data-scenery="tropics"], [data-scenery="beach"], [data-scenery="orange-grove"], [data-scenery="copper"], [data-scenery="night-sky"])
   :is(.masthead, footer) {
   background: color-mix(in srgb, var(--paper) 83%, transparent);
 }
-:root:is([data-scenery="garden"], [data-scenery="tropics"], [data-scenery="beach"], [data-scenery="orange-grove"], [data-scenery="copper"], [data-scenery="night-sky"])
-  .table {
-  background: var(--scenery-image) center / cover no-repeat var(--palette-bg);
-  box-shadow: none;
-}
-:root:is([data-scenery="garden"], [data-scenery="tropics"], [data-scenery="beach"], [data-scenery="orange-grove"], [data-scenery="copper"], [data-scenery="night-sky"])
-  .seat-name {
-  background: #183c30;
-  padding-inline: 5px;
-  border-radius: 6px;
-}
-.played { transform: translate(var(--table-x, 0), var(--table-y, 0)) rotate(var(--table-angle)); }
-.played[data-position="south"] { --table-y: -16px; --table-angle: 6deg; }
-.played[data-position="west"] { --table-x: 14px; --table-angle: -10deg; }
-.played[data-position="north"] { --table-y: 16px; --table-angle: -6deg; }
-.played[data-position="east"] { --table-x: -14px; --table-angle: 10deg; }
-.opponent-hand { min-height: calc(var(--card-height) + 3px); }
-.opponent-hand i { width: var(--card-width); height: var(--card-height); }
-.opponent-hand i + i { margin-inline-start: calc(1.7px - var(--card-width)); }
 .game-fullscreen > :is(.game, .game-toolbar) { inline-size: 100%; max-width: 720px; margin-inline: auto; }
 .theme-preview {
   display: grid;
   place-items: center;
 }
-.theme-preview__trick {
-  --card-width: clamp(17px, 15cqw, 39px);
-  --card-height: clamp(24px, 21cqw, 55px);
-  display: grid;
-  grid-template: repeat(3, calc(var(--card-height) * .68)) / repeat(3, calc(var(--card-width) * .94));
-  place-items: center;
-}
-.theme-preview .played { padding: 2px; border-radius: 3px; transform: none; gap: 0; }
-.theme-preview :is(.card-rank, .card-suit) { font-size: clamp(8px, 7cqw, 17px); }
-.theme-preview .played[data-position="south"] { grid-area: 3 / 2; }
-.theme-preview .played[data-position="west"] { grid-area: 2 / 1; }
-.theme-preview .played[data-position="north"] { grid-area: 1 / 2; }
-.theme-preview .played[data-position="east"] { grid-area: 2 / 3; }
-
-.table-wrap { position: relative; }
-.table-next {
-  position: absolute;
-  z-index: 7;
-  inset: 0;
-  width: 100%;
-  border: 0;
-  border-radius: 18px;
-  background: transparent;
-  padding: 0;
-  display: grid;
-  align-items: end;
-  justify-items: center;
-}
-.table-next[hidden] { display: none; }
 #trick-history-list > details {
   border-block-start: 1px solid var(--line);
 }
@@ -536,274 +259,13 @@ dialog p { margin-block: 8px 12px; }
   overflow-wrap: anywhere;
 }
 .history-trick-cards .took-trick { font-weight: 750; }
-.history-trick-cards .card {
-  position: relative;
-  width: 38px;
-  height: 53px;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-}
-.table-cue {
-  margin: 0 4px 5px;
-  padding: 2px 8px;
-  border-radius: 12px;
-  background: #102f25;
-  color: #fff6d7;
-  font-size: .75rem;
-  font-weight: 700;
-  line-height: 1.2;
-  text-align: center;
-}
-#play-card-cue {
-  position: absolute;
-  inset: auto auto 0 50%;
-  margin-inline: 0;
-  translate: -50%;
-  width: max-content;
-  max-width: calc(100% - 12px);
-  text-align: center;
-  pointer-events: none;
-}
-@media (max-width: 360px) {
-  :is(#play-card-cue, .table-next .table-cue) { font-size: .7rem; }
-}
-.seat-name {
-  display: grid;
-  justify-items: center;
-  grid-auto-rows: 1.2em;
-  min-height: calc(var(--seat-name-height) * 1.2);
-}
-.seat-cards { display: flex; justify-content: center; align-items: center; gap: 6px; min-height: calc(var(--card-height) + 3px); }
-.seat[data-position="east"] .seat-cards, .seat[data-position="west"] .seat-cards { flex-direction: column; gap: 3px; }
-.seat-hand-slot {
-  display: grid;
-  place-items: center;
-  width: calc(var(--card-width) + 22px);
-  height: calc(var(--card-height) + 3px);
-}
-.seat[data-position="south"] .seat-hand-slot { width: calc(var(--card-width) + 48px); }
-.seat[data-position="east"] .trick-stack, .seat[data-position="west"] .trick-stack { --stack-x: 1px; }
-.seat[data-position="south"] { grid-area: 5 / 1 / 6 / 6; }
-.table-hand {
-  display: flex;
-  align-items: center;
-  padding-inline: 6px;
-}
-.table-hand .card {
-  position: relative;
-  width: var(--card-width);
-  height: var(--card-height);
-  flex: none;
-  padding-inline-start: 2px;
-  border: 1px solid #dfd5bf;
-  border-radius: 5px;
-  transform: rotate(var(--angle));
-  transform-origin: center bottom;
-}
-.table-hand .card + .card { margin-inline-start: calc(3px - var(--card-width)); }
-.table-hand .card-rank, .table-hand .card-suit { font-size: .72rem; }
-@media (orientation: landscape) and (max-height: 520px) {
-  .gc-game-page__main { --gc-history-joined-max-width: 450px; }
-}
-
-.card-rank, .card-suit { position: relative; z-index: 1; }
-.court-portrait {
-  position: absolute;
-  inset: 9% 4% 9% 43%;
-  overflow: hidden;
-  border-radius: 2px;
-  pointer-events: none;
-}
-.court-portrait img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-.table .played[data-position="north"] { z-index: 1; }
-.table .played[data-position="west"] { z-index: 2; }
-.table .played[data-position="east"] { z-index: 3; }
-.table .played[data-position="south"] { z-index: 4; }
-.table .played[data-position="north"] .trick-mark { inset: 3px 3px auto auto; }
-.trick-mark { z-index: 2; }
-
 :root[data-theme="contrast"] {
   & button:focus-visible, & summary:focus-visible, & select:focus-visible {
     outline-color: #111;
     box-shadow: 0 0 0 2px #fff;
   }
   & #contrast[aria-pressed="true"] { background: #111; color: #fff; }
-  & .card { background: #fff; color: #111; border-color: #555; }
-  & .card.red { color: #830019; }
-  & .hand .card:disabled { background: #eaeaea; color: #555; }
-  & .court-portrait { filter: grayscale(1); }
-  & .hand .card:enabled { --playable-card-accent: #111; border-color: #111; }
-  & .table-cue { background: #111; color: #fff; border: 1px solid #fff; }
-  & .seat.winner strong, & .seat.winner .trick-points { color: #fff; }
-  & :is(.trick-mark, .trick-stack b) { background: #fff; color: #111; }
 }
-
-.table.puzzle-table {
-  container-type: inline-size;
-  grid-template:
-    "north north north" var(--table-end-height)
-    "west columns east" var(--table-center-height)
-    "south south south" var(--table-end-height)
-    / minmax(0, 1fr) max-content minmax(0, 1fr);
-}
-.puzzle-table > .table-felt {
-  grid-area: 2 / 1 / 3 / -1;
-  inline-size: 96%;
-  margin-block: -26px;
-}
-@media (orientation: portrait) and (max-width: 600px) {
-  #game-area:not(.game-fullscreen) .game:has(.puzzle-table) .hand-area:has(.hand:not(.empty-hand)) {
-    position: sticky;
-    bottom: env(safe-area-inset-bottom, 0px);
-    z-index: 5;
-    background: var(--paper);
-    box-shadow: 0 -2px 8px #102c2326;
-    border-radius: 8px;
-    padding-inline: 4px;
-  }
-}
-.puzzle-player {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  inline-size: min(7.5rem, 100%);
-  block-size: var(--table-end-height);
-  min-width: 0;
-  max-width: 100%;
-  padding: 2px;
-  background: #123328;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  font-size: .72rem;
-  overflow-wrap: anywhere;
-}
-.puzzle-player[data-position="north"] { grid-area: north; }
-.puzzle-player[data-position="south"] { grid-area: south; }
-.puzzle-player[data-position="west"] { grid-area: west; }
-.puzzle-player[data-position="east"] { grid-area: east; }
-.puzzle-player-caption {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 0 5px;
-  text-align: center;
-}
-.puzzle-player:is([data-position="west"], [data-position="east"]) {
-  inline-size: min(5.4rem, 100%);
-  block-size: calc(var(--card-height) + 2.5em + 6px);
-}
-.puzzle-player:is([data-position="west"], [data-position="east"]) .puzzle-player-caption {
-  flex-direction: column;
-}
-.puzzle-result .puzzle-hand-slot { display: none; }
-.puzzle-player-info {
-  display: inline-flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 2px 4px;
-  line-height: 1.25;
-}
-.puzzle-player-count[role="img"] {
-  padding-inline: 3px;
-  border: 1px solid currentColor;
-  border-radius: 4px;
-  font-variant-numeric: tabular-nums;
-}
-.puzzle-move-badge,
-.puzzle-pass-badge {
-  padding-inline: 5px;
-  border-radius: 4px;
-  background: #f7db86;
-  color: #123328;
-  font-weight: 750;
-}
-.puzzle-move-badge {
-  background: #fbf5e6;
-  color: #123328;
-  white-space: nowrap;
-}
-.puzzle-move-badge.red { color: #a01832; }
-:root[data-theme="contrast"] :is(.puzzle-pass-badge, .puzzle-move-badge, .puzzle-move-badge.red) { background: #fff; color: #111; }
-.puzzle-hand-slot {
-  display: grid;
-  place-content: center;
-  min-width: 0;
-  width: 100%;
-  height: var(--card-height);
-}
-.puzzle-hand-slot :is(.table-hand, .opponent-hand) { transform: scale(.86); }
-@media (max-width: 420px) {
-  .puzzle-player:is([data-position="west"], [data-position="east"]) .opponent-hand {
-    transform: scale(.66);
-  }
-}
-.puzzle-hand-slot .table-hand { padding-inline: 0; }
-.puzzle-hand-slot .table-hand .card + .card { margin-inline-start: calc(1.5px - var(--card-width)); }
-.puzzle-hand-slot .opponent-hand i + i { margin-inline-start: calc(1.5px - var(--card-width)); }
-.puzzle-columns {
-  isolation: isolate;
-  display: grid;
-  grid-area: columns;
-  grid-template-columns: repeat(4, var(--card-width));
-  gap: 2px;
-}
-.puzzle-column {
-  display: grid;
-  grid-template-rows: repeat(5, var(--puzzle-step)) repeat(2, var(--puzzle-origin-step))
-    repeat(5, var(--puzzle-step)) var(--card-height);
-}
-.puzzle-slot {
-  position: relative;
-  isolation: isolate;
-  align-self: start;
-}
-.puzzle-slot.filled {
-  grid-template-columns: max-content max-content;
-  justify-content: start;
-  gap: 2px;
-  padding: 2px;
-}
-.puzzle-slot :is(.card-rank, .card-suit, .puzzle-opposite-corner) { font-size: .75rem; }
-.puzzle-opposite-corner {
-  position: absolute;
-  inset: auto 2px 2px auto;
-  white-space: nowrap;
-  transform: rotate(180deg);
-}
-.puzzle-slot .court-portrait { inset: .95rem 4px; }
-.puzzle-pips {
-  position: absolute;
-  inset: .8rem 5px;
-  display: grid;
-  grid-template: repeat(5, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
-  place-items: center;
-  font-size: .5rem;
-  line-height: 1;
-}
-.puzzle-pips.ace { font-size: 1.15rem; }
-.puzzle-slot.filled.origin { padding-top: 4px; }
-.puzzle-slot:is(.origin, .available):not(.filled) {
-  height: var(--puzzle-step);
-  border: 1px dashed currentColor;
-  border-radius: 5px;
-  background: #17392c;
-  color: #f2e4ae;
-  text-align: center;
-  font-size: .85rem;
-  line-height: 1.1;
-  font-weight: 700;
-}
-:root[data-theme="contrast"] :is(.puzzle-player, .puzzle-slot.origin:not(.filled), .puzzle-slot.available) { background: #111; }
-:root[data-theme="contrast"] :is(.puzzle-player.current, .puzzle-slot.origin:not(.filled), .puzzle-slot.available) { color: #fff; }
 #game-area.game-fullscreen {
   container-type: size;
   align-content: start;
@@ -812,113 +274,6 @@ dialog p { margin-block: 8px 12px; }
 #game-history {
   --gc-history-max-width: calc(720px + 2 * var(--gc-page-gutter));
 }
-.game-fullscreen > .game {
-  display: grid;
-  grid-template: "context" minmax(min-content, calc(7.5rem - 34px))
-    "felt" minmax(0, 1fr) "controls" minmax(0, 7.6rem) / minmax(0, 1fr);
-  padding: 5px;
-  gap: 2px;
-}
-.game-fullscreen .game-context { grid-area: context; min-inline-size: 0; overflow-wrap: break-word; }
-.game-fullscreen #round { font-size: 1rem; }
-.game-fullscreen #status { min-height: 0; padding-block: 1px; font-size: .875rem; }
-.game-fullscreen :is(#dealer, #contract-rule) { font-size: .75rem; }
-.game-fullscreen .game-controls { grid-area: controls; min-inline-size: 0; }
-.game-fullscreen .table-wrap { grid-area: felt; container-type: size; min-inline-size: 0; }
-.game-fullscreen .table {
-  --card-width: clamp(16px, min(10vw, 10cqh), 42px);
-  --table-padding-top: 2px;
-  --table-padding-bottom: 39px;
-  --table-border: 2px;
-  --table-end-height: calc(var(--card-height) + 23px);
-  --table-center-height: calc(100cqh - 2 * (var(--table-end-height) + var(--table-gap) + var(--table-border))
-    - var(--table-padding-top) - var(--table-padding-bottom));
-  --puzzle-step: calc((var(--table-center-height) - 2 * var(--puzzle-origin-step) - var(--card-height)) / 10);
-  block-size: 100%;
-  padding-inline: 3px;
-  overflow: clip;
-}
-.game-fullscreen .puzzle-table {
-  --card-width: clamp(25px, 8.6vw, 42px);
-  --card-height: calc(var(--card-width) * 1.4);
-  --table-end-height: max(48px, calc(var(--card-height) + 8px));
-  --table-padding-bottom: 30px;
-  --puzzle-origin-step: calc(var(--card-height) * .52);
-}
-.game-fullscreen .puzzle-table > .table-felt { margin-block: -12px; }
-@media (orientation: portrait) and (max-height: 680px) {
-  .game-fullscreen > .game:has(.puzzle-table) {
-    grid-template-rows: auto minmax(0, 1fr) auto;
-  }
-}
-@media (orientation: portrait) and (max-width: 350px) {
-  .game-fullscreen .puzzle-table {
-    --card-width: clamp(24px, 8.1vw, 29px);
-    --table-padding-bottom: 24px;
-    --puzzle-origin-step: calc(var(--card-height) * .44);
-  }
-  .game-fullscreen .game:has(.puzzle-table) .game-controls {
-    --card-width: 30px;
-    --card-height: calc(var(--card-width) * 1.4);
-  }
-  .game-fullscreen .game:has(.puzzle-table) .hand {
-    min-height: calc(var(--card-height) + 10px);
-    padding-block: 2px 8px;
-  }
-}
-.game-fullscreen .table .card :is(.card-rank, .card-suit, .puzzle-opposite-corner) {
-  font-size: clamp(8px, calc(var(--card-width) * .36), .87rem);
-}
-.game-fullscreen .table .puzzle-slot :is(.card-rank, .card-suit, .puzzle-opposite-corner) {
-  font-size: clamp(7px, min(var(--puzzle-step), calc(var(--card-width) * .36)), .87rem);
-}
-.game-fullscreen .puzzle-slot.filled { padding: 1px; }
-.game-fullscreen .puzzle-slot .puzzle-opposite-corner { inset-block-end: 0; }
-.game-fullscreen .puzzle-slot:is(.origin, .available):not(.filled) {
-  min-height: 10px;
-  font-size: clamp(8px, var(--puzzle-step), .8rem);
-}
-.game-fullscreen .puzzle-slot .court-portrait { inset-block: 25%; }
-.game-fullscreen .puzzle-slot.filled.origin { padding-top: 2px; }
-.game-fullscreen .seat { padding: 1px; }
-@media (orientation: landscape) and (max-height: 520px) {
-  .game-fullscreen > .game {
-    grid-template: "felt context" auto "felt controls" 1fr / minmax(0, 3fr) minmax(0, 2fr);
-    max-width: 720px;
-    gap: 4px 8px;
-  }
-  .game-fullscreen .table:not(.puzzle-table) {
-    --card-height: calc(var(--card-width) * 1.4);
-  }
-  .game-fullscreen .table.puzzle-table {
-    --card-width: clamp(20px, 12.5cqh, 36px);
-    --table-center-height: calc(100cqh - var(--table-padding-top) - var(--table-padding-bottom) - 2 * var(--table-border));
-    grid-template:
-      "north columns east" minmax(0, 1fr)
-      "west columns south" minmax(0, 1fr)
-      / minmax(0, 1fr) max-content minmax(0, 1fr);
-  }
-  .game-fullscreen .puzzle-table > .table-felt { grid-area: 1 / 1 / -1 / -1; margin-block: 0; }
-}
-
-.puzzle-last-player {
-  background: #f7db86;
-  color: #123328;
-}
-.puzzle-last-player { padding-inline: 4px; border-radius: 4px; }
-.puzzle-slot.filled.puzzle-last-card {
-  border-color: #73530c;
-  box-shadow: inset 0 0 0 2px #d89820, 0 2px 4px #09271ca6;
-}
-:root[data-theme="contrast"] .puzzle-last-player {
-  background: #fff;
-  color: #111;
-}
-:root[data-theme="contrast"] .puzzle-slot.filled.puzzle-last-card {
-  border-color: #111;
-  box-shadow: inset 0 0 0 2px #111;
-}
-
 #match-scores-table { --gc-scorecard-category-width: 39%; }
 #scores tr { cursor: pointer; }
 .score-place {
@@ -998,3 +353,116 @@ dialog p { margin-block: 8px 12px; }
 }
 .points-levels tbody td { font-weight: 650; }
 .points-levels tbody tr:last-child > * { border-block-end: 0; }
+
+/* Deal information and the space available to the shared panel. */
+.game.gc-card-panel {
+  padding: 0;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  font-size: .86rem;
+}
+#game-area:not(.game-fullscreen) .game {
+  block-size: clamp(565px, 100vw + 262px, 745px);
+}
+.game .game-context {
+  display: grid;
+  align-content: center;
+  min-block-size: 4.65em;
+  padding: 3px 7px;
+  line-height: 1.18;
+  gap: 1px;
+}
+.game-context .round { gap: 4px; }
+.game-context #round { font-size: 1em; }
+#status, #dealer, #trump, #contract-rule { font-size: .91em; }
+#dealer, #contract-rule { color: var(--muted); }
+#status { font-weight: 650; }
+.game-context :is(#round, #dealer, #status, #trump) {
+  min-inline-size: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.game-context #trump { flex: 0 1 auto; }
+.game .gc-card-panel__controls { padding: 3px 3px 8px; }
+#actions { font-size: .92em; }
+#contract-rule { max-block-size: 44px; overflow: auto; line-height: 1.18; text-align: center; }
+#actions > button { min-block-size: 44px; padding: 3px 6px; }
+#next-trick[hidden], #magnify[hidden] { display: none; }
+.history-trick-cards { --gc-card-size: 38px; }
+.theme-preview__trick { max-inline-size: 90%; max-block-size: 85%; }
+
+/* The game supplies only the positions of the four Eights columns. */
+.puzzle-columns {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  inline-size: 85%;
+  block-size: 91%;
+  gap: 2.5%;
+  container-type: size;
+  direction: ltr;
+}
+.puzzle-column { position: relative; }
+.puzzle-columns .puzzle-column > * {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  width: 16cqh;
+  height: 23.68%;
+  border-radius: 3px;
+}
+.puzzle-last-card { outline: 2px solid #ffc043; outline-offset: -1px; }
+.puzzle-hint {
+  display: grid;
+  place-items: center;
+  border: 1px dashed;
+  color: var(--gc-theme-panel-ink);
+  font: bold 7cqh/1 var(--palette-ui-font-family);
+}
+.puzzle-hint.available {
+  color: var(--palette-paper);
+  background: var(--palette-ink);
+  font-size: min(7cqh, var(--hint-size));
+}
+#puzzle-zoom { --gc-dialog-window-width: min(540px, 100dvh - 82px); }
+#puzzle-zoom .gc-dialog-window__body { padding: 0; }
+#expanded-puzzle {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: var(--gc-theme-panel);
+}
+#expanded-puzzle .puzzle-columns { width: 96%; height: 96%; }
+@media (orientation: landscape) and (max-height: 520px) {
+  .gc-game-page__main { --gc-history-joined-max-width: 450px; }
+  .gc-game-page { --gc-page-fullscreen-inset: 2px; --gc-page-fullscreen-inline-inset: 3px; }
+  /* Reserve the second half of the screen for the table beside both bars. */
+  #game-area.game-fullscreen > .game-toolbar { margin-block-end: 0; }
+  #game-area.game-fullscreen > :is(.game, .game-toolbar) {
+    justify-self: start;
+    width: 50%;
+    max-width: none;
+    margin-inline: 0;
+  }
+  #game-area.game-fullscreen > .game {
+    grid-template-columns: 100% 100%;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 0 3px;
+  }
+  .game-fullscreen .game #table {
+    grid-column: 2;
+    margin-block: -44px calc(1px - var(--gc-history-bar-size, 44px));
+  }
+  .game-fullscreen .game .game-context {
+    grid-column: 1;
+    padding: 1px 3px;
+    min-height: 0;
+    font-size: .87em;
+  }
+  .game-fullscreen .game .gc-card-panel__controls { grid-column: 1; padding: 0 3px; }
+  .game-fullscreen #actions { font-size: .83em; }
+  .game-fullscreen #game-history {
+    --gc-history-max-width: calc(50% + var(--gc-page-gutter));
+    margin-inline: 0 auto;
+    font-size: .85rem;
+  }
+}
