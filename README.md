@@ -53,3 +53,20 @@ Pod stołem wykres otwiera punktację, a zegar pokazuje panel „Historia lew i 
 Dotknij wybranej części belki lub przeciągnij ją w górę. Panel dopasuje się do treści. W niskim poziomym pełnym ekranie otworzy się z boku. Dotknij uchwytu, pociągnij go w dół lub naciśnij Escape, żeby wrócić do gry.
 
 W pełnym ekranie panel gry przylega do Punktacji, a belka przejmuje jego dolne narożniki zgodnie z motywem.
+
+## Testy regresji stołu
+
+Uruchom `npm test` dla silnika oraz poniższe polecenia dla gry z katalogu `dist/`. Testy przeglądarkowe wymagają Playwright z przeglądarkami Chromium i WebKit (`npx playwright install chromium webkit`). Zmienna `GC_BROWSER_CHANNEL=chrome` pozwala użyć lokalnego Chrome.
+
+```sh
+npm run test:table -- chromium
+npm run test:table -- webkit
+npm run test:history-panel -- chromium
+npm run test:history-panel -- webkit
+```
+
+Test stołu używa dotyku i A+ przy 393 × 852 px po polsku i 320 × 640 px po arabsku (RTL). Sprawdza zwycięstwo z każdego miejsca, przejście od siedmiu kart w ręce do trzynastu po wyborze atu, „Bez atu” i cofanie. W Układance sprawdza ostatnie ruchy i pasy, oba dołożenia do 9♠–8♠–7♠, kolejność kończenia, nakładanie kart i komplet 52 kart. Test historii uzupełnia te próby o obrót telefonu i niski pełny ekran.
+
+Powtarzalne rozdania w [table-scenarios.mjs](scripts/table-scenarios.mjs) korzystają z normalnego silnika gry. Przykładowe zapisy w [test/fixtures](test/fixtures) powstały z silników wersji 0.1.0 (pełna partia bez pola `format`) i 1.10.8 (trening Układanki bez `moves` i `lastMoves`). Zachowaj te dane przy zmianie formatu zapisu. Testy korzystają z osobnej pamięci przeglądarki i zatrzymują zegar między ruchami komputera.
+
+**Przy migracji stołu** uruchom dodatkowo `npm run test:table -- chromium --full-eights` i odpowiednik z `webkit`. W wersji 1.29.7 przy rozwoju kolumny w jedną stronę 9 lub 7 częściowo zakrywa 8. Ten dodatkowy test wymaga pełnej widoczności ósemki na wolnym końcu. Po wdrożeniu nowego układu włącz to wymaganie na stałe. Standardowy test już sprawdza pełną widoczność samotnej ósemki i skrajnych kart innych niż ósemki.

@@ -1,0 +1,56 @@
+{
+  "game": {
+    "mode": "robber",
+    "leader": 1,
+    "turn": 0,
+    "trump": null,
+    "phase": "play",
+    "hands": [
+      [26,2,17,47,6,1,7,29,0,44,51,35],
+      [49,46,48,40,28,3,11,14,16,4,21,37],
+      [38,39,19,33,32,27,22,34,18,43,50,9],
+      [36,10,13,42,8,41,45,12,31,30,5,23]
+    ],
+    "trick": [],
+    "tricks": [
+      {
+        "taker": 0,
+        "points": -5,
+        "cards": [
+          {
+            "player": 1,
+            "card": 15
+          },
+          {
+            "player": 2,
+            "card": 20
+          },
+          {
+            "player": 3,
+            "card": 24
+          },
+          {
+            "player": 0,
+            "card": 25
+          }
+        ]
+      }
+    ],
+    "points": [-5,0,0,0]
+  },
+  "match": {
+    "number": 1,
+    "dealer": 0,
+    "dealsPerMode": 4,
+    "negative": [0,0,0,0],
+    "positive": [0,0,0,0],
+    "includePuzzle": false,
+    "single": null
+  },
+  "started": true,
+  "id": "legacy-robber-0.1.0",
+  "difficulty": "easy",
+  "past": [],
+  "future": [],
+  "scorecardOpen": false
+}

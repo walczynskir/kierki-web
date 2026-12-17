@@ -18,6 +18,7 @@
     "check:ui": "node node_modules/@games-chest/ui/bin/game-ui.mjs check",
     "test:gallery": "node node_modules/@games-chest/ui/bin/game-ui.mjs test-gallery",
     "check:ui-latest": "node node_modules/@games-chest/ui/bin/game-ui.mjs latest",
+    "test:table": "node scripts/check-table.mjs",
     "test:history-panel": "node scripts/check-history-panel.mjs"
   },
   "devDependencies": {

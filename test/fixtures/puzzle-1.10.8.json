@@ -1,0 +1,52 @@
+{
+  "active": true,
+  "session": {
+    "game": {
+      "mode": "puzzle",
+      "leader": 2,
+      "turn": 0,
+      "trump": null,
+      "phase": "play",
+      "hands": [
+        [51,49,23,37,30,24,8,20,0,40,44,34],
+        [29,13,11,35,12,45,10,28,6,47,7,42],
+        [43,26,50,25,16,39,38,4,46,2,9],
+        [15,14,36,22,21,41,48,1,17,3,5,27]
+      ],
+      "trick": [],
+      "tricks": [],
+      "points": [0,0,0,0],
+      "rows": {
+        "♦": {
+          "low": 7,
+          "high": 8
+        },
+        "♠": {
+          "low": 7,
+          "high": 9
+        }
+      },
+      "finishOrder": [],
+      "lastMove": {
+        "player": 3,
+        "card": 33
+      }
+    },
+    "match": {
+      "number": 1,
+      "dealer": 1,
+      "dealsPerMode": 4,
+      "negative": [0,0,0,0],
+      "positive": [0,0,0,0],
+      "includePuzzle": true,
+      "single": "puzzle",
+      "format": "robbers"
+    },
+    "started": true,
+    "id": "legacy-puzzle-1.10.8",
+    "difficulty": "easy",
+    "past": [],
+    "future": [],
+    "scorecardOpen": false
+  }
+}
