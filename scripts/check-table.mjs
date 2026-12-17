@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { rank, suit, suits } from '../dist/engine.js';
 import { rankLabel, translate } from '../dist/locale.js';
 import { browserName, runInBrowser, toolbarAction } from './browser-site.mjs';
-import { beforeFourthCard, beforeTrump, oldMatch, oldTraining, puzzleAfter, tricks } from './table-scenarios.mjs';
+import { beforeFourthCard, beforeTrump, finalTrick, oldMatch, oldTraining, puzzleAfter, tricks } from './table-scenarios.mjs';
 
 const gameKey = 'games-chest-kierki-game-v1';
 const trainingKey = 'games-chest-kierki-training-v1';
@@ -67,7 +67,7 @@ async function check(browser, origin, language, width, height) {
       localStorage.clear();
       localStorage.setItem('games-chest-kierki-hide-welcome', 'true');
       localStorage.setItem('games-chest-kierki-options-v1', JSON.stringify({
-        language, large: true, 'show-history': true, 'show-trick-history': true, 'play-pace': 'slow'
+        language, large: true, 'show-scores': true, 'show-history': true, 'show-trick-history': true, 'play-pace': 'slow'
       }));
       if (suspended) localStorage.setItem(gameKey, JSON.stringify(suspended));
       if (session.match.single) localStorage.setItem(trainingKey, JSON.stringify({ active: true, session }));
@@ -103,6 +103,12 @@ async function check(browser, origin, language, width, height) {
       assert.equal(await page.locator('.gc-pc-trick[data-state=winner]').getAttribute('data-place'), positions[taker]);
       assert.equal(await page.locator('[data-gc-card-seat]:has([data-winner])').getAttribute('data-gc-card-seat'), positions[taker]);
       assert.equal((await saved()).game.points[taker], points);
+      // A stored preference from pre-1.31 games must not bring the points back.
+      assert.equal(await page.locator('#show-scores, #places .gc-player-seat__status').count(), 0);
+      const name = translate(['Ty', 'Zachód', 'Północ', 'Wschód'][taker], language);
+      const message = taker === 0 ? translate('Bierzesz lewę', language)
+        : translate('Lewę bierze {player}', language).replace('{player}', name);
+      assert.equal(await page.locator('#status').textContent(), message);
       await page.reload();
       await page.clock.runFor(64);
       assert.equal(await page.locator('.gc-pc-trick[data-state=winner]').getAttribute('data-place'), positions[taker]);
@@ -279,7 +285,7 @@ async function check(browser, origin, language, width, height) {
     assert.equal(end.phase, 'done');
     assert.deepEqual(end.finishOrder, [2, 1, 3, 0]);
     assert.deepEqual(end.points, [-10, 5, 10, -5]);
-    await page.keyboard.press('Escape');
+    assert.ok(await page.locator('#scorecard').isHidden(), 'training leaves the final layout visible');
     await page.clock.runFor(400);
     await checkSeats(end);
     await checkColumns(end);
@@ -295,6 +301,71 @@ async function check(browser, origin, language, width, height) {
     assert.equal(await page.locator('#middle .puzzle-column > .gc-playing-card').count(), 52);
     assert.equal(await hand.count(), 0);
     assert.equal(await page.locator('.gc-card-table__back').count(), 0);
+  }
+
+  async function checkDealResults() {
+    const score = page.locator('#scorecard');
+    const trigger = page.locator('#scorecard-title');
+    const next = page.locator('#next-trick');
+    const auto = page.locator('#auto-scorecard');
+    const cue = page.locator('#play-card-cue');
+    async function enable() {
+      await toolbarAction(page, 'open-options');
+      assert.equal(await auto.isChecked(), false);
+      await auto.check();
+      await page.keyboard.press('Escape');
+      await page.clock.runFor(80);
+      assert.ok(await score.isHidden());
+    }
+    for (const last of [false, true]) {
+      await load(finalTrick(last));
+      assert.equal(await auto.isChecked(), false);
+      assert.equal(await cue.textContent(), translate('Kliknij stół, aby zakończyć rozdanie', language));
+      await next.tap();
+      assert.equal((await saved()).game.phase, 'done');
+      assert.ok(await score.isHidden());
+      await page.reload();
+      await page.clock.runFor(80);
+      assert.ok(await score.isHidden());
+      await trigger.tap();
+      await score.waitFor();
+      assert.equal(await page.locator('#match-result').isVisible(), last);
+      await page.reload();
+      await page.clock.runFor(80);
+      assert.ok(await score.isVisible(), 'remember manual opening');
+      await score.locator('[data-gc-history-close]').tap();
+      await score.waitFor({ state: 'hidden' });
+      if (!last) {
+        await next.tap();
+        assert.equal((await saved()).match.number, 2);
+        assert.ok(await score.isHidden());
+      }
+      await checkWidth();
+
+      await load(finalTrick(last));
+      await enable();
+      await page.reload();
+      await page.clock.runFor(80);
+      assert.ok(await auto.isChecked());
+      assert.equal(await cue.textContent(), translate('Kliknij stół, aby zobaczyć wynik rozdania', language));
+      await next.tap();
+      await score.waitFor();
+      assert.equal(await page.locator('#match-result').isVisible(), last);
+      await page.keyboard.press('Escape');
+      await page.reload();
+      await page.clock.runFor(80);
+      assert.ok(await score.isHidden(), 'respect manual closing on reload');
+    }
+    await load(puzzleAfter(62, 12023));
+    await enable();
+    await tapCard(page, 'A♠');
+    await score.waitFor();
+    assert.equal((await saved()).game.phase, 'done');
+    await page.keyboard.press('Escape');
+    await page.locator('#undo').tap();
+    assert.equal((await saved()).game.phase, 'play');
+    await page.locator('#redo').tap();
+    await score.waitFor();
   }
 
   async function checkLayout() {
@@ -401,18 +472,25 @@ async function check(browser, origin, language, width, height) {
     assert.deepEqual(await rows(), [7, 6]);
     assert.deepEqual((await saved()).game, dealt);
     await settings(async () => {
+      await page.locator('#auto-scorecard').check();
       const transfer = page.waitForEvent('download');
       await page.locator('#export-preferences').tap();
       const copy = JSON.parse(await readFile(await (await transfer).path(), 'utf8'));
       assert.equal(copy.configuration.options['hand-layout'], 'rows');
-      const legacy = structuredClone(copy);
+      assert.equal(copy.configuration.options['auto-scorecard'], true);
+      assert.equal(Object.hasOwn(copy.configuration.options, 'show-scores'), false);
+      const previous = structuredClone(copy);
+      delete previous.configuration.options['auto-scorecard'];
+      previous.configuration.options['show-scores'] = true;
+      const legacy = structuredClone(previous);
       delete legacy.configuration.options['hand-layout'];
-      for (const [data, mode] of [[legacy, 'fan'], [copy, 'rows']]) {
+      for (const [data, mode] of [[previous, 'rows'], [legacy, 'fan'], [copy, 'rows']]) {
         await page.locator('#preferences-file').setInputFiles({
           name: 'backup.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(data))
         });
         await page.locator('#restore-progress').tap();
         await settle();
+        assert.equal(await page.locator('#auto-scorecard').isChecked(), data === copy);
         assert.equal(await layout.inputValue(), mode);
         assert.equal(await page.locator('#hand').getAttribute('data-layout'), mode);
         assert.deepEqual((await saved()).game, dealt);
@@ -474,7 +552,7 @@ async function check(browser, origin, language, width, height) {
     const now = new Date('2026-01-01T10:00:00Z');
     await page.clock.install({ time: now });
     await page.clock.pauseAt(new Date(now.getTime() + 60000));
-    for (const scenario of [checkTricks, checkTrump, checkPuzzle, checkLegacy, checkLayout]) {
+    for (const scenario of [checkTricks, checkTrump, checkPuzzle, checkLegacy, checkDealResults, checkLayout]) {
       await scenario();
       assert.deepEqual(errors, []);
       console.log(`Kierki · ${browserName} · ${language} · ${width} × ${height} · A+ · ${scenario.name} OK`);

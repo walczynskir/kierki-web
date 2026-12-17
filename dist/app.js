@@ -1,4 +1,4 @@
-import { playingCard, positions as seatPositions, renderTable } from './table.js?v=1.30.1';
+import { playingCard, positions as seatPositions, renderTable } from './table.js?v=1.31.0';
 import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.58.2';
 import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.79.0';
 import { mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=0.78.2';
@@ -12,7 +12,7 @@ import { decideHardCard, decideHardPuzzleCard, decideHardTrump } from './hard-de
 import { newMatch, nextTrainingDealer, nextSeat, legacyMatch, matchLength, matchScores, nextMatchDeal, cycleLength, cycleTotals, nextCycleMatch } from './match.js?v=training-dealer-1';
 import { computerPuzzleCard, playPuzzle, puzzleCards } from './puzzle.js?v=puzzle-history-1';
 
-import { direction, gameName, languages, rankLabel, translate } from './locale.js?v=1.30.0';
+import { direction, gameName, languages, rankLabel, translate } from './locale.js?v=1.31.0';
 
 const seatNames = ['Ty', 'Zachód', 'Północ', 'Wschód'];
 const suitNames = { '♣': 'Trefle', '♦': 'Kara', '♠': 'Piki', '♥': 'Kiery' };
@@ -50,7 +50,7 @@ let introduction;
 const past = [];
 const future = [];
 const optionsKey = 'games-chest-kierki-options-v1';
-const optionIds = ['show-scores', 'show-history', 'show-trick-history', 'lift-playable', 'auto-puzzle-pass', 'lock-avatar-editing', 'large'];
+const optionIds = ['auto-scorecard', 'show-history', 'show-trick-history', 'lift-playable', 'auto-puzzle-pass', 'lock-avatar-editing', 'large'];
 const optionInput = key => $(key === 'show-history' ? 'undo-redo' : key);
 const includesPuzzle = (variant = preferredVariant) => !variant.endsWith('without');
 const selectedFormat = (variant = preferredVariant) => ['classic', 'cycle'].find(format => variant.startsWith(format + '-')) ?? 'robbers';
@@ -693,7 +693,7 @@ function renderHistoryTricks(tricks, key) {
 function update(move, previousPhase = game.phase) {
   move();
   const finishedDeal = previousPhase !== 'done' && game.phase === 'done';
-  if (finishedDeal) {
+  if (finishedDeal && historyPanel.active !== 'scorecard') {
     scorecardOpen = undefined;
     applySavedScorecard();
   }
@@ -752,7 +752,6 @@ function render() {
   } else if (!match.single && !cyclePart && matchFinished) {
     recordCompleted([[gameId, pointsRecord(match, activeDifficulty, totals[0], outcomeFor(totals))]]);
   }
-  const showScores = $('show-scores').checked;
   const showHistory = optionInput('show-history').checked;
   const showTrickHistory = $('show-trick-history').checked;
   historyPanel.setAvailable('trick-history', showTrickHistory);
@@ -831,11 +830,10 @@ function render() {
       }, 350);
     }
   } else if (game.phase === 'review') {
-    const { taker, points } = game.tricks.at(-1);
-    $('status').textContent = (taker === 0 ? t('Bierzesz lewę') : t('Lewę bierze {player}', names[taker]))
-      + (showScores && points !== 0 ? ' · ' + (points > 0 ? '+' : '−') + Math.abs(points) + ' ' + t('pkt') : '');
+    const { taker } = game.tricks.at(-1);
+    $('status').textContent = taker === 0 ? t('Bierzesz lewę') : t('Lewę bierze {player}', names[taker]);
     cue.textContent = t(dealFinished(game)
-      ? 'Kliknij stół, aby zobaczyć wynik rozdania'
+      ? ($('auto-scorecard').checked ? 'Kliknij stół, aby zobaczyć wynik rozdania' : 'Kliknij stół, aby zakończyć rozdanie')
       : taker === 0 ? 'Kliknij stół, aby wziąć lewę' : 'Kliknij stół, aby przejść do następnej lewy');
   } else if (game.phase === 'done') {
     if (!lastDeal) {
@@ -871,7 +869,7 @@ function render() {
     noTrumpLabel: t('Bez atu'),
     onChoose: chooseTrump,
   }));
-  renderTable({ game, names, legal, showScores, t, avatar: player => avatarEditor.avatar(player),
+  renderTable({ game, names, legal, t, avatar: player => avatarEditor.avatar(player),
     card: cardData, suitName: color => t(suitNames[color]) });
   const holder = $('hand');
   holder.setAttribute('aria-label', t(choosingTrump ? 'Pierwsze siedem kart' : 'Twoje karty'));
@@ -1224,7 +1222,7 @@ $('next-trick').onclick = () => {
 };
 function applySavedScorecard() {
   if (historyPanel.active === 'trick-history') return;
-  const open = scorecardOpen ?? game.phase === 'done';
+  const open = scorecardOpen ?? (game.phase === 'done' && $('auto-scorecard').checked);
   historyPanel.select(open ? 'scorecard' : undefined);
 }
 
@@ -1302,10 +1300,14 @@ const puzzlePassBackupOptions = {
   'auto-puzzle-pass': value => typeof value === 'boolean'
 };
 const avatarBackupOptions = { ...puzzlePassBackupOptions, 'lock-avatar-editing': value => typeof value === 'boolean' };
+const handBackupOptions = { ...avatarBackupOptions, 'hand-layout': value => ['fan', 'rows'].includes(value) };
+// The old trick-points switch is accepted only when reading older backups.
+const currentBackupOptions = { ...handBackupOptions, 'auto-scorecard': value => typeof value === 'boolean' };
+delete currentBackupOptions['show-scores'];
 const backupSchema = {
   game: 'kierki',
   languages,
-  options: { ...avatarBackupOptions, 'hand-layout': value => ['fan', 'rows'].includes(value) },
+  options: currentBackupOptions,
   validProgress(progress) {
     if (!progress || Object.keys(progress).length !== 2 || !Object.hasOwn(progress, 'results')
       || !Array.isArray(progress.unlockedThemes) || new Set(progress.unlockedThemes).size !== progress.unlockedThemes.length
@@ -1316,10 +1318,12 @@ const backupSchema = {
   }
 };
 function parseBackup(text) {
-  const optionSchemas = [backupSchema.options, avatarBackupOptions, puzzlePassBackupOptions, formatBackupOptions, legacyBackupOptions, liftBackupOptions, paceBackupOptions, puzzleBackupOptions, difficultyBackupOptions, previousBackupOptions];
+  const optionSchemas = [backupSchema.options, handBackupOptions, avatarBackupOptions, puzzlePassBackupOptions, formatBackupOptions, legacyBackupOptions, liftBackupOptions, paceBackupOptions, puzzleBackupOptions, difficultyBackupOptions, previousBackupOptions];
   for (const options of optionSchemas) {
     try {
       const candidate = GamesChestBackup.parse(text, { ...backupSchema, options });
+      delete candidate.preferences['show-scores'];
+      candidate.preferences['auto-scorecard'] ??= false;
       candidate.preferences['hand-layout'] ??= 'fan';
       candidate.preferences.difficulty ??= $('difficulty').value;
       candidate.preferences['include-puzzle'] ??= includesPuzzle();

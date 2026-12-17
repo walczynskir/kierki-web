@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { play } from '../dist/engine.js';
-import { newMatch } from '../dist/match.js';
+import { advance, dealFinished, legalCards, play, setTrump } from '../dist/engine.js';
+import { matchLength, newMatch, nextMatchDeal } from '../dist/match.js';
 import { playPuzzle, puzzleCards } from '../dist/puzzle.js';
 
 function random(seed) {
@@ -21,6 +21,23 @@ export function beforeFourthCard({ seed, cards }) {
   const state = newMatch(random(seed));
   for (const card of cards.slice(0, 3)) assert.ok(play(state.game, card));
   return state;
+}
+
+// Stop at the last trick, before the player taps to finish the deal.
+export function finalTrick(lastDeal = false) {
+  const draw = random(57);
+  let state = newMatch(draw, false);
+  for (;;) {
+    const { game, match } = state;
+    if (game.phase === 'trump') assert.ok(setTrump(game, null));
+    while (game.phase !== 'done') {
+      if (game.phase === 'review') {
+        if (dealFinished(game) && (!lastDeal || match.number === matchLength(match))) return state;
+        assert.ok(advance(game));
+      } else assert.ok(play(game, legalCards(game)[0]));
+    }
+    state = nextMatchDeal(match, game, draw);
+  }
 }
 
 // No clubs in the first seven, but a club in the remaining six.

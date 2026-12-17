@@ -1,4 +1,4 @@
-import { extraLanguages, extraTranslations } from './locale-extra.js?v=1.30.0';
+import { extraLanguages, extraTranslations } from './locale-extra.js?v=1.31.0';
 
 export const languages = ['pl', 'en', ...extraLanguages];
 const gameNames = { en: 'Barbu-King', de: 'Barbu', es: 'Barbu', fr: 'Barbu', it: 'Barbu', uk: 'Кєркі', ar: 'باربو كينغ', hi: 'क्येर्की', 'zh-Hans': '凯尔基' };
@@ -13,6 +13,8 @@ const internationalRanks = ['J', 'Q', 'K', 'A'];
 export const rankLabel = (value, language) => (rankLetters[language] ?? internationalRanks)[value - 11] ?? value;
 
 const english = {
+  'Otwieraj punktację po rozdaniu': 'Open scores after each deal',
+  'Opis automatycznej punktacji': 'Opens the score panel after each deal, including practice. You can always open it from the bottom bar.',
   'Układ kart w ręce': 'Hand layout',
   'Jeden wachlarz': 'Single fan',
   'Dwa rzędy': 'Two rows',
@@ -108,7 +110,7 @@ const english = {
   'Opis tempa gry': 'Sets the pause between computer plays. After a pass, the pause is longer so you can see who passed.',
   'Pełny ekran': 'Fullscreen', 'Wyjdź z pełnego ekranu': 'Exit fullscreen', 'Jak grać': 'How to play',
   'Nowa gra': 'New game', 'Cofnij': 'Undo', 'Przywróć': 'Redo', 'Ustawienia': 'Settings',
-  'Pokaż punkty za lewę': 'Show trick points', 'Cofnij i Przywróć': 'Undo and Redo',
+  'Cofnij i Przywróć': 'Undo and Redo',
   'Wygląd i informacje': 'Display and information', 'Działa od razu': 'Applies immediately',
   'Komputer': 'Computer', 'Poziom trudności': 'Difficulty', 'Od następnej partii': 'From the next game',
   'Układanka': 'Eights', 'Układanka na koniec': 'Eights at the end',
@@ -129,7 +131,6 @@ const english = {
   'Zmiany zapisują się automatycznie.': 'Changes are saved automatically.',
   'Nie udało się zapisać ustawień.': 'Could not save settings.',
   'Spróbuj ponownie': 'Try again', 'Informacje o ustawieniu': 'About this setting',
-  'Opis punktacji': 'Show the points for the latest completed trick on the table.',
   'Zakres kopii Kierek': 'Includes preferences, statistics and unlocked themes. The current game and move history stay on this device.',
   'Cofnij ostatnie zagranie': 'Undo your last play and the computer responses, or redo the move.',
   'Punktacja': 'Scores', 'Gracz': 'Player', 'Razem': 'Total', 'Zasady prototypu': 'Prototype rules',
@@ -139,6 +140,7 @@ const english = {
   'Kliknij stół, aby wziąć lewę': 'Tap the table to collect the trick',
   'Kliknij stół, aby przejść do następnej lewy': 'Tap the table to continue to the next trick',
   'Kliknij stół, aby przejść do następnego rozdania': 'Tap the table for the next deal',
+  'Kliknij stół, aby zakończyć rozdanie': 'Tap the table to finish the deal',
   'Kliknij stół, aby zobaczyć wynik rozdania': 'Tap the table for the deal result',
   'Zagraj kartę': 'Play a card',
   'Pokaż wyniki': 'Show results',
@@ -176,6 +178,7 @@ const english = {
 };
 
 const polish = {
+  'Opis automatycznej punktacji': 'Panel otwiera się po każdym rozdaniu, także w treningu. Punktację możesz zawsze otworzyć na dolnej belce.',
   'Pomoc Kierek przenoszenie': 'W Ustawieniach wybierz „Eksportuj kopię” i zapisz plik. Na drugim urządzeniu wybierz „Importuj kopię” i wskaż ten plik.',
   'Pomoc Kierek lewy': 'Grasz przeciwko trzem komputerom. Każda lewa to cztery karty. Dokładaj do koloru wyjścia, jeśli możesz. Lewę wygrywa najwyższa karta w tym kolorze, chyba że ktoś przebił atutem. As jest najwyższy, a zwycięzca lewy wychodzi do następnej.',
   'Pomoc Kierek sterowanie': 'Kliknij dostępną kartę poniżej stołu. Gdy na stole leżą cztery karty, kliknij stół, aby zebrać lewę i przejść dalej. Plus rozpoczyna ten sam wariant od nowa. Strzałka obok plusa otwiera wybór wariantu lub treningu.',
@@ -204,7 +207,6 @@ const polish = {
   'Zasady układanki': 'Układanka to opcjonalne ostatnie rozdanie. Każdy kolor zaczyna się od ósemki. Dokładaj po jednej karcie do koloru, kolejno w dół do dwójki lub w górę do asa. Kolejność pozbycia się kart daje +10, +5, −5 i −10 punktów.',
   'Opis poziomów z trudnym': 'Trudny symuluje dalszą grę na podstawie kart znanych graczowi. Zmiana obowiązuje od następnej partii.',
   'Opis poziomów Kierek': 'Łatwy używa prostej strategii prototypu. Średni uwzględnia także karty z wcześniejszych lew. Zmiana obowiązuje od następnej partii.',
-  'Opis punktacji': 'Pokazuje na stole punkty za właśnie zakończoną lewę.',
   'Zakres kopii Kierek': 'Kopia obejmuje ustawienia, statystyki i odblokowane motywy. Bieżąca partia i historia ruchów pozostają na tym urządzeniu.',
   'Wsparcie Ukrainy i zwierząt': 'Jeśli chcesz, wesprzyj pomoc osobom dotkniętym wojną w Ukrainie lub psom i kotom w Gdyni.',
   'Linki prowadzą do organizacji': 'Linki prowadzą do oficjalnych stron organizacji. Nie zbieramy wpłat ani nie pobieramy prowizji.',

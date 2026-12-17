@@ -1,3 +1,8 @@
+## 1.31.0
+
+- Punktację otwierasz z dolnej belki. Aby otwierała się automatycznie po każdym rozdaniu, włącz „Otwieraj punktację po rozdaniu” w Ustawieniach. Opcja jest domyślnie wyłączona i zapisuje się w kopii konfiguracji.
+- Usunięto opcję „Pokaż punkty za lewę”. Po lewie gra wskazuje, kto ją bierze. Punkty nadal wliczają się do wyniku rozdania.
+
 ## 1.30.1
 
 - W Układance końce kolumn i samotne ósemki pokazują powiększoną rangę i symbol koloru. W środku kolumn jest więcej miejsca na oznaczenia przykrytych kart. Ten sam układ widać po powiększeniu stołu.

@@ -1,6 +1,6 @@
 import { createCardTableSeat } from './vendor/games-chest-ui/card-table.js';
 import { suits, suit, rank } from './engine.js?v=training-contracts-2';
-import { rankLabel } from './locale.js?v=1.30.0';
+import { rankLabel } from './locale.js?v=1.31.0';
 
 export const positions = ['south', 'west', 'north', 'east'];
 
@@ -106,7 +106,7 @@ function puzzleSeat(game, player, card, t) {
   };
 }
 
-export function renderTable({ game, names, avatar, card, suitName, legal, showScores, t }) {
+export function renderTable({ game, names, avatar, card, suitName, legal, t }) {
   const places = document.getElementById('places');
   const middle = document.getElementById('middle');
   const focused = places.contains(document.activeElement) && document.activeElement.id;
@@ -118,8 +118,7 @@ export function renderTable({ game, names, avatar, card, suitName, legal, showSc
     const count = collected.filter(trick => trick.taker === player).length;
     const winner = result?.taker === player;
     const info = puzzle ? puzzleSeat(game, player, card, t) : {
-      winner, value: count, showCount: true, valueLabel: t('Liczba wziętych lew') + ': ' + count,
-      status: winner && showScores ? (result.points > 0 ? '+' : '') + result.points + ' ' + t('pkt') : undefined
+      winner, value: count, showCount: true, valueLabel: t('Liczba wziętych lew') + ': ' + count
     };
     places.append(createCardTableSeat({
       place: positions[player], avatar: avatar(player), name, ...info,
