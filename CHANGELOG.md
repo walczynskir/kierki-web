@@ -1,3 +1,7 @@
+## 1.31.1
+
+- W Rozbójniku na poziomie trudnym komputer dokłada waleta w kolorze wyjścia, gdy lewę bierze dama tego koloru.
+
 ## 1.31.0
 
 - Punktację otwierasz z dolnej belki. Aby otwierała się automatycznie po każdym rozdaniu, włącz „Otwieraj punktację po rozdaniu” w Ustawieniach. Opcja jest domyślnie wyłączona i zapisuje się w kopii konfiguracji.

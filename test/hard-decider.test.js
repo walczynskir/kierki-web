@@ -90,3 +90,23 @@ test('hard discards the king of the led suit under an ace in No Tricks', () => {
   assert.ok(view.legal.includes(kingOfSpades));
   assert.equal(decideHardCard(view), kingOfSpades);
 });
+
+test('hard Robber plays the jack under a winning queen from every following seat', () => {
+  // A possible opening deal where the simulation used to play 3♦ after Q♦, 6♦, 10♦.
+  const queen = 23;
+  const jack = 22;
+  for (const seat of [3, 2, 1]) {
+    const game = deal('robber', 0);
+    game.hands = [
+      [2, 3, 5, 23, 27, 29, 33, 35, 39, 40, 42, 44, 45],
+      [17, 41, 46, 34, 12, 50, 0, 15, 4, 28, 31, 1, 26],
+      [21, 32, 24, 36, 43, 9, 48, 13, 47, 51, 6, 18, 7],
+      [14, 38, 19, 22, 30, 10, 25, 37, 16, 49, 11, 8, 20]
+    ];
+    [game.hands[seat], game.hands[3]] = [game.hands[3], game.hands[seat]];
+    for (const card of [queen, 17, 21].slice(0, seat)) assert.ok(play(game, card));
+    const view = computerView(game);
+    assert.ok(view.legal.includes(jack) && view.legal.includes(14));
+    assert.equal(decideHardCard(view), jack);
+  }
+});

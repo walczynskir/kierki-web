@@ -104,6 +104,11 @@ export function decideHardCard(view, samples = view.mode === 'no-tricks' ? 48 : 
     const king = view.legal.find(card => suit(card) === suit(leadCard) && rank(card) === 13);
     if (king !== undefined) return king;
   }
+  // Under a winning queen the same-suit jack sheds its penalty without taking the trick.
+  if (view.mode === 'robber' && leadCard !== undefined && rank(winner(view.trick, view.trump).card) === 12) {
+    const jack = view.legal.find(card => suit(card) === suit(leadCard) && rank(card) === 11);
+    if (jack !== undefined) return jack;
+  }
   const sample = hiddenHandsSampler(view);
   if (!sample) return fallback;
 
