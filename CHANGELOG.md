@@ -1,3 +1,7 @@
+## 1.31.2
+
+- W Rozbójniku na poziomie trudnym komputer częściej bierze tanie lewy, gdy pozwala mu to pozbyć się wysokiej karty lub zachować niską kartę na szóstą i ostatnią lewę. Przy wyborze zagrania bierze pod uwagę więcej możliwych rozkładów kart.
+
 ## 1.31.1
 
 - W Rozbójniku na poziomie trudnym komputer dokłada waleta w kolorze wyjścia, gdy lewę bierze dama tego koloru.

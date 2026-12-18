@@ -1,3 +1,4 @@
+import { robberValue } from './hard-robber.js?v=1.31.2';
 import { advance, computerCard, computerTrump, computerView, legalCards, play, rank, suit, suits, trickPoints, winner } from './engine.js?v=training-contracts-2';
 import { decideComputerCard } from './deciders.js?v=no-queens-last-seat-1';
 
@@ -25,6 +26,10 @@ export function hiddenHandsSampler(view) {
   for (const trick of [...view.tricks, view.trick]) {
     if (!trick.length) continue;
     const lead = suit(trick[0].card);
+    // In Robber a player may only lead hearts when holding nothing else.
+    if (view.mode === 'robber' && lead === '♥') {
+      for (const color of suits) if (color !== lead) voidSuits[trick[0].player].add(color);
+    }
     for (const { card, player } of trick) {
       known.add(card);
       remaining[player]--;
@@ -96,7 +101,13 @@ function finishTricks(game) {
   }
 }
 
-export function decideHardCard(view, samples = view.mode === 'no-tricks' ? 48 : 16) {
+function sampleCount(view) {
+  // Bound work on a full hand and spend more samples on close follow-up decisions.
+  if (view.mode === 'robber') return Math.min(96, Math.floor(384 / view.legal.length));
+  return view.mode === 'no-tricks' ? 48 : 16;
+}
+
+export function decideHardCard(view, samples = sampleCount(view)) {
   const fallback = decideComputerCard(view);
   if (view.legal.length < 2) return fallback;
   const leadCard = view.trick[0]?.card;
@@ -109,9 +120,17 @@ export function decideHardCard(view, samples = view.mode === 'no-tricks' ? 48 : 
     const jack = view.legal.find(card => suit(card) === suit(leadCard) && rank(card) === 11);
     if (jack !== undefined) return jack;
   }
+  if (view.mode === 'robber') {
+    // The sample seed and tie order should not depend on the shuffle order.
+    const sorted = cards => cards.slice().sort((a, b) => a - b);
+    view = { ...view, hand: sorted(view.hand), legal: sorted(view.legal) };
+  }
   const sample = hiddenHandsSampler(view);
   if (!sample) return fallback;
 
+  if (view.mode === 'robber') {
+    return chooseBySimulation(view.legal, fallback, sample, randomFor(view), robberValue(view), samples);
+  }
   const points = seats.map(() => 0);
   view.tricks.forEach((trick, index) => {
     if (trick.length) points[winner(trick, view.trump).player] += trickPoints(view.mode, trick, index + 1);

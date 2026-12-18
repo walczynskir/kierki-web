@@ -8,7 +8,7 @@ import { pointsRecord, completionOutcome, validPointsRecord, summarizePoints, co
 import { earnedThemes, previousThemeRewards, rewardProgress, themeRewards } from './theme-rewards.js?v=1.20.0';
 import { suits, suit, rank, setTrump, legalCards, play, advance, computerTrump, computerView, computerCard, dealFinished } from './engine.js?v=training-contracts-2';
 import { decideComputerCard } from './deciders.js?v=no-queens-last-seat-1';
-import { decideHardCard, decideHardPuzzleCard, decideHardTrump } from './hard-decider.js?v=1.31.1';
+import { decideHardCard, decideHardPuzzleCard, decideHardTrump } from './hard-decider.js?v=1.31.2';
 import { newMatch, nextTrainingDealer, nextSeat, legacyMatch, matchLength, matchScores, nextMatchDeal, cycleLength, cycleTotals, nextCycleMatch } from './match.js?v=training-dealer-1';
 import { computerPuzzleCard, playPuzzle, puzzleCards } from './puzzle.js?v=puzzle-history-1';
 

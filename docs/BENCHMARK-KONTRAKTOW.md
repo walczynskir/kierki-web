@@ -48,3 +48,44 @@ W każdym wariancie porównano 100 talii na czterech miejscach. Punkty są podan
 | Rozbójnik | -32,50 | -29,57 | 168 | 66 | 166 | 8,18 |
 | Odgrywka | 16,25 | 16,91 | 114 | 207 | 79 | 9,66 |
 | Układanka | 0,00 | 2,74 | 121 | 230 | 49 | 0,88 |
+
+## Rozbójnik na trudnym poziomie w 1.31.2
+
+Sprawdziliśmy strategię z 1.31.2 względem tagu `v1.31.1`. W obu testach mniejsza kara oznacza lepszy wynik. Do pracy nad algorytmem użyto oddzielnych 100 rozdań (ziarna 30000–30099) i rozdania z historii gracza.
+
+### Porównanie na tym samym miejscu
+
+Dla każdego z 2000 rozdań (51000–52999) każda wersja grała kolejno z czterech miejsc przeciwko trzem graczom na poziomie średnim. W parze identyczne były talia, pierwszy wychodzący, miejsce i strategie przeciwników. Kolejne ruchy mogły się różnić.
+
+| Miara w 8000 parach | 1.31.1 | 1.31.2 |
+|---|---:|---:|
+| Średnia kara | 29,74 | 27,04 |
+| Wzięte szóste lewy | 1671 | 1472 |
+| Wzięte ostatnie lewy | 1298 | 1218 |
+| Kary co najmniej 80 pkt | 430 | 328 |
+| 95. percentyl czasu decyzji w Node, ms | 8,79 | 5,19 |
+
+Nowa wersja uzyskała lepszy wynik w 3724 parach, taki sam w 1580 i gorszy w 2696. Średnia poprawa wyniosła 2,69 pkt (9,1%). Przybliżony przedział ufności 95% dla średniej poprawy wyniósł 2,25–3,14 pkt. Obliczono go z różnic uśrednionych dla czterech miejsc każdej talii. Czasy dotyczą 104 000 decyzji każdej wersji na komputerze w Node 26.14.0, przy równoległym uruchomieniu czterech części testu. Zależą od obciążenia i sprzętu.
+
+### Obie wersje przy jednym stole
+
+W oddzielnych 500 rozdaniach (61000–61499) miejsca naprzeciwko siebie zajmowały komputery tej samej wersji. Każdy grał indywidualnie. Po pierwszej grze wersje zamieniały się miejscami na tej samej talii. Po zamianie miejsc średnia kara na gracza wyniosła 30,284 pkt w 1.31.2 i 34,716 pkt w 1.31.1. Na 318 taliach wygrała nowa wersja, na 172 poprzednia, a 10 zakończyło się remisem.
+
+### Rozdanie z historii
+
+Test w `test/hard-robber.test.js` odtwarza wszystkie 52 zagrane karty i wyniki −7, −101, −22, 0. Z historii znamy skład rąk bez pierwotnej kolejności po tasowaniu. W 1.31.1 ta kolejność wpływała na losowanie próbek. W 1.31.2 komputer porządkuje własną rękę przed symulacją.
+
+Dwie pozycje testujemy osobno. Po 15 kartach komputer bierze czwartą lewę A♦. Po 19 kartach historycznego przebiegu bierze piątą lewę 8♠ i wychodzi 2♠ w szóstej. Kontynuacja od tej drugiej pozycji z czterema komputerami 1.31.2 dała graczowi na tym miejscu 78 punktów karnych. To przykład możliwego przebiegu po zmianie decyzji. O skuteczności strategii wnioskujemy z porównań na osobnych taliach.
+
+### Powtórzenie porównania
+
+Z katalogu głównego repozytorium wersji 1.31.2 uruchom poniższe polecenia. W ostatnim pliku każdy wiersz zawiera średnią obu wersji po zamianie miejsc dla jednej talii.
+
+```sh
+out=$(mktemp -d)
+git archive v1.31.1 package.json dist/engine.js dist/deciders.js dist/contract-deciders.js dist/hard-decider.js dist/puzzle.js | tar -xf - -C "$out"
+node scripts/benchmark-robber.mjs run 51000 2000 "$out/dist" > "$out/old.jsonl"
+node scripts/benchmark-robber.mjs run 51000 2000 > "$out/new.jsonl"
+node scripts/benchmark-robber.mjs compare "$out/old.jsonl" "$out/new.jsonl"
+node scripts/benchmark-robber.mjs duel 61000 500 "$out/dist" > "$out/duel.jsonl"
+```
