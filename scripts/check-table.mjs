@@ -480,6 +480,8 @@ async function check(browser, origin, language, width, height) {
       assert.equal(copy.configuration.options['auto-scorecard'], true);
       assert.equal(Object.hasOwn(copy.configuration.options, 'show-scores'), false);
       const previous = structuredClone(copy);
+      delete previous.configuration.options['training-contract'];
+      delete previous.configuration.options['training-dealer'];
       delete previous.configuration.options['auto-scorecard'];
       previous.configuration.options['show-scores'] = true;
       const legacy = structuredClone(previous);

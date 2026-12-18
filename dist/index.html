@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-settings.css?v=0.73.0">
 <link rel="stylesheet" href="./progress-bar.css?v=1.27.0">
 
-<link rel="stylesheet" href="./style.css?v=1.31.3">
+<link rel="stylesheet" href="./style.css?v=1.32.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=0.58.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-button.css?v=0.26.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-toolbar.css?v=0.25.1">
@@ -66,7 +66,7 @@
 <script defer src="vendor/games-chest-ui/playing-card.js?v=0.85.0"></script>
 <script defer src="vendor/games-chest-ui/card-hand.js?v=0.85.0"></script>
 <script defer src="vendor/games-chest-ui/card-trick.js?v=0.85.0"></script>
-<script type="module" src="app.js?v=1.31.3"></script>
+<script type="module" src="app.js?v=1.32.0"></script>
 </head>
 <body class="gc-game-page" data-gc-page-scroll="main" data-gc-page-theme>
 <header data-gc-page-part="header" class="masthead gc-theme-header" data-gc-game-header>
@@ -156,7 +156,7 @@
     <ul>
       <li data-t="Powitanie Kierek warianty">Wybierz Rozbójniki, partię klasyczną albo cykl czterech partii. Każdy wariant możesz grać z Układanką lub bez niej.</li>
       <li data-t="Powitanie Kierek cele">W kontraktach ujemnych unikaj kar. W Odgrywce zbieraj lewy, a w Układance dokładaj karty od ósemki w dół i w górę.</li>
-      <li data-t="Powitanie Kierek ustawienia">W Ustawieniach zmienisz poziom trudności i tempo gry. W „Nowej grze” możesz wybrać także pojedynczy kontrakt treningowy.</li>
+      <li data-t="Powitanie Kierek ustawienia">W „Nowej grze” wybierzesz poziom trudności dla partii, cyklu lub treningu. Tempo gry zmienisz w Ustawieniach.</li>
       <li data-t="Powitanie Kierek wyniki">Punktacja poniżej stołu pokazuje wyniki, a pod „?” znajdziesz pełne zasady.</li>
     </ul>
   </template>
@@ -223,16 +223,6 @@
       <button id="settings-save-retry" type="button" data-gc-settings-retry data-t="Spróbuj ponownie" class="gc-dialog-button">Spróbuj ponownie</button>
       <fieldset class="settings-section">
         <legend data-t="Komputer">Komputer</legend>
-        <div class="setting-item">
-          <div class="setting-row">
-            <label for="difficulty"><span class="setting-caption"><span data-t="Poziom trudności">Poziom trudności</span><small data-t="Od następnej partii" class="setting-timing">Od następnej partii</small></span></label>
-            <button type="button" class="setting-info gc-dialog-button" aria-expanded="false" aria-controls="difficulty-note">ⓘ</button>
-          </div>
-          <div class="setting-select">
-              <select id="difficulty"><option value="easy" data-t="Łatwy">Łatwy</option><option value="medium" data-t="Średni">Średni</option><option value="hard" data-t="Trudny">Trudny</option></select>
-          </div>
-          <p id="difficulty-note" class="setting-description" data-t="Opis poziomów z trudnym" hidden></p>
-        </div>
         <div class="setting-item">
           <div class="setting-row puzzle-choice-row">
             <label for="play-pace"><span class="setting-caption"><span data-t="Tempo gry">Tempo gry</span><small data-t="Działa od razu" class="setting-timing">Działa od razu</small></span></label>
@@ -316,22 +306,23 @@
     <div class="gc-new-game-dialog__header"><h2 id="restart-title" data-t="Nowa gra">Nowa gra</h2></div>
     <div class="gc-new-game-dialog__body">
       <div id="variant-picker">
+    <div id="new-game-choices">
     <div class="new-game-types" role="tablist" aria-labelledby="restart-title">
       <button type="button" id="choose-full-match" role="tab" aria-controls="full-match-options" aria-selected="true" data-t="Pełna partia">Pełna partia</button>
       <button type="button" id="choose-single-contract" role="tab" aria-controls="single-contract-options" aria-selected="false" tabindex="-1"><span data-t="Trening">Trening</span> <bdi id="training-contract-count"></bdi></button>
     </div>
       <div id="full-match-options" class="variant-options" role="tabpanel" aria-labelledby="choose-full-match" data-gc-dialog-scroll>
         <fieldset class="variant-family"><legend data-t="Klasyczna">Klasyczna</legend><div class="variant-pair">
-          <label class="variant-option"><input name="full-variant" type="radio" value="classic-with"><span data-t="Z układanką">Z układanką</span></label>
-          <label class="variant-option"><input name="full-variant" type="radio" value="classic-without"><span data-t="Bez układanki">Bez układanki</span></label>
+          <label class="variant-option"><input name="full-variant" type="radio" value="classic-with"><span data-t="Z układanką">Z układanką</span><span class="variant-name" data-t="Klasyczna z układanką">Klasyczna z układanką</span></label>
+          <label class="variant-option"><input name="full-variant" type="radio" value="classic-without"><span data-t="Bez układanki">Bez układanki</span><span class="variant-name" data-t="Klasyczna bez układanki">Klasyczna bez układanki</span></label>
         </div></fieldset>
         <fieldset class="variant-family"><legend data-t="Cykl czterech partii klasycznych">Cykl czterech partii klasycznych</legend><div class="variant-pair">
-          <label class="variant-option"><input name="full-variant" type="radio" value="cycle-with"><span data-t="Z układanką">Z układanką</span></label>
-          <label class="variant-option"><input name="full-variant" type="radio" value="cycle-without"><span data-t="Bez układanki">Bez układanki</span></label>
+          <label class="variant-option"><input name="full-variant" type="radio" value="cycle-with"><span data-t="Z układanką">Z układanką</span><span class="variant-name" data-t="Cykl czterech partii z układanką">Cykl czterech partii z układanką</span></label>
+          <label class="variant-option"><input name="full-variant" type="radio" value="cycle-without"><span data-t="Bez układanki">Bez układanki</span><span class="variant-name" data-t="Cykl czterech partii bez układanki">Cykl czterech partii bez układanki</span></label>
         </div></fieldset>
         <fieldset class="variant-family"><legend data-t="Rozbójniki i odgrywki">Rozbójniki i odgrywki</legend><div class="variant-pair">
-          <label class="variant-option"><input name="full-variant" type="radio" value="with"><span data-t="Z układanką">Z układanką</span></label>
-          <label class="variant-option"><input name="full-variant" type="radio" value="without"><span data-t="Bez układanki">Bez układanki</span></label>
+          <label class="variant-option"><input name="full-variant" type="radio" value="with"><span data-t="Z układanką">Z układanką</span><span class="variant-name" data-t="Rozbójniki z układanką">Rozbójniki z układanką</span></label>
+          <label class="variant-option"><input name="full-variant" type="radio" value="without"><span data-t="Bez układanki">Bez układanki</span><span class="variant-name" data-t="Rozbójniki bez układanki">Rozbójniki bez układanki</span></label>
         </div></fieldset>
       </div>
       <div id="single-contract-options" class="variant-options single-variants" role="tabpanel" aria-labelledby="choose-single-contract" hidden>
@@ -346,7 +337,18 @@
           <label class="variant-option"><input name="single-variant" type="radio" value="single-recover"><span data-t="Odgrywka">Odgrywka</span></label>
           <label class="variant-option"><input name="single-variant" type="radio" value="single-puzzle"><span data-t="Układanka">Układanka</span></label>
         </div>
-        <div class="training-details">
+      </div>
+    </div>
+      <div id="new-game-details" data-gc-dialog-scroll>
+        <fieldset id="match-difficulty" class="variant-family">
+          <legend data-t="Poziom trudności">Poziom trudności</legend>
+          <div class="difficulty-options">
+            <label><input type="radio" name="difficulty" value="easy"><span class="gc-new-game-dialog__option" data-t="Łatwy">Łatwy</span></label>
+            <label><input type="radio" name="difficulty" value="medium" checked><span class="gc-new-game-dialog__option" data-t="Średni">Średni</span></label>
+            <label><input type="radio" name="difficulty" value="hard"><span class="gc-new-game-dialog__option" data-t="Trudny">Trudny</span></label>
+          </div>
+        </fieldset>
+        <div class="training-details" hidden>
           <div class="training-deal">
             <div class="training-dealer-row">
               <label for="training-dealer" data-t="Kto rozdaje?">Kto rozdaje?</label>
@@ -379,7 +381,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.31.3</span>
+    <span id="footer-version" translate="no">v1.32.0</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>

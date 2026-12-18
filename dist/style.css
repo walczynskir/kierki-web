@@ -41,6 +41,7 @@ dialog p { margin-block: 8px 12px; }
 }
 .new-game-types { margin-block-end: 8px; }
 .variant-options { min-inline-size: 0; }
+.variant-name { display: none; }
 .variant-family {
   min-inline-size: 0;
   margin: 0;
@@ -57,7 +58,30 @@ dialog p { margin-block: 8px 12px; }
   gap: 4px;
   padding: 2px;
 }
-.training-details { display: grid; gap: 8px; }
+#variant-picker { gap: 8px; }
+#variant-picker > :has(> #new-game-details) { flex-shrink: 0; max-block-size: calc(100% - 112px); }
+#new-game-details { padding-inline: 5px; }
+#match-difficulty { padding-block: 0; line-height: 1.2; }
+.difficulty-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding-block: 4px;
+}
+.difficulty-options label { position: relative; cursor: pointer; }
+.difficulty-options span {
+  display: grid;
+  place-items: center;
+  min-block-size: 44px;
+  block-size: 100%;
+  padding: 3px;
+  font-size: .88em;
+  font-weight: 650;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.training-details:not([hidden]) { display: grid; gap: 4px; }
 .training-deal { display: grid; gap: 4px; padding: 2px; }
 .training-dealer-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: 8px; font-size: .88em; }
 .training-dealer-row label { font-weight: 650; overflow-wrap: anywhere; }
@@ -85,8 +109,19 @@ dialog p { margin-block: 8px 12px; }
 @media (orientation: landscape) and (max-height: 360px) {
   #restart[data-gc-dialog-fixed-height] .gc-new-game-dialog__body { gap: 4px; }
   #restart[data-gc-dialog-fixed-height] .new-game-types { margin-block-end: 4px; }
-  #single-contract-options:not([hidden]) { flex-direction: row; }
-  #single-contract-options:not([hidden]) > * { flex: 1 1 0; min-inline-size: 0; }
+  #variant-picker { flex-direction: row; }
+  #variant-picker > *, #variant-picker > :has(> #new-game-details) {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    max-block-size: none;
+  }
+  /* Keep the variant identifiable even when only one option fits. */
+  .variant-family:has(.variant-pair) { padding-block: 0 6px; }
+  .variant-pair { grid-template-columns: minmax(0, 1fr); }
+  #full-match-options legend, .variant-pair input + span { display: none; }
+  .variant-name { display: inline; }
+  #match-difficulty { font-size: .94em; }
+  #variant-picker .new-game-types button { padding: 2px; font-size: .86em; }
   .training-details { align-content: start; gap: 2px; }
   .training-deal { gap: 2px; padding: 0; }
   #single-contract-note { padding: 0; }

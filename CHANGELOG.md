@@ -1,3 +1,8 @@
+## 1.32.0
+
+- Poziom trudności wybierasz w oknie „Nowa gra” w zakładce „Pełna partia” lub „Trening”. Wybrany poziom obowiązuje do końca partii, treningu lub wszystkich czterech partii cyklu.
+- Strzałka pokazuje ostatni zatwierdzony wybór, a „+” go powtarza. Aktualizacja i import kopii zachowują poziom i historię trwającej gry.
+
 ## 1.31.3
 
 - Kolor atu w Odgrywce odpowiada kolorowi w selektorze. Symbole w opisie ruchu i historii Układanki korzystają z tej samej palety, także w ciemnych motywach i w wysokim kontraście.

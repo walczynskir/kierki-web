@@ -12,7 +12,7 @@ import { decideHardCard, decideHardPuzzleCard, decideHardTrump } from './hard-de
 import { newMatch, nextTrainingDealer, nextSeat, legacyMatch, matchLength, matchScores, nextMatchDeal, cycleLength, cycleTotals, nextCycleMatch } from './match.js?v=training-dealer-1';
 import { computerPuzzleCard, playPuzzle, puzzleCards } from './puzzle.js?v=puzzle-history-1';
 
-import { direction, gameName, languages, rankLabel, translate } from './locale.js?v=1.31.0';
+import { direction, gameName, languages, rankLabel, translate } from './locale.js?v=1.32.0';
 
 const seatNames = ['Ty', 'Zachód', 'Północ', 'Wschód'];
 const suitNames = { '♣': 'Trefle', '♦': 'Kara', '♠': 'Piki', '♥': 'Kiery' };
@@ -52,8 +52,8 @@ const future = [];
 const optionsKey = 'games-chest-kierki-options-v1';
 const optionIds = ['auto-scorecard', 'show-history', 'show-trick-history', 'lift-playable', 'auto-puzzle-pass', 'lock-avatar-editing', 'large'];
 const optionInput = key => $(key === 'show-history' ? 'undo-redo' : key);
-const includesPuzzle = (variant = preferredVariant) => !variant.endsWith('without');
-const selectedFormat = (variant = preferredVariant) => ['classic', 'cycle'].find(format => variant.startsWith(format + '-')) ?? 'robbers';
+const includesPuzzle = variant => !variant.endsWith('without');
+const selectedFormat = variant => ['classic', 'cycle'].find(format => variant.startsWith(format + '-')) ?? 'robbers';
 const formatOption = preferences => (['classic', 'cycle'].includes(preferences?.['match-format']) ? preferences['match-format'] + '-' : '')
   + (preferences?.['include-puzzle'] === false ? 'without' : 'with');
 const difficulties = ['easy', 'medium', 'hard'];
@@ -158,9 +158,16 @@ const profile = read(profileKey);
 const options = profile?.preferences ?? read(optionsKey);
 for (const id of optionIds) optionInput(id).checked = options?.[id] === true;
 $('hand-layout').value = options?.['hand-layout'] === 'rows' ? 'rows' : 'fan';
-let preferredVariant = formatOption(options);
+const trainingModes = [...document.querySelectorAll('input[name="single-variant"]')].map(input => input.value.slice(7));
+const dealerChoices = ['', '0', '1', '2', '3'];
+// The form is a draft. Only this committed configuration is saved or repeated.
+let nextGame = {
+  variant: formatOption(options),
+  difficulty: difficulties.includes(options?.difficulty) ? options.difficulty : 'medium',
+  training: trainingModes.includes(options?.['training-contract']) ? options['training-contract'] : '',
+  dealer: dealerChoices.includes(options?.['training-dealer']) ? options['training-dealer'] : ''
+};
 $('language').value = languages.includes(options?.language) ? options.language : 'pl';
-$('difficulty').value = difficulties.includes(options?.difficulty) ? options.difficulty : 'medium';
 $('play-pace').value = Object.hasOwn(playPaces, options?.['play-pace']) ? options['play-pace'] : 'normal';
 contrast = options?.contrast === true;
 let theme = Object.hasOwn(themes, options?.theme) ? options.theme : 'sage';
@@ -171,11 +178,16 @@ const savedTraining = read(trainingKey);
 const restoredTraining = savedTraining?.active ? savedTraining.session : !savedTraining && savedGame?.match?.single ? savedGame : null;
 if (validSession(restoredTraining)) {
   loadSession(restoredTraining);
+  if (options?.['training-contract'] === undefined) nextGame.training = match.single;
 } else if (validSession(savedGame) && !savedGame.match?.single) {
   loadSession(savedGame);
+  if (options?.['match-format'] === undefined) {
+    nextGame.variant = formatOption({ 'match-format': match.cycle ? 'cycle' : match.format,
+      'include-puzzle': options?.['include-puzzle'] ?? match.includePuzzle });
+  }
 } else {
-  ({ match, game } = newMatch(Math.random, includesPuzzle(), null, selectedFormat()));
-  activeDifficulty = $('difficulty').value;
+  ({ match, game } = newMatch(Math.random, includesPuzzle(nextGame.variant), null, selectedFormat(nextGame.variant)));
+  activeDifficulty = nextGame.difficulty;
 }
 
 function validSession(session) {
@@ -217,16 +229,17 @@ function lastTrainingDealer() {
   return Number.isInteger(dealer) && dealer >= 0 && dealer < seatNames.length ? dealer : undefined;
 }
 
-function freshSession(single = null, variant = preferredVariant, dealer) {
-  const openingDealer = single ? dealer ?? nextTrainingDealer(lastTrainingDealer()) : undefined;
-  return { ...newMatch(Math.random, includesPuzzle(variant), single, selectedFormat(variant), openingDealer), started: false, id: newId(),
-    difficulty: $('difficulty').value, past: [], future: [] };
+function freshSession({ variant, difficulty, training, dealer }, automaticDealer) {
+  const openingDealer = training && dealer === '' ? automaticDealer ?? nextTrainingDealer(lastTrainingDealer()) : Number(dealer);
+  return { ...newMatch(Math.random, includesPuzzle(variant), training || null, selectedFormat(variant), openingDealer),
+    started: false, id: newId(), difficulty, past: [], future: [] };
 }
 
-function currentPreferences() {
+function currentPreferences({ variant, difficulty, training, dealer } = nextGame) {
   const settings = Object.fromEntries(optionIds.map(id => [id, optionInput(id).checked]));
   return { ...settings, 'hand-layout': $('hand-layout').value, contrast, theme, language: $('language').value,
-    difficulty: $('difficulty').value, 'include-puzzle': includesPuzzle(), 'match-format': selectedFormat(), 'play-pace': $('play-pace').value };
+    difficulty, 'include-puzzle': includesPuzzle(variant), 'match-format': selectedFormat(variant),
+    'training-contract': training, 'training-dealer': dealer, 'play-pace': $('play-pace').value };
 }
 
 function isCompleted(record) {
@@ -761,8 +774,11 @@ function render() {
   $('undo').hidden = $('redo').hidden = !showHistory;
   $('undo').disabled = !past.length;
   $('redo').disabled = !future.length;
+  const nextVariant = nextGame.training ? t('Trening') + ' · ' + t(dealTitle(nextGame.training))
+    : t(pointsVariants[nextGame.variant.includes('-') ? nextGame.variant : 'robbers-' + nextGame.variant]);
   updateNewGame({
     label: t('Nowa gra'),
+    startLabel: t('Nowa gra') + ' (' + nextVariant + ' · ' + t(pointsLevels[nextGame.difficulty]) + ')',
     optionsLabel: t('Wybierz wariant'),
     confirmStart: needsRestartConfirmation()
   });
@@ -1082,7 +1098,7 @@ function renderScoreHistory() {
 }
 
 function restartTraining() {
-  if (!startSelectedGame(currentVariant())) {
+  if (!startSelectedGame({ ...nextGame, training: match.single, difficulty: activeDifficulty, dealer: '' })) {
     gameSaved = false;
     render();
   }
@@ -1114,7 +1130,7 @@ function prepareTrainingDealer() {
   const mode = t(previous === undefined ? 'Losowo' : 'Kolejno');
   trainingDealerSelect.replaceChildren(new Option(`${mode} · ${playerName(automaticTrainingDealer)}`, ''),
     ...seatNames.map((_, seat) => new Option(playerName(seat), String(seat))));
-  trainingDealerSelect.value = '';
+  trainingDealerSelect.value = nextGame.dealer;
   renderTrainingLeader();
 }
 trainingDealerSelect.onchange = renderTrainingLeader;
@@ -1122,6 +1138,9 @@ trainingDealerSelect.onchange = renderTrainingLeader;
 function showNewGameType(practice) {
   $('full-match-options').hidden = practice;
   $('single-contract-options').hidden = !practice;
+  $('new-game-details').querySelector('.training-details').hidden = !practice;
+  $('new-game-details').scrollTop = 0;
+  if (newGameDialog.open) revealSelectedVariant();
   for (const [index, tab] of variantTabs.entries()) {
     const selected = Boolean(index) === practice;
     tab.setAttribute('aria-selected', String(selected));
@@ -1138,12 +1157,12 @@ for (const [index, tab] of variantTabs.entries()) {
     variantTabs[destination].focus();
   };
 }
+function revealSelectedVariant() {
+  const panel = $('single-contract-options').hidden ? $('full-match-options') : $('single-contract-options');
+  panel.querySelector('input:checked')?.closest('label').scrollIntoView({ block: 'nearest' });
+}
 function selectNewGameVariant(value) {
   newGameDialog.querySelector(`input[value="${value}"]`).checked = true;
-}
-function currentVariant() {
-  return match.single ? 'single-' + match.single
-    : formatOption({ 'match-format': match.cycle ? 'cycle' : match.format, 'include-puzzle': match.includePuzzle });
 }
 function needsRestartConfirmation() {
   const complete = game.phase === 'done' && match.number === matchLength(match)
@@ -1151,41 +1170,68 @@ function needsRestartConfirmation() {
   return started && !complete;
 }
 function openNewGameDialog(opener, chooseVariant) {
-  const selection = currentVariant();
-  const practice = selection.startsWith('single-');
+  const practice = Boolean(nextGame.training);
   const confirm = needsRestartConfirmation();
-  if (!chooseVariant && !confirm && startSelectedGame(selection)) return;
+  if (!chooseVariant && !confirm && startSelectedGame(nextGame)) return;
 
   $('variant-picker').hidden = !chooseVariant;
   newGameDialog.toggleAttribute('data-gc-dialog-fixed-height', chooseVariant);
-  if (chooseVariant) prepareTrainingDealer();
-  selectNewGameVariant(practice ? preferredVariant : selection);
-  selectNewGameVariant(practice ? selection : 'single-no-tricks');
-  showNewGameType(practice);
+  if (chooseVariant) {
+    prepareTrainingDealer();
+    selectNewGameVariant(nextGame.variant);
+    selectNewGameVariant('single-' + (nextGame.training || 'no-tricks'));
+    $('new-game-form').elements.difficulty.value = nextGame.difficulty;
+    showNewGameType(practice);
+  }
   restartWarning.hidden = !confirm;
   $('training-save-error').hidden = confirm || chooseVariant;
   clearTimeout(timer);
   showNewGameDialog({ opener, initialFocus: chooseVariant ? variantTabs[Number(practice)] : undefined });
+  if (chooseVariant) revealSelectedVariant();
 }
 
 $('new-game-form').onsubmit = event => {
   event.preventDefault();
-  const group = $('single-contract-options').hidden ? 'full-variant' : 'single-variant';
-  const chooseVariant = !$('variant-picker').hidden;
-  const selection = chooseVariant ? new FormData(event.currentTarget).get(group) : currentVariant();
-  const dealer = chooseVariant && group === 'single-variant' ? selectedTrainingDealer() : undefined;
-  if (!startSelectedGame(selection, dealer)) $('training-save-error').hidden = false;
-};
-function startSelectedGame(selection, dealer) {
-  const practice = selection.startsWith('single-');
-  const session = practice ? freshSession(selection.slice(7), preferredVariant, dealer) : freshSession(null, selection);
-  const saved = practice ? saveTraining(session)
-    : write(gameKey, session) && (!match.single || write(trainingKey, { active: false, lastDealer: match.dealer }));
-  if (!saved) return false;
-  if (!practice) {
-    preferredVariant = selection;
-    optionsSaved = persistProfile(currentPreferences(), mergeProgress());
+  const choose = !$('variant-picker').hidden;
+  const practice = !$('single-contract-options').hidden;
+  const fields = event.currentTarget.elements;
+  const config = choose ? {
+    variant: practice ? nextGame.variant : fields['full-variant'].value,
+    training: practice ? fields['single-variant'].value.slice(7) : '',
+    dealer: practice ? trainingDealerSelect.value : '',
+    difficulty: fields.difficulty.value
+  } : nextGame;
+  if (!startSelectedGame(config, choose ? automaticTrainingDealer : undefined)) {
+    $('training-save-error').hidden = false;
   }
+};
+
+// Keep the suspended game and the previous choice intact if any write fails.
+function startSelectedGame(config, automaticDealer) {
+  const session = freshSession(config, automaticDealer);
+  const writes = config.training
+    ? [[trainingKey, { active: true, lastDealer: session.match.dealer, session }]]
+    : [[gameKey, session]];
+  if (!config.training && match.single) writes.push([trainingKey, { active: false, lastDealer: match.dealer }]);
+  const previous = [];
+  try {
+    for (const [key, record] of writes) {
+      const original = localStorage.getItem(key);
+      localStorage.setItem(key, JSON.stringify(record));
+      previous.push([key, original]);
+    }
+    if (!persistProfile(currentPreferences(config), mergeProgress())) throw new Error('Profile write failed');
+  } catch {
+    for (const [key, value] of previous.reverse()) {
+      try {
+        if (value === null) localStorage.removeItem(key);
+        else localStorage.setItem(key, value);
+      } catch { gameSaved = false; }
+    }
+    return false;
+  }
+  nextGame = config;
+  optionsSaved = true;
   loadSession(session);
   gameSaved = true;
   if (newGameDialog.open) newGameDialog.close('start');
@@ -1303,10 +1349,15 @@ const handBackupOptions = { ...avatarBackupOptions, 'hand-layout': value => ['fa
 // The old trick-points switch is accepted only when reading older backups.
 const currentBackupOptions = { ...handBackupOptions, 'auto-scorecard': value => typeof value === 'boolean' };
 delete currentBackupOptions['show-scores'];
+const newGameBackupOptions = {
+  ...currentBackupOptions,
+  'training-contract': value => value === '' || trainingModes.includes(value),
+  'training-dealer': value => dealerChoices.includes(value)
+};
 const backupSchema = {
   game: 'kierki',
   languages,
-  options: currentBackupOptions,
+  options: newGameBackupOptions,
   validProgress(progress) {
     if (!progress || Object.keys(progress).length !== 2 || !Object.hasOwn(progress, 'results')
       || !Array.isArray(progress.unlockedThemes) || new Set(progress.unlockedThemes).size !== progress.unlockedThemes.length
@@ -1317,15 +1368,17 @@ const backupSchema = {
   }
 };
 function parseBackup(text) {
-  const optionSchemas = [backupSchema.options, handBackupOptions, avatarBackupOptions, puzzlePassBackupOptions, formatBackupOptions, legacyBackupOptions, liftBackupOptions, paceBackupOptions, puzzleBackupOptions, difficultyBackupOptions, previousBackupOptions];
+  const optionSchemas = [backupSchema.options, currentBackupOptions, handBackupOptions, avatarBackupOptions, puzzlePassBackupOptions, formatBackupOptions, legacyBackupOptions, liftBackupOptions, paceBackupOptions, puzzleBackupOptions, difficultyBackupOptions, previousBackupOptions];
   for (const options of optionSchemas) {
     try {
       const candidate = GamesChestBackup.parse(text, { ...backupSchema, options });
       delete candidate.preferences['show-scores'];
       candidate.preferences['auto-scorecard'] ??= false;
       candidate.preferences['hand-layout'] ??= 'fan';
-      candidate.preferences.difficulty ??= $('difficulty').value;
-      candidate.preferences['include-puzzle'] ??= includesPuzzle();
+      candidate.preferences.difficulty ??= nextGame.difficulty;
+      candidate.preferences['training-contract'] ??= nextGame.training;
+      candidate.preferences['training-dealer'] ??= nextGame.dealer;
+      candidate.preferences['include-puzzle'] ??= includesPuzzle(nextGame.variant);
       candidate.preferences['match-format'] ??= 'robbers';
       candidate.preferences['play-pace'] ??= $('play-pace').value;
       candidate.preferences['lift-playable'] ??= $('lift-playable').checked;
@@ -1427,10 +1480,10 @@ function restoreBackup() {
   const preferences = imported.preferences;
   for (const id of optionIds) optionInput(id).checked = preferences[id];
   $('language').value = preferences.language;
-  $('difficulty').value = preferences.difficulty;
   $('hand-layout').value = preferences['hand-layout'];
   $('play-pace').value = preferences['play-pace'];
-  preferredVariant = formatOption(preferences);
+  nextGame = { variant: formatOption(preferences), difficulty: preferences.difficulty,
+    training: preferences['training-contract'], dealer: preferences['training-dealer'] };
   contrast = preferences.contrast;
   theme = preferences.theme;
   saveGame();
@@ -1442,7 +1495,6 @@ for (const id of optionIds) {
   if (id !== 'show-history') optionInput(id).onchange = saveOptions;
 }
 $('language').onchange = saveOptions;
-$('difficulty').onchange = saveOptions;
 $('play-pace').onchange = saveOptions;
 $('hand-layout').onchange = saveOptions;
 const updateThemeTrigger = GamesChestThemeGallery.mountTrigger($('theme'), { dialog: $('theme-gallery'), open: openGallery });
