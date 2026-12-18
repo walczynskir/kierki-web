@@ -19,11 +19,12 @@
     "test:gallery": "node node_modules/@games-chest/ui/bin/game-ui.mjs test-gallery",
     "check:ui-latest": "node node_modules/@games-chest/ui/bin/game-ui.mjs latest",
     "test:table": "node scripts/check-table.mjs",
+    "test:suits": "node scripts/check-suits.mjs",
     "test:history-panel": "node scripts/check-history-panel.mjs"
   },
   "devDependencies": {
-    "@games-chest/ui": "github:walczynskir/games-chest-ui#44b6f4b52780f874067cc0022758161509429ebc",
+    "@games-chest/ui": "github:walczynskir/games-chest-ui#096015cc6fa353a0fba396ebaaf5b6fc8eb3f7ac",
     "playwright": "1.58.2"
   },
-  "version": "1.31.2"
+  "version": "1.31.3"
 }

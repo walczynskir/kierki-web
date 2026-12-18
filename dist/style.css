@@ -6,15 +6,6 @@ body { margin: 0; }
 .masthead, .round { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 h1, h2, h3, p { margin: 0; }
 h1 { font: bold 2rem Georgia, serif; }
-h1 span, .red { color: #a51e3a; }
-.trump-suit { color: #111; }
-.trump-suit.red { color: #9c1835; }
-:root:is([data-theme="night-sky"], [data-theme="ukraine"]) .trump-suit {
-  background: #faf7ec;
-  border-radius: 4px;
-  padding-inline: 3px;
-}
-:root[data-theme="contrast"] .trump-suit.red { color: #830019; }
 h2 { font-size: 1.12rem; }
 h3 { font-size: .9rem; margin-block: 8px; }
 button { font: inherit; color: inherit; border: 1px solid var(--line); background: var(--paper); border-radius: 10px; min-height: 44px; padding: .45rem .8rem; cursor: pointer; }

@@ -27,13 +27,15 @@
 .gc-trump-picker__options > .gc-trump-picker__suit {
   inline-size: 44px;
   padding: 0;
+  color: var(--palette-suit-black);
+  font-variant-emoji: text;
   font-size: 1.36em;
   line-height: 1.05;
 }
 
 .gc-trump-picker__options > [data-suit="♥"],
 .gc-trump-picker__options > [data-suit="♦"] {
-  color: color-mix(in srgb, #cc3857 67%, var(--palette-ink));
+  color: var(--palette-suit-red);
 }
 
 .gc-trump-picker__alternative {

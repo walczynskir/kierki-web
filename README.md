@@ -80,3 +80,7 @@ Test stołu zawsze sprawdza widoczność obu końców kolumny, także gdy jednym
 Od 1.30.0 Kierki korzystają z Games Chest UI 0.85.0. Wszystkie rozdania używają tego samego stołu. W Odgrywce wybierasz atu nad pierwszymi siedmioma kartami. W Układance na obu końcach kolumny widać rangę i symbol koloru. Dotknij sukna, aby powiększyć kolumny. Gdy stół służy do pasowania lub przejścia dalej, użyj przycisku „Powiększ Układankę”.
 
 W Ustawieniach wybierz „Układ kart w ręce”. Domyślny jest jeden wachlarz. „Dwa rzędy” dzielą 13 kart na 7 i 6. Zmiana działa od razu i zapisuje się w kopii konfiguracji. Starsze kopie przywracają wachlarz.
+
+## Kolory kart
+
+Kolor atu w Odgrywce odpowiada kolorowi w selektorze. Symbole w opisie ruchu i historii Układanki korzystają z tej samej palety, także w ciemnych motywach i w wysokim kontraście. Barwy symboli dobiera Games Chest UI 0.88.0. Testy rozdań uruchom przez `npm run test:suits -- chromium` i `npm run test:suits -- webkit`.

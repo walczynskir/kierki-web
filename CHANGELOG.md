@@ -1,3 +1,7 @@
+## 1.31.3
+
+- Kolor atu w Odgrywce odpowiada kolorowi w selektorze. Symbole w opisie ruchu i historii Układanki korzystają z tej samej palety, także w ciemnych motywach i w wysokim kontraście.
+
 ## 1.31.2
 
 - W Rozbójniku na poziomie trudnym komputer częściej bierze tanie lewy, gdy pozwala mu to pozbyć się wysokiej karty lub zachować niską kartę na szóstą i ostatnią lewę. Przy wyborze zagrania bierze pod uwagę więcej możliwych rozkładów kart.

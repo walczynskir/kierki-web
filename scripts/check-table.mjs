@@ -141,7 +141,7 @@ async function check(browser, origin, language, width, height) {
     await picker.evaluate(node => node.scrollIntoView({ block: 'center' }));
     await picker.locator('[data-suit="♥"]').tap();
     assert.equal((await saved()).game.trump, '♥');
-    assert.equal(await page.locator('#trump .trump-suit').textContent(), '♥');
+    assert.equal(await page.locator('#trump [data-gc-suit]').textContent(), '♥');
     assert.deepEqual(await faces(hand), sorted(state.game.hands[0]));
     assert.equal(await picker.count(), 0);
     await page.locator('#undo').tap();

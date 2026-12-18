@@ -1,4 +1,4 @@
-import { playingCard, positions as seatPositions, renderTable } from './table.js?v=1.31.0';
+import { playingCard, positions as seatPositions, renderTable } from './table.js?v=1.31.3';
 import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.58.2';
 import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.79.0';
 import { mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=0.78.2';
@@ -629,6 +629,18 @@ function renderTrickHistory(names) {
   });
 }
 
+function puzzleMoveLabel(card) {
+  const move = document.createElement('span');
+  if (card === null) move.textContent = t('Pas');
+  else {
+    move.dataset.gcSuit = suit(card);
+    move.setAttribute('role', 'img');
+    move.setAttribute('aria-label', cardName(card));
+    move.textContent = rankLabel(rank(card), $('language').value) + suit(card);
+  }
+  return move;
+}
+
 function renderPuzzleHistory(moves, key) {
   const table = document.createElement('table');
   table.className = 'history-puzzle-moves';
@@ -651,16 +663,7 @@ function renderPuzzleHistory(moves, key) {
       for (const seat of seatNames.keys()) row.insertCell();
     }
     previousPlayer = player;
-    const move = document.createElement('span');
-    if (card === null) move.textContent = t('Pas');
-    else {
-      const color = suit(card);
-      move.className = 'puzzle-move-badge';
-      move.classList.toggle('red', color === '♥' || color === '♦');
-      move.setAttribute('role', 'img');
-      move.setAttribute('aria-label', cardName(card));
-      move.textContent = rankLabel(rank(card), $('language').value) + color;
-    }
+    const move = puzzleMoveLabel(card);
     row.cells[player].append(move);
   }
   return table;
@@ -771,10 +774,6 @@ function render() {
   const tableAction = $('next-trick');
   tableAction.hidden = !confirmPass && !canContinueCycle && game.phase !== 'review' && (game.phase !== 'done' || lastDeal);
   const cue = $('play-card-cue');
-  const puzzleMove = puzzle ? game.lastMove : null;
-  const moveCard = puzzleMove?.card;
-  const moveLabel = puzzleMove ? names[puzzleMove.player] + ' · ' + (moveCard === null ? t('Pas')
-    : rankLabel(rank(moveCard), $('language').value) + suit(moveCard)) : '';
   cue.textContent = choosingTrump ? t('Wybierz atu') :
     game.phase === 'play' && game.turn === 0 && legal.length
       ? t(puzzle ? 'Dołóż kartę' : 'Zagraj kartę') : '';
@@ -800,16 +799,16 @@ function render() {
   const showTrump = game.mode === 'recover' && game.phase !== 'trump' && game.tricks.length < 13;
   trumpLabel.textContent = showTrump ? game.trump ? t('Atut') + ' ' : t('Bez atu') : '';
   if (showTrump && game.trump) {
-    const symbol = document.createElement('span');
-    symbol.className = 'trump-suit';
-    symbol.classList.toggle('red', game.trump === '♥' || game.trump === '♦');
+    const symbol = document.createElement('strong');
+    symbol.dataset.gcSuit = game.trump;
     symbol.textContent = game.trump;
     trumpLabel.append(symbol);
   }
   if (showTrump) trumpLabel.append(' (' + names[game.leader] + ')');
   if (puzzle && game.phase === 'play') {
-    const lastMove = moveLabel ? moveLabel + ' · ' : '';
-    $('status').textContent = lastMove + (game.turn === 0
+    const lastMove = game.lastMove;
+    const prefix = lastMove ? [names[lastMove.player] + ' · ', puzzleMoveLabel(lastMove.card), ' · '] : [];
+    $('status').replaceChildren(...prefix, game.turn === 0
       ? t(legal.length ? 'Twój ruch' : confirmPass ? 'Kliknij stół, aby spasować' : 'Nie masz pasującej karty. Pasujesz automatycznie.')
       : t('Gra {player}', names[game.turn]));
     if (confirmPass) cue.textContent = t('Kliknij stół, aby spasować');

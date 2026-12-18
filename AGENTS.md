@@ -108,3 +108,5 @@ Obowiązują [wspólne zasady Games Chest](../projekt/AGENTS.md).
 - Okno „Moje postępy” z modułu `progress-overview` korzysta z bazy `dialog-window`. Nagłówek używa kolorów głównego przycisku motywu. Gra przekazuje dane i treść. Sprawdzaj ×, Escape, przewijanie i powrót fokusu z A+ i RTL.
 
 - „Inne gry” korzystają z modułu `catalog` w `@games-chest/ui`. Gra przekazuje identyfikator przez `data-game` na skrypcie katalogu i udostępnia pusty `#game-picker`. Pakiet dostarcza okno, obsługę fokusu oraz katalog zapasowy z ikonami do pamięci offline.
+
+- Od Games Chest UI 0.88.0 do oznaczenia atu w nagłówku rozdania używaj `data-gc-suit` z wartością ♣, ♦, ♠ lub ♥ na elemencie z symbolem. Wspólne palety dobierają kolory dla nagłówka i `trump-picker` oraz osobno dla jasnych awersów `playing-card`. Nie nadpisuj barw w grze. Sprawdzaj ciemne motywy i wysoki kontrast.
