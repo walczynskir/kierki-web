@@ -23,6 +23,7 @@
   color: var(--gc-theme-panel-ink);
 }
 .gc-card-table__action {
+  -webkit-tap-highlight-color: transparent;
   position: absolute;
   inset: 0;
   z-index: 1;

@@ -87,6 +87,13 @@ async function check(browser, origin, language, width, height) {
     assert.deepEqual(errors, []);
   }
 
+  async function tapFelt(selector) {
+    const action = page.locator(selector);
+    assert.equal(await action.evaluate(el => getComputedStyle(el).webkitTapHighlightColor),
+      'rgba(0, 0, 0, 0)', 'touch must not tint the entire felt');
+    await action.tap();
+  }
+
   async function checkTricks() {
     for (const scenario of tricks) {
       const { cards, taker, points } = scenario;
@@ -112,7 +119,7 @@ async function check(browser, origin, language, width, height) {
       await page.reload();
       await page.clock.runFor(64);
       assert.equal(await page.locator('.gc-pc-trick[data-state=winner]').getAttribute('data-place'), positions[taker]);
-      await page.locator('#next-trick').tap();
+      await tapFelt('#next-trick');
       assert.equal(await played.count(), 0);
       assert.equal((await saved()).game.turn, taker);
       const seat = page.locator(`[data-gc-card-seat="${positions[taker]}"]`);
@@ -246,7 +253,7 @@ async function check(browser, origin, language, width, height) {
     await checkSeats(start.game);
     await checkColumns(start.game);
     assert.equal(await page.locator('.puzzle-column > .puzzle-hint').count(), 4);
-    await page.locator('#next-trick').tap();
+    await tapFelt('#next-trick');
     await checkSeats(puzzleAfter(1, 12023).game);
     await page.clock.runFor(2500); // exactly one computer move after a pass at slow pace
     await checkSeats(puzzleAfter(2, 12023).game);
@@ -289,7 +296,7 @@ async function check(browser, origin, language, width, height) {
     await page.clock.runFor(400);
     await checkSeats(end);
     await checkColumns(end);
-    await page.locator('#magnify').tap();
+    await tapFelt('#magnify');
     const expanded = page.locator('#puzzle-zoom[open] .puzzle-columns');
     assert.equal(await expanded.locator('.gc-playing-card').count(), 52);
     assert.equal(await expanded.locator('.gc-pc-mini').count(), 8);
@@ -503,7 +510,7 @@ async function check(browser, origin, language, width, height) {
     await page.setViewportSize({ width: 568, height: 300 });
     await checkSurface();
     await checkColumns((await saved()).game);
-    await page.locator('#magnify').tap();
+    await tapFelt('#magnify');
     const zoom = page.locator('#expanded-puzzle .puzzle-columns');
     assert.ok((await zoom.boundingBox()).width > (await felt.boundingBox()).width);
     await page.setViewportSize({ width, height });

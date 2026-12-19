@@ -1,8 +1,8 @@
 {
   "format": 1,
   "package": "@games-chest/ui",
-  "version": "0.95.0",
-  "revision": "38cd8d1b838cab58dad4d4c56b7c7bcb7d5e7b78",
+  "version": "0.95.1",
+  "revision": "b9d0e3a1365950c6c9cfed5c271124dbf593465a",
   "game": "kierki-web",
   "modules": [
     "backup",
@@ -104,7 +104,7 @@
     "card-hand.js": "853a22950d510d3537b5cf90074d812b6474efb7c2f0b467836549bba6b60389",
     "card-trick.css": "00189835b8eae017d66c0d080553002d8ae9c362c12afaaf35b7de236334d39f",
     "card-trick.js": "f7b7093a47b0b5967d535c3a14083460c88b986f706512055429a4711417538a",
-    "card-table.css": "8b9b5554bf1a219de9eed67fa81982fd170b6d2dcc78fd44963b028f05306d18",
+    "card-table.css": "eb890fe81f415624c0580d5c61f5f645f0c439f94bf331e20c6b638fb7be7cc1",
     "card-table.js": "59eb8bf187d8487ac1075a241499b43ffa333fdf06d368d5cf34d3fcf9289d6d",
     "game-prompt.css": "a0038a5bd57d2e2304ede39fbc339a51c2a2adc11f925a7bd71fb98361c38281",
     "game-panel.css": "80e2d056df299c714715dfd0a2315929347333ca2f3df4c80e0fdf7b225f70d0",

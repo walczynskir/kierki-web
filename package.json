@@ -24,8 +24,8 @@
     "test:new-game": "node scripts/check-new-game.mjs"
   },
   "devDependencies": {
-    "@games-chest/ui": "github:walczynskir/games-chest-ui#38cd8d1b838cab58dad4d4c56b7c7bcb7d5e7b78",
+    "@games-chest/ui": "github:walczynskir/games-chest-ui#b9d0e3a1365950c6c9cfed5c271124dbf593465a",
     "playwright": "1.58.2"
   },
-  "version": "1.33.0"
+  "version": "1.33.1"
 }

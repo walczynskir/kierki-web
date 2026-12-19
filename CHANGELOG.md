@@ -1,3 +1,7 @@
+## 1.33.1
+
+- Dotknięcie stołu przy odbieraniu lewy, pasowaniu i powiększaniu Układanki nie podświetla już całego sukna. Przy obsłudze klawiaturą nadal widać ramkę fokusu.
+
 ## 1.33.0
 
 - W „Nowej grze” poziom komputera wybierasz suwakiem. Pełna partia i Trening współdzielą wybór. W cyklu poziom obowiązuje przez wszystkie cztery partie. Anulowanie zachowuje ostatni zatwierdzony wybór.
