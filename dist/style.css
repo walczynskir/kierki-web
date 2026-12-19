@@ -61,26 +61,6 @@ dialog p { margin-block: 8px 12px; }
 #variant-picker { gap: 8px; }
 #variant-picker > :has(> #new-game-details) { flex-shrink: 0; max-block-size: calc(100% - 112px); }
 #new-game-details { padding-inline: 5px; }
-#match-difficulty { padding-block: 0; line-height: 1.2; }
-.difficulty-options {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
-  padding-block: 4px;
-}
-.difficulty-options label { position: relative; cursor: pointer; }
-.difficulty-options span {
-  display: grid;
-  place-items: center;
-  min-block-size: 44px;
-  block-size: 100%;
-  padding: 3px;
-  font-size: .88em;
-  font-weight: 650;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-  text-align: center;
-}
 .training-details:not([hidden]) { display: grid; gap: 4px; }
 .training-deal { display: grid; gap: 4px; padding: 2px; }
 .training-dealer-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: 8px; font-size: .88em; }
@@ -120,7 +100,6 @@ dialog p { margin-block: 8px 12px; }
   .variant-pair { grid-template-columns: minmax(0, 1fr); }
   #full-match-options legend, .variant-pair input + span { display: none; }
   .variant-name { display: inline; }
-  #match-difficulty { font-size: .94em; }
   #variant-picker .new-game-types button { padding: 2px; font-size: .86em; }
   .training-details { align-content: start; gap: 2px; }
   .training-deal { gap: 2px; padding: 0; }

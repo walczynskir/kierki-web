@@ -1,3 +1,7 @@
+## 1.33.0
+
+- W „Nowej grze” poziom komputera wybierasz suwakiem. Pełna partia i Trening współdzielą wybór. W cyklu poziom obowiązuje przez wszystkie cztery partie. Anulowanie zachowuje ostatni zatwierdzony wybór.
+
 ## 1.32.0
 
 - Poziom trudności wybierasz w oknie „Nowa gra” w zakładce „Pełna partia” lub „Trening”. Wybrany poziom obowiązuje do końca partii, treningu lub wszystkich czterech partii cyklu.

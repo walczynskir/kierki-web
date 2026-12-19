@@ -20,14 +20,16 @@
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-settings.css?v=0.73.0">
 <link rel="stylesheet" href="./progress-bar.css?v=1.27.0">
 
-<link rel="stylesheet" href="./style.css?v=1.32.0">
+<link rel="stylesheet" href="./style.css?v=1.33.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=0.58.1">
+<link rel="stylesheet" href="vendor/games-chest-ui/level-slider.css?v=0.95.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-button.css?v=0.26.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-toolbar.css?v=0.25.1">
 <script defer src="vendor/games-chest-ui/shared-victory.js"></script>
 <script defer src="vendor/games-chest-ui/new-game-button.js?v=0.11.0"></script>
 <script defer src="vendor/games-chest-ui/game-toolbar.js?v=0.12.1"></script>
 <script defer src="vendor/games-chest-ui/new-game-dialog.js?v=1.27.3"></script>
+<script defer src="vendor/games-chest-ui/level-slider.js?v=0.95.0"></script>
 <script defer src="vendor/games-chest-ui/shared-welcome.js?v=0.65.0"></script>
 
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-footer.css?v=0.56.1">
@@ -66,7 +68,7 @@
 <script defer src="vendor/games-chest-ui/playing-card.js?v=0.85.0"></script>
 <script defer src="vendor/games-chest-ui/card-hand.js?v=0.85.0"></script>
 <script defer src="vendor/games-chest-ui/card-trick.js?v=0.85.0"></script>
-<script type="module" src="app.js?v=1.32.0"></script>
+<script type="module" src="app.js?v=1.33.0"></script>
 </head>
 <body class="gc-game-page" data-gc-page-scroll="main" data-gc-page-theme>
 <header data-gc-page-part="header" class="masthead gc-theme-header" data-gc-game-header>
@@ -340,14 +342,7 @@
       </div>
     </div>
       <div id="new-game-details" data-gc-dialog-scroll>
-        <fieldset id="match-difficulty" class="variant-family">
-          <legend data-t="Poziom trudności">Poziom trudności</legend>
-          <div class="difficulty-options">
-            <label><input type="radio" name="difficulty" value="easy"><span class="gc-new-game-dialog__option" data-t="Łatwy">Łatwy</span></label>
-            <label><input type="radio" name="difficulty" value="medium" checked><span class="gc-new-game-dialog__option" data-t="Średni">Średni</span></label>
-            <label><input type="radio" name="difficulty" value="hard"><span class="gc-new-game-dialog__option" data-t="Trudny">Trudny</span></label>
-          </div>
-        </fieldset>
+        <div id="match-difficulty"></div>
         <div class="training-details" hidden>
           <div class="training-deal">
             <div class="training-dealer-row">
@@ -381,7 +376,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.32.0</span>
+    <span id="footer-version" translate="no">v1.33.0</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>

@@ -2,6 +2,8 @@
 
 Uruchom `python3 -m http.server 8862 --directory dist` w katalogu prototypu i otwórz http://localhost:8862/. Projekt jest statyczny i działa bez instalowania zależności.
 
+W „Nowej grze” poziom komputera wybierasz suwakiem. Pełna partia i Trening współdzielą wybór. W cyklu poziom obowiązuje przez wszystkie cztery partie. Anulowanie zachowuje ostatni zatwierdzony wybór.
+
 Nowa partia obejmuje cztery rozbójniki i cztery odgrywki dla gracza i trzech komputerów. Pierwszego rozdającego losuje gra, a potem rozdaje kolejny gracz zgodnie z ruchem wskazówek zegara. Do pierwszej lewy wychodzi osoba po lewej stronie rozdającego. W odgrywce osoba wychodząca wybiera atu lub grę bez atu z pierwszych siedmiu kart. Każdą zebraną lewę można obejrzeć przed przejściem dalej. Dziewiąte rozdanie to domyślnie układanka. Lista „Układanka na koniec” w Ustawieniach pozwala wybrać „Z układanką” lub „Bez układanki” od kolejnej partii.
 
 Reguły rozbójnika i odgrywki oparto na `GameData.cpp`, `GameWnd.cpp` i `Trick.cpp` z [oryginalnych źródeł](https://github.com/walczynskir/Kierki/tree/5796cd1). W odgrywce za lewę przyznaje się 10 punktów. Cztery rozbójniki dają łącznie −520, cztery odgrywki +520. Wcześniej rozpoczęte partie prototypu można dokończyć w ich dotychczasowym formacie dwóch lub ośmiu rozdań. Komputery używają javascriptowych adaptacji `CRobberDecider` oraz `CRecoverDecider`. Decyzje uwzględniają własną rękę i karty z jawnych lew. Z zapisu sprzed aktualizacji można grać dalej, a historia kart jest dostępna dla algorytmu od pierwszej lewy zagranej po aktualizacji.

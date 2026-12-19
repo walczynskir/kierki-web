@@ -110,3 +110,5 @@ Obowiązują [wspólne zasady Games Chest](../projekt/AGENTS.md).
 - „Inne gry” korzystają z modułu `catalog` w `@games-chest/ui`. Gra przekazuje identyfikator przez `data-game` na skrypcie katalogu i udostępnia pusty `#game-picker`. Pakiet dostarcza okno, obsługę fokusu oraz katalog zapasowy z ikonami do pamięci offline.
 
 - Od Games Chest UI 0.88.0 do oznaczenia atu w nagłówku rozdania używaj `data-gc-suit` z wartością ♣, ♦, ♠ lub ♥ na elemencie z symbolem. Wspólne palety dobierają kolory dla nagłówka i `trump-picker` oraz osobno dla jasnych awersów `playing-card`. Nie nadpisuj barw w grze. Sprawdzaj ciemne motywy i wysoki kontrast.
+
+- Od Games Chest UI 0.95.0 wybór poziomu przeciwnika w „Nowej grze” realizuj przez moduł `level-slider`. Przekazuj identyfikatory i przetłumaczone nazwy w kolejności od najłatwiejszego poziomu. Zatwierdzaj wybór przy udanym starcie. Zachowuj trudność rozpoczętej partii lub całej serii po wznowieniu i imporcie. Sprawdzaj klawiaturę, dotyk, powrót do poprzedniego wyboru po anulowaniu, A+ i RTL po obrocie.

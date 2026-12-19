@@ -1105,6 +1105,7 @@ function restartTraining() {
 }
 
 const newGameDialog = $('restart');
+const difficultySlider = GamesChestLevelSlider.mount($('match-difficulty'), { id: 'difficulty' });
 const updateNewGame = GamesChestNewGame.mount($('new-game-controls'), {
   startId: 'new-game',
   onStart: opener => openNewGameDialog(opener, false),
@@ -1180,7 +1181,10 @@ function openNewGameDialog(opener, chooseVariant) {
     prepareTrainingDealer();
     selectNewGameVariant(nextGame.variant);
     selectNewGameVariant('single-' + (nextGame.training || 'no-tricks'));
-    $('new-game-form').elements.difficulty.value = nextGame.difficulty;
+    difficultySlider.set({
+      label: t('Poziom trudności'), value: nextGame.difficulty,
+      levels: difficulties.map(value => ({ value, label: t(pointsLevels[value]) }))
+    });
     showNewGameType(practice);
   }
   restartWarning.hidden = !confirm;
@@ -1199,7 +1203,7 @@ $('new-game-form').onsubmit = event => {
     variant: practice ? nextGame.variant : fields['full-variant'].value,
     training: practice ? fields['single-variant'].value.slice(7) : '',
     dealer: practice ? trainingDealerSelect.value : '',
-    difficulty: fields.difficulty.value
+    difficulty: difficultySlider.value
   } : nextGame;
   if (!startSelectedGame(config, choose ? automaticTrainingDealer : undefined)) {
     $('training-save-error').hidden = false;

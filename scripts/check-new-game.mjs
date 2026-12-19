@@ -44,7 +44,15 @@ await runInBrowser(async (browser, origin) => {
   const submit = async () => { await tap('#restart button[type=submit]'); await settle(); };
   const open = async () => { await tap('#pick-variant'); await settle(); };
   const pick = value => tap('#restart label:has(input[value="' + value + '"])');
-  const level = () => el('#match-difficulty input:checked').inputValue();
+  const slider = el('#match-difficulty input[type=range]');
+  const names = ['easy', 'medium', 'hard'];
+  const level = async () => names[Number(await slider.inputValue()) - 1];
+  async function pickLevel(value) {
+    await slider.press('Home');
+    for (let i = 0; i < names.indexOf(value); ++i) await slider.press('ArrowUp');
+    assert.equal(await level(), value);
+    assert.equal(await slider.getAttribute('aria-valuetext'), await el('#difficulty-value').textContent());
+  }
   const snapshot = () => Promise.all([gameKey, trainingKey, profileKey].map(read));
 
   await page.goto(origin + '/version.json');
@@ -86,20 +94,20 @@ await runInBrowser(async (browser, origin) => {
         assert.deepEqual(await el('#restart').boundingBox(), rect);
         const layout = await el('#restart').evaluate(dialog => {
           const body = dialog.querySelector('.gc-new-game-dialog__body');
-          const boxes = [...dialog.querySelectorAll('.difficulty-options span')].map(e => e.getBoundingClientRect());
+          const boxes = [...dialog.querySelectorAll('#match-difficulty input[type=range]')].map(e => e.getBoundingClientRect());
           const footer = dialog.querySelector('.gc-new-game-dialog__footer').getBoundingClientRect();
           return body.scrollWidth <= body.clientWidth + 1 && body.scrollHeight <= body.clientHeight + 1
-            && boxes.length === 3 && boxes.every(b => b.height >= 44 && b.top >= body.getBoundingClientRect().top
+            && boxes.length === 1 && boxes.every(b => b.height >= 44 && b.top >= body.getBoundingClientRect().top
               && b.bottom <= footer.top + 1 && b.left >= 0 && b.right <= innerWidth);
         });
         assert(layout, [language, width, tab].join(' '));
-        for (const difficulty of ['easy', 'medium', 'hard']) {
-          await pick(difficulty);
-          assert.equal(await level(), difficulty);
-        }
+        for (const name of names) await pickLevel(name);
+        const box = await slider.boundingBox();
+        await slider.tap({ position: { x: language === 'ar' ? box.width - 8 : 8, y: box.height / 2 } });
+        assert.equal(await level(), 'easy');
         await pick(variant);
       }
-      await pick('medium');
+      await pickLevel('medium');
       await tap('#restart [data-gc-dialog-cancel]');
       await settle();
       assert.deepEqual(await snapshot(), before);
@@ -121,7 +129,7 @@ await runInBrowser(async (browser, origin) => {
       assert.equal(await el('#variant-picker').isVisible(), button === '#pick-variant');
       if (button === '#pick-variant') {
         assert.equal(await level(), 'hard');
-        await pick('medium');
+        await pickLevel('medium');
         await pick('cycle-without');
       }
       if (cancel === 'Escape') await page.keyboard.press('Escape');
@@ -134,7 +142,7 @@ await runInBrowser(async (browser, origin) => {
 
   await open();
   await pick('classic-without');
-  await pick('medium');
+  await pickLevel('medium');
   await page.evaluate(key => {
     const set = Storage.prototype.setItem;
     Storage.prototype.setItem = function (k, v) {
@@ -190,7 +198,7 @@ await runInBrowser(async (browser, origin) => {
   await tap('#choose-single-contract');
   await pick('single-recover');
   await el('#training-dealer').selectOption('3');
-  await pick('hard');
+  await pickLevel('hard');
   await submit();
   await reload();
   const training = (await read(trainingKey)).session;
@@ -225,7 +233,7 @@ await runInBrowser(async (browser, origin) => {
   assert.equal(await level(), 'easy');
   await tap('#choose-full-match');
   await pick('cycle-without');
-  await pick('medium');
+  await pickLevel('medium');
   await submit();
   const cycle = await read(gameKey);
   assert.equal(cycle.difficulty, 'medium');
