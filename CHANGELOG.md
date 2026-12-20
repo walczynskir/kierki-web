@@ -1,3 +1,7 @@
+## 1.34.0
+
+- Na obsługiwanych urządzeniach gra uruchomiona z ikony korzysta z całego ekranu. Przycisk ⛶ przełącza między stroną gry a samą rozgrywką.
+
 ## 1.33.1
 
 - Dotknięcie stołu przy odbieraniu lewy, pasowaniu i powiększaniu Układanki nie podświetla już całego sukna. Przy obsłudze klawiaturą nadal widać ramkę fokusu.

@@ -1,3 +1,4 @@
+import { bindGamePageFullscreen } from './vendor/games-chest-ui/game-page.js?v=0.99.0';
 import { playingCard, positions as seatPositions, renderTable } from './table.js?v=1.31.3';
 import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.58.2';
 import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.79.0';
@@ -1278,34 +1279,12 @@ function applySavedScorecard() {
 function setFullscreen(full) {
   const area = $('game-area');
   if (area.classList.toggle('game-fullscreen', full)) area.scrollTop = 0;
-  document.body.toggleAttribute('data-gc-page-fullscreen', full);
   renderShell();
 }
-$('fullscreen').onclick = async () => {
-  if (document.fullscreenElement === document.documentElement) {
-    await document.exitFullscreen();
-    return;
-  }
-  const full = !$('game-area').classList.contains('game-fullscreen');
-  const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-  if (full && !installed && document.fullscreenEnabled) {
-    try {
-      await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
-      return;
-    } catch {
-      // Use the in-page layout when the browser denies fullscreen.
-    }
-  }
-  setFullscreen(full);
-};
-document.addEventListener('fullscreenchange', event => {
-  if (event.target === document.documentElement) {
-    setFullscreen(document.fullscreenElement === document.documentElement);
-  }
-});
+bindGamePageFullscreen(document.body, { onChange: setFullscreen });
 document.addEventListener('keydown', event => {
   if (!event.defaultPrevented && event.key === 'Escape' && !document.fullscreenElement && !document.querySelector('dialog[open]')) {
-    setFullscreen(false);
+    if ($('game-area').classList.contains('game-fullscreen')) $('fullscreen').click();
   }
 });
 $('undo').onclick = () => restoreHistory(past, future);
