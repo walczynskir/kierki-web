@@ -177,6 +177,8 @@ async function check(browser, origin, language, width, height) {
       assert.deepEqual(await seat.locator('.gc-player-seat__status').allTextContents(), expected, position);
       assert.equal(await seat.locator('[aria-current=true]').count(), Number(game.phase === 'play' && game.turn === player));
     }
+    assert.deepEqual(await page.locator('#places .gc-player-seat__status').evaluateAll(nodes =>
+      nodes.filter(n => n.scrollWidth > n.clientWidth + 1).map(n => n.textContent)), [], 'clipped move');
     const last = game.lastMove?.card;
     assert.deepEqual(await faces(page.locator('.puzzle-last-card')), last == null ? [] : [label(last)]);
     await checkWidth();
@@ -296,6 +298,13 @@ async function check(browser, origin, language, width, height) {
     await page.clock.runFor(400);
     await checkSeats(end);
     await checkColumns(end);
+    await toolbarAction(page, 'open-options');
+    await page.locator('#show-avatars').uncheck();
+    await page.keyboard.press('Escape');
+    await page.clock.runFor(90);
+    assert.equal(await page.locator('#places .player-avatar-thumbnail:visible').count(), 0);
+    await checkSeats(end);
+    await checkColumns(end);
     await tapFelt('#magnify');
     const expanded = page.locator('#puzzle-zoom[open] .puzzle-columns');
     assert.equal(await expanded.locator('.gc-playing-card').count(), 52);
@@ -395,18 +404,26 @@ async function check(browser, origin, language, width, height) {
       const f = await felt.boundingBox();
       assert.ok(f.width >= 120 && Math.abs(f.width - f.height) <= 1, JSON.stringify(f));
       const limits = page.viewportSize();
+      const portraits = await page.locator('#show-avatars').isChecked();
+      assert.equal(await page.locator('#table').getAttribute('data-gc-seat-style'), portraits ? 'mini' : 'names');
+      assert.equal(await page.locator('#places .player-avatar-button').count(), 0);
       for (const seat of positions) {
-        const avatar = page.locator(`[data-gc-card-seat="${seat}"] .player-avatar-button`);
-        const b = await avatar.boundingBox();
-        assert.ok(b.width >= 44 && b.height >= 44 && b.x >= 0 && b.y >= 0 &&
+        const label = page.locator(`[data-gc-card-seat="${seat}"] .gc-player-seat__player`);
+        const b = await label.boundingBox();
+        assert.ok(b.width > 0 && b.height > 0 && b.x >= 0 && b.y >= 0 &&
           b.x + b.width <= limits.width && b.y + b.height <= limits.height, seat + ' ' + JSON.stringify(b));
         assert.ok(({ north: b.y + b.height <= f.y, south: b.y >= f.y + f.height,
-          west: b.x + b.width <= f.x, east: b.x >= f.x + f.width })[seat], seat);
-        assert.ok(await avatar.evaluate(el => {
-          const r = el.getBoundingClientRect();
-          return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
-        }), seat);
+          west: b.x < f.x, east: b.x + b.width > f.x + f.width })[seat], seat + JSON.stringify({b, f}));
+        const avatar = await label.locator('.player-avatar-thumbnail').boundingBox();
+        if (portraits) assert.ok(avatar?.width === 24 && avatar.height === 24, JSON.stringify(avatar));
+        else assert.equal(avatar, null);
       }
+      assert.ok(await page.locator('#places').evaluate(el => {
+        const rects = selector => [...el.querySelectorAll(selector)].map(n => n.getBoundingClientRect());
+        const cards = rects('#middle .gc-playing-card, #middle .puzzle-hint');
+        return rects('.gc-player-seat__player, .gc-card-table__fan > *').every(b => cards.every(c =>
+          b.bottom <= c.top || b.top >= c.bottom || b.right <= c.left || b.left >= c.right));
+      }), 'a player covers a card');
       const lost = await hand.evaluateAll(list => list.filter(el => {
         const r = el.getBoundingClientRect();
         for (const y of [.23, .42, .6]) for (const x of [.15, .25, .4, .65]) {
@@ -464,18 +481,29 @@ async function check(browser, origin, language, width, height) {
       }
     }
     const west = page.locator('[data-gc-card-seat="west"]');
-    await west.locator('.player-avatar-button').tap();
-    await page.locator('#player-name-input').fill('Jan');
-    await page.locator('#avatar-dialog [type=submit]').tap();
-    await settle();
-    assert.equal(await west.locator('.gc-player-name > :first-child').textContent(), 'Jan');
-    assert.ok(await west.locator('.player-avatar-button').evaluate(b => b === document.activeElement));
-    await settings(() => page.locator('#lock-avatar-editing').check());
-    assert.equal(await page.locator('#places .player-avatar-button').count(), 0);
-    await settings(() => page.locator('#lock-avatar-editing').uncheck());
-    assert.equal(await page.locator('#places .player-avatar-button').count(), 4);
+    await settings(async () => {
+      await page.locator('#show-avatars').uncheck();
+      const editors = page.locator('#seat-editors button');
+      assert.equal(await editors.count(), 4);
+      for (const editor of await editors.all()) {
+        const b = await editor.boundingBox();
+        assert.ok(b.width >= 44 && b.height >= 44);
+      }
+      await editors.nth(1).tap();
+      await page.locator('#player-name-input').fill('Jan');
+      await page.locator('#avatar-dialog [type=submit]').tap();
+      await settle();
+      assert.equal(await west.locator('.gc-player-name > :first-child').textContent(), 'Jan');
+      assert.ok(await editors.nth(1).evaluate(b => b === document.activeElement));
+      await page.locator('#lock-avatar-editing').check();
+      assert.equal(await editors.count(), 0);
+      await page.locator('#lock-avatar-editing').uncheck();
+      assert.equal(await editors.count(), 4);
+    });
+    await checkSurface();
     await page.reload();
     await settle();
+    assert.equal(await page.locator('#show-avatars').isChecked(), false);
     assert.deepEqual(await rows(), [7, 6]);
     assert.deepEqual((await saved()).game, dealt);
     await settings(async () => {
@@ -486,20 +514,24 @@ async function check(browser, origin, language, width, height) {
       assert.equal(copy.configuration.options['hand-layout'], 'rows');
       assert.equal(copy.configuration.options['auto-scorecard'], true);
       assert.equal(Object.hasOwn(copy.configuration.options, 'show-scores'), false);
-      const previous = structuredClone(copy);
+      assert.equal(copy.configuration.options['show-avatars'], false);
+      const old = structuredClone(copy);
+      delete old.configuration.options['show-avatars'];
+      const previous = structuredClone(old);
       delete previous.configuration.options['training-contract'];
       delete previous.configuration.options['training-dealer'];
       delete previous.configuration.options['auto-scorecard'];
       previous.configuration.options['show-scores'] = true;
       const legacy = structuredClone(previous);
       delete legacy.configuration.options['hand-layout'];
-      for (const [data, mode] of [[previous, 'rows'], [legacy, 'fan'], [copy, 'rows']]) {
+      for (const [data, mode] of [[old, 'rows'], [previous, 'rows'], [legacy, 'fan'], [copy, 'rows']]) {
         await page.locator('#preferences-file').setInputFiles({
           name: 'backup.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(data))
         });
         await page.locator('#restore-progress').tap();
         await settle();
-        assert.equal(await page.locator('#auto-scorecard').isChecked(), data === copy);
+        assert.equal(await page.locator('#auto-scorecard').isChecked(), data === copy || data === old);
+        assert.equal(await page.locator('#show-avatars').isChecked(), data !== copy);
         assert.equal(await layout.inputValue(), mode);
         assert.equal(await page.locator('#hand').getAttribute('data-layout'), mode);
         assert.deepEqual((await saved()).game, dealt);
@@ -507,6 +539,11 @@ async function check(browser, origin, language, width, height) {
     });
     await load(puzzleAfter(6));
     await toolbarAction(page, 'fullscreen');
+    for (const visible of [true, false]) {
+      await settings(() => page.locator('#show-avatars').setChecked(visible));
+      await checkSurface();
+      await checkColumns((await saved()).game);
+    }
     await page.setViewportSize({ width: 568, height: 300 });
     await checkSurface();
     await checkColumns((await saved()).game);

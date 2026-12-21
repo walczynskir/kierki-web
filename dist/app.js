@@ -4,7 +4,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
 import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.79.0';
 import { mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=0.78.2';
 import { createTrumpPicker } from './vendor/games-chest-ui/trump-picker.js?v=0.39.0';
-import { avatarEditingText, createAvatarEditor } from './vendor/games-chest-ui/shared-player-editor.js';
+import { avatarEditingText, createAvatarEditor } from './vendor/games-chest-ui/shared-player-editor.js?v=0.103.0';
 import { pointsRecord, completionOutcome, validPointsRecord, summarizePoints, completedMatchWeight, cyclePartRecords } from './points-statistics.js?v=variant-rewards-1';
 import { earnedThemes, previousThemeRewards, rewardProgress, themeRewards } from './theme-rewards.js?v=1.20.0';
 import { suits, suit, rank, setTrump, legalCards, play, advance, computerTrump, computerView, computerCard, dealFinished } from './engine.js?v=training-contracts-2';
@@ -51,7 +51,7 @@ let introduction;
 const past = [];
 const future = [];
 const optionsKey = 'games-chest-kierki-options-v1';
-const optionIds = ['auto-scorecard', 'show-history', 'show-trick-history', 'lift-playable', 'auto-puzzle-pass', 'lock-avatar-editing', 'large'];
+const optionIds = ['auto-scorecard', 'show-history', 'show-trick-history', 'lift-playable', 'auto-puzzle-pass', 'lock-avatar-editing', 'show-avatars', 'large'];
 const optionInput = key => $(key === 'show-history' ? 'undo-redo' : key);
 const includesPuzzle = variant => !variant.endsWith('without');
 const selectedFormat = variant => ['classic', 'cycle'].find(format => variant.startsWith(format + '-')) ?? 'robbers';
@@ -106,7 +106,10 @@ const avatarEditor = createAvatarEditor({
   storageKey: 'games-chest-kierki-avatars-v1', buttonPrefix: 'kierki-avatar-',
   playerName, language: () => $('language').value, translate,
   getName: player => customNames[player], defaultName: player => t(seatNames[player]),
-  maxNameLength: maxPlayerNameLength, onSave: render,
+  maxNameLength: maxPlayerNameLength, onSave() {
+    render();
+    if (settingsDialog.open) renderPlayerEditors();
+  },
   editing: {
     isLocked: () => $('lock-avatar-editing').checked,
     save(player, { name, locked }) {
@@ -123,7 +126,9 @@ const avatarEditor = createAvatarEditor({
       customNames[player] = names[player];
       return true;
     },
-    focusWhenLocked: '#open-options:not([data-gc-folded]), #gc-toolbar-more'
+    get focusWhenLocked() {
+      return settingsDialog.open ? '#lock-avatar-editing' : '#open-options:not([data-gc-folded]), #gc-toolbar-more';
+    }
   }
 });
 
@@ -139,12 +144,19 @@ function write(key, value) {
   try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
 }
 
+function renderPlayerEditors() {
+  avatarEditor.renderSettings($('seat-editors'), seatNames.map((_, player) => player));
+}
+
 const settingsButton = $('open-options');
 const settingsDialog = $('options');
 const settings = mountSettingsDialog(settingsDialog, {
   sharedWindow: true,
   opener: settingsButton,
-  onOpen: () => settings.showSaveResult(optionsSaved, { scroll: false }),
+  onOpen() {
+    renderPlayerEditors();
+    settings.showSaveResult(optionsSaved, { scroll: false });
+  },
   restoreFocus: () => GamesChestToolbar.focus(settingsButton),
   undoRedo: {
     read: () => optionInput('show-history').checked,
@@ -158,6 +170,7 @@ const backupControls = settings.backup;
 const profile = read(profileKey);
 const options = profile?.preferences ?? read(optionsKey);
 for (const id of optionIds) optionInput(id).checked = options?.[id] === true;
+$('show-avatars').checked = options?.['show-avatars'] !== false;
 $('hand-layout').value = options?.['hand-layout'] === 'rows' ? 'rows' : 'fan';
 const trainingModes = [...document.querySelectorAll('input[name="single-variant"]')].map(input => input.value.slice(7));
 const dealerChoices = ['', '0', '1', '2', '3'];
@@ -404,6 +417,8 @@ let shellState;
 function renderShell() {
   const root = document.documentElement;
   const language = $('language').value;
+  $('show-avatars-label').textContent = avatarEditingText('visible', language);
+  $('show-avatars-note').textContent = avatarEditingText('visibleDetail', language);
   $('lock-avatar-editing-label').textContent = avatarEditingText('label', language);
   $('lock-avatar-editing-note').textContent = avatarEditingText('detail', language);
   if (root.lang !== language) root.lang = language;
@@ -885,7 +900,8 @@ function render() {
     noTrumpLabel: t('Bez atu'),
     onChoose: chooseTrump,
   }));
-  renderTable({ game, names, legal, t, avatar: player => avatarEditor.avatar(player),
+  $('table').dataset.gcSeatStyle = $('show-avatars').checked ? 'mini' : 'names';
+  renderTable({ game, names, legal, t, avatar: player => avatarEditor.thumbnail(player),
     card: cardData, suitName: color => t(suitNames[color]) });
   const holder = $('hand');
   holder.setAttribute('aria-label', t(choosingTrump ? 'Pierwsze siedem kart' : 'Twoje karty'));
@@ -1289,7 +1305,8 @@ document.addEventListener('keydown', event => {
 });
 $('undo').onclick = () => restoreHistory(past, future);
 $('redo').onclick = () => restoreHistory(future, past);
-function saveOptions() {
+function saveOptions(event) {
+  if (event?.target?.id === 'lock-avatar-editing') renderPlayerEditors();
   optionsSaved = persistProfile(currentPreferences(), mergeProgress());
   render();
 }
@@ -1340,7 +1357,7 @@ const newGameBackupOptions = {
 const backupSchema = {
   game: 'kierki',
   languages,
-  options: newGameBackupOptions,
+  options: { ...newGameBackupOptions, 'show-avatars': value => typeof value === 'boolean' },
   validProgress(progress) {
     if (!progress || Object.keys(progress).length !== 2 || !Object.hasOwn(progress, 'results')
       || !Array.isArray(progress.unlockedThemes) || new Set(progress.unlockedThemes).size !== progress.unlockedThemes.length
@@ -1351,7 +1368,7 @@ const backupSchema = {
   }
 };
 function parseBackup(text) {
-  const optionSchemas = [backupSchema.options, currentBackupOptions, handBackupOptions, avatarBackupOptions, puzzlePassBackupOptions, formatBackupOptions, legacyBackupOptions, liftBackupOptions, paceBackupOptions, puzzleBackupOptions, difficultyBackupOptions, previousBackupOptions];
+  const optionSchemas = [backupSchema.options, newGameBackupOptions, currentBackupOptions, handBackupOptions, avatarBackupOptions, puzzlePassBackupOptions, formatBackupOptions, legacyBackupOptions, liftBackupOptions, paceBackupOptions, puzzleBackupOptions, difficultyBackupOptions, previousBackupOptions];
   for (const options of optionSchemas) {
     try {
       const candidate = GamesChestBackup.parse(text, { ...backupSchema, options });
@@ -1367,6 +1384,7 @@ function parseBackup(text) {
       candidate.preferences['lift-playable'] ??= $('lift-playable').checked;
       candidate.preferences['show-trick-history'] ??= $('show-trick-history').checked;
       candidate.preferences['auto-puzzle-pass'] ??= false;
+      candidate.preferences['show-avatars'] ??= true;
       candidate.preferences['lock-avatar-editing'] ??= $('lock-avatar-editing').checked;
       return candidate;
     } catch (error) {
@@ -1469,6 +1487,7 @@ function restoreBackup() {
     training: preferences['training-contract'], dealer: preferences['training-dealer'] };
   contrast = preferences.contrast;
   theme = preferences.theme;
+  renderPlayerEditors();
   saveGame();
   optionsSaved = true;
   backupNotice = ['success', ...(imported.skipped ? [imported.skipped] : [])];

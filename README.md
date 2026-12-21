@@ -79,11 +79,13 @@ Test stołu używa dotyku i A+ przy 393 × 852 px po polsku i 320 × 640 px po a
 
 Powtarzalne rozdania w [table-scenarios.mjs](scripts/table-scenarios.mjs) korzystają z normalnego silnika gry. Przykładowe zapisy w [test/fixtures](test/fixtures) powstały z silników wersji 0.1.0 (pełna partia bez pola `format`) i 1.10.8 (trening Układanki bez `moves` i `lastMoves`). Zachowaj te dane przy zmianie formatu zapisu. Testy korzystają z osobnej pamięci przeglądarki i zatrzymują zegar między ruchami komputera.
 
-Test stołu zawsze sprawdza widoczność obu końców kolumny, także gdy jednym jest ósemka. Dotychczasowy parametr `--full-eights` można pominąć. Próba w pełnym ekranie obejmuje obrót do 568 × 300 px i z powrotem, długie imiona, kontrast, edycję i blokadę awatarów, klawiaturę, dostęp do kart oraz przywrócenie obu wersji kopii ustawień.
+Test stołu zawsze sprawdza widoczność obu końców kolumny, także gdy jednym jest ósemka. Dotychczasowy parametr `--full-eights` można pominąć. Próba w pełnym ekranie obejmuje obrót do 568 × 300 px i z powrotem, długie imiona, kontrast, edycję i blokadę awatarów, klawiaturę, dostęp do kart oraz przywrócenie bieżących i starszych kopii ustawień.
 
 ## Kwadratowy stół
 
-Od 1.30.0 Kierki korzystają z Games Chest UI 0.85.0. Wszystkie rozdania używają tego samego stołu. W Odgrywce wybierasz atu nad pierwszymi siedmioma kartami. W Układance na obu końcach kolumny widać rangę i symbol koloru. Dotknij sukna, aby powiększyć kolumny. Gdy stół służy do pasowania lub przejścia dalej, użyj przycisku „Powiększ Układankę”.
+Od wersji 1.35.0 przy większym stole widać małe portrety. W Ustawieniach wyłącz „Pokazuj awatary przy stole”, aby zostawić imiona i liczniki. Wybór działa od razu i zapisuje się w kopii konfiguracji. Zdjęcia zostają na urządzeniu. Gracza możesz edytować w Ustawieniach i w Punktacji, jeśli edycja jest odblokowana.
+
+Wszystkie rozdania używają tego samego stołu. W Odgrywce wybierasz atu nad pierwszymi siedmioma kartami. W Układance na obu końcach kolumny widać rangę i symbol koloru. Dotknij sukna, aby powiększyć kolumny. Gdy stół służy do pasowania lub przejścia dalej, użyj przycisku „Powiększ Układankę”.
 
 W Ustawieniach wybierz „Układ kart w ręce”. Domyślny jest jeden wachlarz. „Dwa rzędy” dzielą 13 kart na 7 i 6. Zmiana działa od razu i zapisuje się w kopii konfiguracji. Starsze kopie przywracają wachlarz.
 

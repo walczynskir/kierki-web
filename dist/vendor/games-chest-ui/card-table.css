@@ -484,3 +484,108 @@
     max-inline-size: max(42px, 100% - var(--gc-side) - 2px);
   }
 }
+
+/* Compact square seats. Keep the centre 87% clear even for four full
+   columns. Portraits here are thumbnails, editing lives in Settings. */
+.gc-card-table[data-gc-card-shape="square"][data-gc-seat-style="names"] {
+  --gc-side-space: 10cqw;
+  --gc-end-space: 36px;
+  & .gc-card-table__seats .player-avatar-thumbnail { display: none; }
+}
+.gc-card-table[data-gc-card-shape="square"][data-gc-seat-style="mini"] {
+  --gc-side-space: 11cqw;
+  --gc-end-space: 41px;
+}
+[data-gc-card-shape="square"]:is([data-gc-seat-style="mini"], [data-gc-seat-style="names"]) .gc-card-table__seats {
+  & > * {
+    --gc-side: clamp(50px, 16cqw, 74px);
+    --gc-gutter: max(var(--gc-side-space), (var(--gc-side) + 5px - 6.5cqw) / .87);
+    --gc-edge: min(100cqw - 2 * var(--gc-gutter), 100cqh - 2 * var(--gc-end-space), 410px);
+    --gc-distance: calc(var(--gc-edge) / 2 + clamp(var(--gc-end-space) / 2, (100cqh - var(--gc-edge)) / 4, 36px));
+    --gc-offset: min((var(--gc-edge) + var(--gc-side)) / 2, (100cqw - var(--gc-side)) / 2 - 3px);
+  }
+  & [data-gc-card-seat] {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    inline-size: fit-content;
+    max-inline-size: 98%;
+  }
+  & .gc-player-seat__player {
+    --label-bg: var(--gc-theme-panel);
+    --label-ink: var(--gc-theme-panel-ink);
+    position: relative;
+    display: flex;
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    gap: 4px;
+    min-block-size: 26px;
+    padding: 3px 8px;
+    margin: 0;
+    color: var(--label-ink);
+    background: var(--label-bg);
+    border-radius: min(14px, var(--palette-control-radius));
+    border: 1px solid var(--gc-theme-panel-line);
+    box-shadow: 0 2px 4px #0002;
+  }
+  & .gc-player-seat__player[aria-current] {
+    --label-bg: var(--palette-primary-bg);
+    --label-ink: var(--palette-primary-ink);
+    border-color: var(--label-ink);
+    outline: 2px solid var(--label-bg);
+  }
+  & .gc-player-seat__player[aria-current]::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    right: 2px;
+    background: var(--label-bg);
+    border: 2px solid var(--label-ink);
+    width: 7px;
+    height: 7px;
+    rotate: 45deg;
+  }
+  & .gc-player-seat__caption {
+    display: flex; align-items: center; flex-wrap: nowrap;
+    gap: 4px; min-inline-size: 0; max-inline-size: 100%; font-weight: 650;
+  }
+  & :is(.gc-player-name, .gc-player-name bdi, .gc-player-value) {
+    padding: 0; color: inherit; background: transparent; box-shadow: none;
+  }
+  & .gc-player-name { min-inline-size: 0; }
+  & .gc-player-seat__status {
+    flex: none;
+    max-inline-size: 100%;
+    padding-inline: 2px;
+  }
+  & .gc-player-seat__player:has([data-winner]) {
+    --label-bg: var(--gc-seat-paper);
+    --label-ink: var(--gc-seat-ink);
+    box-shadow: inset 0 0 0 2px var(--gc-theme-current);
+  }
+  & .gc-player-value { font-size: .9em; }
+  & .gc-player-value::before {
+    box-shadow: -2px 2px 0 -1px var(--label-bg), -2px 2px currentColor;
+  }
+  & .gc-player-turn-avatar { display: contents; }
+  & .gc-player-turn-avatar::before,
+  & .gc-player-turn-avatar::after,
+  & [data-gc-empty-rack] .gc-card-table__rack { display: none; }
+  & .player-avatar-thumbnail {
+    inline-size: 24px; block-size: 24px; background: var(--palette-paper); color: var(--palette-ink);
+  }
+  & .gc-card-table__rack { order: -1; }
+  & :is([data-gc-card-seat="west"],[data-gc-card-seat="east"]) {
+    flex-direction: column;
+    inline-size: var(--gc-side);
+    & .gc-player-seat__player { flex-direction: column; padding: 5px 3px; min-inline-size: 82%; max-inline-size: 100%; gap: 1px; }
+    & .gc-player-seat__caption { flex-direction: column; gap: 1px; inline-size: 100%; }
+    & .gc-player-name { inline-size: 100%; }
+    /* Show the beginning of a long name instead of repeating the initial. */
+    & .gc-player-name[data-short] bdi:first-child { visibility: visible; }
+    & .gc-player-name[data-short] bdi + bdi { visibility: hidden; }
+    & .gc-player-seat__status { max-inline-size: calc(100% + 4px); }
+    & .gc-card-table__rack { align-self: center; order: 1; }
+    & .gc-player-seat__status { order: 2; }
+  }
+}
