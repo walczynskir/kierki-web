@@ -1,5 +1,7 @@
 # Kierki
 
+- [Games Chest UI 1.x](https://github.com/walczynskir/games-chest-ui/blob/v1.0.0/COMPATIBILITY.md) zachowuje udokumentowane interfejsy i sposób użycia komponentów. Wersję gry ustalaj niezależnie. Przypnij pełny SHA wydania UI w `package.json` i `package-lock.json`. Przy aktualizacji zachowaj profil, odtwórz zasoby z pakietu i uruchom `npm run check:ui` oraz testy gry i galerii. Sprawdź odczyt starszego zapisu i kopii, A+, RTL, obrót oraz tryb offline w PWA. Wspólne poprawki wprowadzaj w bibliotece. Wygenerowanych plików `vendor` nie edytuj ręcznie.
+
 - Od UI 0.103.0 używaj na kwadratowym stole `data-gc-seat-style="mini"` lub `"names"` i `avatarEditor.thumbnail(player)`. Opcję `show-avatars` domyślnie włączaj również dla starszych zapisów. Zachowuj powrót fokusu do przycisku gracza w Ustawieniach. Sprawdzaj oba warianty w Układance z A+ i RTL.
 
 - Od UI 0.85.0 profil `kierki-web` obsługuje kwadratowy stół. Ustaw `data-gc-card-shape="square"` na `.gc-card-table`, a w `.gc-card-table__seats` umieść sukno i miejsca z `createCardTableSeat` jako rodzeństwo. Zachowuj miejsca fizyczne także w RTL (4 graczy S/W/N/E, 3 S/W/E, 2 S/N). Przykład w `@games-chest/ui/examples/square-table/`. W Odgrywce umieść `trump-picker` nad ręką w wierszu akcji. Przy przełączeniu wachlarza na dwa rzędy sprawdź, czy sukno i portrety zachowują rozmiar i położenie.
