@@ -62,6 +62,12 @@ Dotknij wybranej części belki lub przeciągnij ją w górę. Panel dopasuje si
 
 W pełnym ekranie panel gry przylega do Punktacji, a belka przejmuje jego dolne narożniki zgodnie z motywem.
 
+## Animacje kart
+
+Od wersji 1.39.0 Kierki korzystają z modułu `card-motion` z Games Chest UI 1.0.1. W Odgrywce wybierasz atu z pierwszych siedmiu kart, a potem dostajesz pozostałe sześć. Po dotknięciu stołu zakończona lewa trafia do licznika zwycięzcy. W Układance karta trafia do kolumny swojego koloru. Cofnięcie i przywrócenie pokazują kierunek ruchu kart.
+
+Gra zapisuje ruch przed animacją. Obrót ekranu przerywa przelot i pokazuje aktualny stan, a wznowienie partii pomija rozdawanie. Aby wyłączyć animacje kart, włącz ograniczenie ruchu w ustawieniach systemu.
+
 ## Testy regresji stołu
 
 Uruchom `npm test` dla silnika oraz poniższe polecenia dla gry z katalogu `dist/`. Testy przeglądarkowe wymagają Playwright z przeglądarkami Chromium i WebKit (`npx playwright install chromium webkit`). Zmienna `GC_BROWSER_CHANNEL=chrome` pozwala użyć lokalnego Chrome.
@@ -69,6 +75,8 @@ Uruchom `npm test` dla silnika oraz poniższe polecenia dla gry z katalogu `dist
 ```sh
 npm run test:new-game -- chromium
 npm run test:new-game -- webkit
+npm run test:motion -- chromium
+npm run test:motion -- webkit
 npm run test:table -- chromium
 npm run test:table -- webkit
 npm run test:history-panel -- chromium

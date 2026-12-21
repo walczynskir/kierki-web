@@ -1,5 +1,7 @@
 # Kierki
 
+- Animacje kart obsługuje wspólny `card-motion`. W `dist/app.js` pobierz strefy przed zmianą stanu, zapisz zatwierdzony ruch i wywołaj `motion.transition`. W fazie `review` karty należą do stołu aż do zebrania lewy. W Układance zachowaj kolejność kart z `puzzleColumns`. Przed wydaniem sprawdzaj `npm run test:motion -- chromium` i `npm run test:motion -- webkit`, także po zmianach w ręce, na stole i w licznikach graczy.
+
 - [Games Chest UI 1.x](https://github.com/walczynskir/games-chest-ui/blob/v1.0.0/COMPATIBILITY.md) zachowuje udokumentowane interfejsy i sposób użycia komponentów. Wersję gry ustalaj niezależnie. Przypnij pełny SHA wydania UI w `package.json` i `package-lock.json`. Przy aktualizacji zachowaj profil, odtwórz zasoby z pakietu i uruchom `npm run check:ui` oraz testy gry i galerii. Sprawdź odczyt starszego zapisu i kopii, A+, RTL, obrót oraz tryb offline w PWA. Wspólne poprawki wprowadzaj w bibliotece. Wygenerowanych plików `vendor` nie edytuj ręcznie.
 
 - Od UI 0.103.0 używaj na kwadratowym stole `data-gc-seat-style="mini"` lub `"names"` i `avatarEditor.thumbnail(player)`. Opcję `show-avatars` domyślnie włączaj również dla starszych zapisów. Zachowuj powrót fokusu do przycisku gracza w Ustawieniach. Sprawdzaj oba warianty w Układance z A+ i RTL.

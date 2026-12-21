@@ -9,7 +9,7 @@
     "game": "kierki-web",
     "site": "dist",
     "output": "dist/vendor/games-chest-ui",
-    "modules": "theme-gallery,contrast-control,game-toolbar,new-game-dialog,level-slider,game-panel,game-header,pwa,welcome,scorecard,settings,players,card-table,game-prompt,playing-card,card-hand,card-trick,footer,trump-picker,game-page,credits-page,credits-notices,victory,backup,progress-overview,help-dialog,catalog,history-panel",
+    "modules": "theme-gallery,contrast-control,game-toolbar,new-game-dialog,level-slider,game-panel,game-header,pwa,welcome,scorecard,settings,players,card-table,game-prompt,playing-card,card-hand,card-trick,card-motion,footer,trump-picker,game-page,credits-page,credits-notices,victory,backup,progress-overview,help-dialog,catalog,history-panel",
     "footer": {}
   },
   "scripts": {
@@ -18,14 +18,15 @@
     "check:ui": "node node_modules/@games-chest/ui/bin/game-ui.mjs check",
     "test:gallery": "node node_modules/@games-chest/ui/bin/game-ui.mjs test-gallery",
     "check:ui-latest": "node node_modules/@games-chest/ui/bin/game-ui.mjs latest",
+    "test:motion": "node scripts/check-motion.mjs",
     "test:table": "node scripts/check-table.mjs",
     "test:suits": "node scripts/check-suits.mjs",
     "test:history-panel": "node scripts/check-history-panel.mjs",
     "test:new-game": "node scripts/check-new-game.mjs"
   },
   "devDependencies": {
-    "@games-chest/ui": "github:walczynskir/games-chest-ui#938ef07519f7295aeaa93f2b65420fec2b7bd3e9",
+    "@games-chest/ui": "github:walczynskir/games-chest-ui#42aca3fc3a2bd94be338ff5c0556cea9e6617391",
     "playwright": "1.58.2"
   },
-  "version": "1.38.1"
+  "version": "1.39.0"
 }

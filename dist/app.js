@@ -20,11 +20,15 @@ const suitNames = { '♣': 'Trefle', '♦': 'Kara', '♠': 'Piki', '♥': 'Kiery
 const figureNames = { 11: 'Walet', 12: 'Dama', 13: 'Król', 14: 'As' };
 const $ = id => document.getElementById(id);
 const tableFelt = $('felt');
+const motion = GamesChestCardMotion.mount(document.querySelector('.gc-card-panel'));
+let pendingMotion;
+let initialDeal = false;
 const zoom = GamesChestDialogWindow.mount($('puzzle-zoom'), {
   accentHeader: true,
   restoreFocus: () => ($('magnify').hidden ? $('zoom-action') : $('magnify'))?.focus({ preventScroll: true })
 });
 function magnify() {
+  motion.cancel();
   clearTimeout(timer);
   zoom.render({ heading: t('Układanka'), closeLabel: t('Zamknij') });
   const copy = $('middle').cloneNode(true);
@@ -216,6 +220,7 @@ if (validSession(restoredTraining)) {
       'include-puzzle': options?.['include-puzzle'] ?? match.includePuzzle });
   }
 } else {
+  initialDeal = true;
   ({ match, game } = newMatch(Math.random, includesPuzzle(nextGame.variant), null, selectedFormat(nextGame.variant)));
   activeDifficulty = nextGame.difficulty;
 }
@@ -538,49 +543,65 @@ function snapshot() {
   return structuredClone({ game, match: { ...match, cycle } });
 }
 
-function humanMove(move) {
-  const before = snapshot();
-  if (!move()) return;
-  past.push(before);
-  future.length = 0;
-  update(() => {}, before.game.phase);
+const seat = player => $('places').querySelector(`[data-gc-card-seat="${seatPositions[player]}"]`);
+const dealerNode = () => seat(match.dealer).querySelector('.gc-player-seat__player');
+
+function visibleHand() {
+  if (game.phase === 'done') return [];
+  const cards = game.phase === 'trump' && game.leader === 0 ? game.hands[0].slice(0, 7) : game.hands[0];
+  return [...cards].sort((a, b) => a - b);
 }
 
-function layCard(card, handCard) {
-  const puzzle = game.mode === 'puzzle';
-  const player = game.turn;
-  const position = seatPositions[player];
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const source = card !== null && !reducedMotion
-    ? (handCard ?? $('table').querySelector(`[data-gc-card-seat="${position}"] .gc-card-table__rack`))
-      ?.getBoundingClientRect() : null;
-  let played;
-  const move = () => {
-    played = puzzle ? playPuzzle(game, card) : play(game, card);
-    return played;
-  };
-  if (handCard) humanMove(move);
-  else update(move);
-  if (!played || !source?.width || !source.height) return;
+// Copy identities before the engine mutates the hands. Each nodes() reads the
+// matching side of the synchronous repaint, including during undo and redo.
+function cardZones(dealing = false) {
+  const zones = [];
+  for (let i = 1; i <= 4; i++) {
+    const player = (match.dealer + i) % 4;
+    zones.push({
+      id: 'hand-' + player, cards: player ? [...game.hands[player]] : visibleHand(), back: player !== 0,
+      nodes: () => player ? seat(player).querySelectorAll('.gc-card-table__back') : $('hand').querySelectorAll('.gc-pc-hand')
+    });
+  }
+  if (!dealing && game.phase === 'trump' && game.leader === 0) {
+    // The remaining six are dealt to the human only after the trump choice.
+    zones.push({ id: 'reserve', cards: game.hands[0].slice(7), back: true, stack: true, nodes: () => [dealerNode()] });
+  }
+  if (game.mode === 'puzzle') {
+    // Use the ranges, not the move log: legacy saves have no log and passes add no card.
+    const cards = [];
+    for (const [i, color] of suits.entries()) {
+      const row = game.rows[color];
+      if (row) for (let value = row.high; value >= row.low; value--) cards.push(i * 13 + value - 2);
+    }
+    zones.push({ id: 'puzzle', cards, nodes: () => $('middle').querySelectorAll('[data-card]') });
+  } else {
+    zones.push({ id: 'table', cards: game.trick.map(play => play.card), nodes: () => $('middle').children });
+    // The engine scores a completed trick while its four cards are still on the table.
+    const collected = game.phase === 'review' ? game.tricks.slice(0, -1) : game.tricks;
+    collected.forEach(({ taker, cards }, index) => {
+      if (cards) zones.push({
+        id: 'trick-' + index, cards: cards.map(play => play.card), stack: true, back: true,
+        nodes: () => seat(taker).querySelectorAll('.gc-player-value')
+      });
+    });
+  }
+  return zones;
+}
 
-  const target = $('table').querySelector(puzzle ? '.puzzle-last-card' : `.gc-card-trick [data-place="${position}"]`);
-  if (!target) return;
-  const destination = target.getBoundingClientRect();
-  const dx = source.x + source.width / 2 - destination.x - destination.width / 2;
-  const dy = source.y + source.height / 2 - destination.y - destination.height / 2;
-  target.animate([
-    { translate: dx + 'px ' + dy + 'px', composite: 'add' },
-    { translate: '0 0', composite: 'add' }
-  ], { duration: Math.min(340, playPace().move * .75), easing: 'cubic-bezier(.22,.75,.25,1)' });
+function layCard(card, human = false) {
+  update(() => game.mode === 'puzzle' ? playPuzzle(game, card) : play(game, card), human);
 }
 
 function chooseTrump(color) {
-  humanMove(() => setTrump(game, color));
+  update(() => setTrump(game, color), true);
   $('hand').querySelector('button:enabled')?.focus({ preventScroll: true });
 }
 
 function restoreHistory(from, to) {
   if (!from.length) return;
+  const zones = cardZones();
+  const number = match.number;
   to.push(snapshot());
   const previous = from.pop();
   const wasDone = game.phase === 'done';
@@ -594,7 +615,10 @@ function restoreHistory(from, to) {
     applySavedScorecard();
   }
   saveGame();
-  render();
+  // Do not match the same identity across two different shuffles.
+  if (number === match.number) renderChange(zones, from === past ? 'undo' : 'redo');
+  else if (from === future) renderDeal();
+  else render();
   if (game.phase === 'play') {
     const current = document.activeElement;
     if (current !== $('undo') && current !== $('redo') || current.disabled) $('hand').querySelector('button:enabled')?.focus();
@@ -736,8 +760,15 @@ function renderHistoryTricks(tricks, key) {
   return list;
 }
 
-function update(move, previousPhase = game.phase) {
-  move();
+function update(move, human = false) {
+  const previousPhase = game.phase;
+  const before = cardZones();
+  const previous = human ? snapshot() : null;
+  if (!move()) return;
+  if (human) {
+    past.push(previous);
+    future.length = 0;
+  }
   const finishedDeal = previousPhase !== 'done' && game.phase === 'done';
   if (finishedDeal && historyPanel.active !== 'scorecard') {
     scorecardOpen = undefined;
@@ -745,7 +776,7 @@ function update(move, previousPhase = game.phase) {
   }
   if (game.tricks.length || game.trick.length || game.lastMove) started = true;
   saveGame();
-  render();
+  renderChange(before, previousPhase === 'review' ? 'collect' : 'move');
   if (historyPanel.active === 'trick-history') return;
   if (finishedDeal && historyPanel.active === 'scorecard') {
     $('scorecard-title').focus({ preventScroll: true });
@@ -769,7 +800,34 @@ function dealTitle(mode) {
 }
 
 function render() {
+  pendingMotion = null;
+  motion.cancel();
+  scheduleTurn(paint());
+}
+
+function renderDeal() {
+  renderChange([], 'deal');
+}
+
+function renderChange(before, mode) {
+  let next;
+  const finished = motion.transition(before, cardZones(mode === 'deal'), () => {
+    next = paint();
+  }, { mode, dealer: mode === 'deal' ? dealerNode : undefined });
+  pendingMotion = finished;
+  const start = performance.now();
+  finished.finally(() => {
+    if (pendingMotion !== finished) return;
+    pendingMotion = null;
+    // Keep the configured pace between successive plays, including the flight.
+    scheduleTurn(next, mode === 'move' ? performance.now() - start : 0);
+  });
+}
+
+function paint() {
   clearTimeout(timer);
+  let next;
+  const schedule = (move, delay) => { next = { move, delay }; };
   const puzzle = game.mode === 'puzzle';
   const contract = trainingContracts[game.mode];
   const choosingTrump = game.phase === 'trump' && game.leader === 0;
@@ -859,7 +917,7 @@ function render() {
       : t('Gra {player}', names[game.turn]));
     if (confirmPass) cue.textContent = t('Kliknij stół, aby spasować');
     else if (game.turn !== 0 || !legal.length) {
-      timer = setTimeout(() => {
+      schedule(() => {
         const card = game.turn === 0 ? null : activeDifficulty === 'hard' ? decideHardPuzzleCard(game)
           : computerPuzzleCard(game, activeDifficulty);
         layCard(card);
@@ -868,7 +926,7 @@ function render() {
   } else if (game.phase === 'trump') {
     $('status').textContent = t(choosingTrump ? 'Wybór atu' : 'Komputer wybiera atu.');
     if (!choosingTrump) {
-      timer = setTimeout(() => {
+      schedule(() => {
         const cards = game.hands[game.leader].slice(0, 7);
         const trump = activeDifficulty === 'hard' ? decideHardTrump(cards, game.leader) : computerTrump(cards);
         update(() => setTrump(game, trump));
@@ -894,7 +952,7 @@ function render() {
   } else {
     const number = game.tricks.length + 1;
     $('status').textContent = t('Lewa') + ' ' + number + ' / 13 · ' + (game.turn === 0 ? t('Twój ruch') : t('Gra {player}', names[game.turn]));
-    if (game.turn !== 0) timer = setTimeout(() => {
+    if (game.turn !== 0) schedule(() => {
       const view = computerView(game);
       const card = activeDifficulty === 'easy' ? computerCard(view, view.legal)
         : activeDifficulty === 'hard' ? decideHardCard(view)
@@ -906,7 +964,7 @@ function render() {
   if (!lastDeal || game.phase !== 'done') window.GameVictory?.(false);
   renderShell();
   if (showTrickHistory) renderTrickHistory(names);
-  const hand = game.phase === 'done' ? [] : choosingTrump ? game.hands[0].slice(0, 7) : game.hands[0];
+  const hand = visibleHand();
   if (choosingTrump) actions.append(createTrumpPicker({
     label: t('Wybierz atu'),
     language: $('language').value,
@@ -919,17 +977,22 @@ function render() {
   const holder = $('hand');
   holder.setAttribute('aria-label', t(choosingTrump ? 'Pierwsze siedem kart' : 'Twoje karty'));
   const lift = $('lift-playable').checked;
-  const cards = [...hand].sort((a, b) => a - b).map(id => ({
+  const cards = hand.map(id => ({
     ...cardData(id), disabled: !legal.includes(id), selected: lift && legal.includes(id) ? true : undefined
   }));
   GamesChestCardHand.render(holder, cards, {
     layout: handLayout, capacity: choosingTrump ? 7 : 13,
-    onChoose: choosingTrump ? undefined : id => layCard(id, holder.querySelector(`[data-card="${id}"]`))
+    onChoose: choosingTrump ? undefined : id => layCard(id, true)
   });
   renderMainScorecard(names, scores, totals);
-  if (introduction?.open || $('restart').open || $('puzzle-zoom').open) clearTimeout(timer);
   renderScoreHistory();
   renderMatchResult(names, totals, winners, matchFinished && !match.single, cyclePart, cycleFinished, seriesTotals, overallWinners);
+  return next;
+}
+
+function scheduleTurn(next, elapsed = 0) {
+  if (!next || introduction?.open || $('restart').open || $('puzzle-zoom').open || $('theme-gallery').open) return;
+  timer = setTimeout(next.move, Math.max(0, next.delay - elapsed));
 }
 
 function togglePlayerScoreHistory(player) {
@@ -1064,7 +1127,7 @@ function startNextCyclePart() {
   if (!next) return;
   loadSession({ ...gameRecord(), ...next, started: true, past: [], future: [], scorecardOpen: undefined });
   saveGame();
-  render();
+  renderDeal();
   const area = $('game-area');
   if (area.classList.contains('game-fullscreen')) area.scrollTop = 0;
   else area.scrollIntoView({ block: 'start' });
@@ -1258,7 +1321,7 @@ function startSelectedGame(config, automaticDealer) {
   loadSession(session);
   gameSaved = true;
   if (newGameDialog.open) newGameDialog.close('start');
-  render();
+  renderDeal();
   return true;
 }
 newGameDialog.addEventListener('close', () => {
@@ -1275,14 +1338,14 @@ const renderHelp = GamesChestHelpDialog.mount($('help'), {
 
 $('next-trick').onclick = () => {
   if (game.mode === 'puzzle' && game.phase === 'play' && game.turn === 0 && !$('auto-puzzle-pass').checked) {
-    humanMove(() => playPuzzle(game));
+    update(() => playPuzzle(game), true);
   } else if (game.phase === 'review') update(() => advance(game));
   else if (game.phase === 'done' && match.number < matchLength(match)) {
     ({ match, game } = nextMatchDeal(match, game));
     scorecardOpen = undefined;
     applySavedScorecard();
     saveGame();
-    render();
+    renderDeal();
   } else if (game.phase === 'done' && match.cycle) startNextCyclePart();
   if ((game.phase === 'play' && game.turn === 0) || (game.phase === 'trump' && game.leader === 0)) {
     $('hand').querySelector('button:enabled')?.focus({ preventScroll: true });
@@ -1295,6 +1358,7 @@ function applySavedScorecard() {
 }
 
 function setFullscreen(full) {
+  motion.cancel();
   const area = $('game-area');
   if (area.classList.toggle('game-fullscreen', full)) area.scrollTop = 0;
   renderShell();
@@ -1504,7 +1568,8 @@ $('contrast').onclick = () => { contrast = !contrast; saveOptions(); };
 migrateThemes();
 migrateAchievementRewards();
 saveGame();
-render();
+if (initialDeal) renderDeal();
+else render();
 introduction = GamesChestWelcome.mount({
   game: 'kierki',
   destination: settingsDialog.querySelector('.settings-body'),
