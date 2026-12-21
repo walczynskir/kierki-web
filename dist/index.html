@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-settings.css?v=0.73.0">
 <link rel="stylesheet" href="./progress-bar.css?v=1.27.0">
 
-<link rel="stylesheet" href="./style.css?v=1.33.0">
+<link rel="stylesheet" href="./style.css?v=1.36.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=0.58.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/level-slider.css?v=0.95.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-button.css?v=0.26.1">
@@ -64,11 +64,11 @@
 <link rel="stylesheet" href="vendor/games-chest-ui/playing-card.css?v=0.88.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/card-hand.css?v=0.88.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/card-trick.css?v=0.85.0">
-<link rel="stylesheet" href="vendor/games-chest-ui/card-table.css?v=0.103.0">
+<link rel="stylesheet" href="vendor/games-chest-ui/card-table.css?v=0.104.0">
 <script defer src="vendor/games-chest-ui/playing-card.js?v=0.85.0"></script>
 <script defer src="vendor/games-chest-ui/card-hand.js?v=0.85.0"></script>
 <script defer src="vendor/games-chest-ui/card-trick.js?v=0.85.0"></script>
-<script type="module" src="app.js?v=1.35.0"></script>
+<script type="module" src="app.js?v=1.36.0"></script>
 </head>
 <body class="gc-game-page" data-gc-page-scroll="main" data-gc-page-theme>
 <header data-gc-page-part="header" class="masthead gc-theme-header" data-gc-game-header>
@@ -93,7 +93,7 @@
       <button id="open-options" data-gc-action="settings" type="button" class="shared-settings-button" aria-label="Ustawienia" title="Ustawienia" aria-haspopup="dialog" aria-controls="options"><span id="toolbar-settings-label" data-gc-toolbar-label>Ustawienia</span></button>
     </div>
   </div>
-  <section data-gc-page-part="board" class="game gc-card-panel gc-theme-scene-shell" data-gc-game-panel aria-label="Rozgrywka">
+  <section data-gc-page-part="board" data-gc-split-hand class="game gc-card-panel gc-theme-scene-shell" data-gc-game-panel aria-label="Rozgrywka">
     <div class="game-context gc-card-panel__header">
       <div class="round"><h2 id="round"></h2><span id="trump"></span></div>
       <p id="dealer"></p>
@@ -254,6 +254,7 @@
             </select>
           </div>
         </div>
+        <div data-gc-settings-side></div>
         <div class="setting-item">
           <div class="setting-row">
             <label><input id="auto-scorecard" type="checkbox"><span class="setting-caption"><span data-t="Otwieraj punktację po rozdaniu">Otwieraj punktację po rozdaniu</span><small data-t="Działa od razu" class="setting-timing">Działa od razu</small></span></label>
@@ -384,7 +385,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.35.0</span>
+    <span id="footer-version" translate="no">v1.36.0</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>

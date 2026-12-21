@@ -439,34 +439,12 @@ dialog p { margin-block: 8px 12px; }
 @media (orientation: landscape) and (max-height: 520px) {
   .gc-game-page__main { --gc-history-joined-max-width: 450px; }
   .gc-game-page { --gc-page-fullscreen-inset: 2px; --gc-page-fullscreen-inline-inset: 3px; }
-  /* Reserve the second half of the screen for the table beside both bars. */
-  #game-area.game-fullscreen > .game-toolbar { margin-block-end: 0; }
-  #game-area.game-fullscreen > :is(.game, .game-toolbar) {
-    justify-self: start;
-    width: 50%;
-    max-width: none;
-    margin-inline: 0;
-  }
-  #game-area.game-fullscreen > .game {
-    grid-template-columns: 100% 100%;
-    grid-template-rows: auto minmax(0, 1fr);
-    gap: 0 3px;
-  }
-  .game-fullscreen .game #table {
-    grid-column: 2;
-    margin-block: -44px calc(1px - var(--gc-history-bar-size, 44px));
-  }
   .game-fullscreen .game .game-context {
-    grid-column: 1;
     padding: 1px 3px;
     min-height: 0;
     font-size: .87em;
   }
-  .game-fullscreen .game .gc-card-panel__controls { grid-column: 1; padding: 0 3px; }
+  .game-fullscreen .game .gc-card-panel__controls { padding: 0 3px; }
   .game-fullscreen #actions { font-size: .83em; }
-  .game-fullscreen #game-history {
-    --gc-history-max-width: calc(50% + var(--gc-page-gutter));
-    margin-inline: 0 auto;
-    font-size: .85rem;
-  }
+  .game-fullscreen #game-history { font-size: .85rem; }
 }

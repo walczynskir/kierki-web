@@ -113,6 +113,52 @@ function fitSettingsSelects(dialog, body) {
   return refresh;
 }
 
+const landscapeCopy = {
+  pl: ['Sterowanie w poziomie', 'Domyślnie', 'Po lewej', 'Po prawej'],
+  en: ['Landscape controls', 'Default', 'Left', 'Right'],
+  de: ['Bedienung im Querformat', 'Standard', 'Links', 'Rechts'],
+  es: ['Controles en horizontal', 'Por defecto', 'Izquierda', 'Derecha'],
+  fr: ['Commandes en paysage', 'Par défaut', 'À gauche', 'À droite'],
+  it: ['Comandi in orizzontale', 'Predefinito', 'A sinistra', 'A destra'],
+  uk: ['Керування в альбомній орієнтації', 'Типово', 'Ліворуч', 'Праворуч'],
+  ar: ['التحكم في الوضع الأفقي', 'تلقائي', 'اليسار', 'اليمين'],
+  hi: ['लैंडस्केप में नियंत्रण', 'डिफ़ॉल्ट', 'बाईं ओर', 'दाईं ओर'],
+  'zh-Hans': ['横屏操作区', '默认', '左侧', '右侧']
+};
+
+// A device preference. Do not let a saved deal or an imported profile move the controls.
+function mountLandscapeControls(host, onError) {
+  if (!host) return;
+  const doc = host.ownerDocument;
+  const key = 'games-chest-landscape-controls';
+  host.classList.add('setting-item');
+  host.innerHTML = `<div class="setting-row">
+    <label for="gc-landscape-side"><span class="setting-caption"><span data-gc-side-label></span><small class="setting-timing"></small></span></label>
+  </div>
+  <div class="setting-select"><select id="gc-landscape-side">
+    <option value="auto"></option><option value="left"></option><option value="right"></option>
+  </select></div>`;
+  const select = host.querySelector('select');
+  const apply = () => { doc.documentElement.dataset.gcLandscapeControls = select.value; };
+  try {
+    const saved = doc.defaultView.localStorage.getItem(key);
+    if (saved === 'left' || saved === 'right') select.value = saved;
+  } catch { /* Storage can be disabled. Keep the default for this session. */ }
+  apply();
+  select.addEventListener('change', () => {
+    apply();
+    try {
+      doc.defaultView.localStorage.setItem(key, select.value);
+    } catch { onError(); }
+  });
+  return (language, timing) => {
+    const [label, ...options] = landscapeCopy[language] ?? landscapeCopy.en;
+    host.querySelector('[data-gc-side-label]').textContent = label;
+    host.querySelector('.setting-timing').textContent = timing;
+    options.forEach((text, index) => { select.options[index].textContent = text; });
+  };
+}
+
 export function mountSettingsDialog(dialog, {
   opener, onOpen, restoreFocus = () => opener.focus({ preventScroll: true }),
   bindInfo = true, undoRedo, backupScope, sharedWindow = false
@@ -168,6 +214,9 @@ export function mountSettingsDialog(dialog, {
     };
   }
 
+  const renderSide = mountLandscapeControls(body.querySelector('[data-gc-settings-side]'), () => {
+    saveError.hidden = false;
+  });
   const refreshSelects = fitSettingsSelects(dialog, body);
   const header = dialog.querySelector('.settings-header');
   const heading = sharedWindow ? header.querySelector(':scope > h2') : dialog.querySelector('.settings-heading h2');
@@ -195,6 +244,7 @@ export function mountSettingsDialog(dialog, {
     backup,
     render(language) {
       const [title, close, undoLabel, timing, info, backupTitle, exportLabel, importLabel, error] = copy[language] ?? copy.en;
+      renderSide?.(language, timing);
       if (heading.textContent !== title) heading.textContent = title;
       closeButton.setAttribute('aria-label', close);
       opener.setAttribute('aria-label', title);
