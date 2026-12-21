@@ -1,3 +1,7 @@
+## 1.39.1
+
+- Wspólna obsługa objaśnień opcji pod ⓘ i zwijanie ich przy zamykaniu okna.
+
 ## 1.39.0
 
 - Widać rozdawanie i zagrywanie kart, zbieranie lewy do licznika zwycięzcy oraz cofanie i przywracanie ruchów. W Odgrywce po wyborze atu do ręki trafia pozostałe sześć kart. W Układance karty przesuwają się do swoich kolumn.
