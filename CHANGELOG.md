@@ -1,3 +1,12 @@
+## 1.36.0
+
+- W Ustawieniach możesz wybrać stronę ręki w poziomym pełnym ekranie. Belka akcji i Punktacja przenoszą się razem z kartami.
+- Punktacja i historia otwierają się w górę od dolnej belki również po obrocie telefonu.
+
+## 1.35.0
+
+- Przy większym stole możesz wyświetlać małe portrety graczy albo same podpisy i liczniki. Edycja graczy jest dostępna w Ustawieniach.
+
 ## 1.34.0
 
 - Na obsługiwanych urządzeniach gra uruchomiona z ikony korzysta z całego ekranu. Przycisk ⛶ przełącza między stroną gry a samą rozgrywką.
