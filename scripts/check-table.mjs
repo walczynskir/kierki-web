@@ -48,6 +48,8 @@ async function check(browser, origin, language, width, height) {
   const page = await browser.newPage({
     viewport: { width, height }, isMobile: true, hasTouch: true, serviceWorkers: 'block', reducedMotion: 'reduce'
   });
+  // Use the bundled catalog across the rapid navigations between deal fixtures.
+  await page.route('https://games-chest.com/**', route => route.abort());
   await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }));
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -388,7 +390,7 @@ async function check(browser, origin, language, width, height) {
     // Let ResizeObserver and requestAnimationFrame complete the toolbar layout on rotation.
     await page.clock.resume();
     const felt = page.locator('#felt');
-    const layout = page.locator('#hand-layout');
+    const layout = page.locator('#hand-layout input:checked');
     const settle = () => page.evaluate(() => new Promise(resolve =>
       requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(resolve)))));
     async function settings(change) {
@@ -437,6 +439,16 @@ async function check(browser, origin, language, width, height) {
     }
     await load(beforeTrump());
     assert.equal(await layout.inputValue(), 'fan');
+    const pace = page.locator('#play-pace');
+    await settings(async () => {
+      assert.equal(await page.locator('#options select').count(), 0);
+      assert.equal(await pace.inputValue(), '1');
+      await pace.press('End');
+      assert.equal(await pace.inputValue(), '3');
+      assert.equal(await pace.getAttribute('aria-valuetext'), translate('Szybkie', language));
+      await pace.press('Home');
+      assert.equal(await pace.getAttribute('aria-valuetext'), translate('Wolne', language));
+    });
     await page.evaluate(() => localStorage.setItem('games-chest-kierki-player-names-v1',
       JSON.stringify(['Aleksandra Maria', 'Konstantynopolski', 'Maksymilian Adam', 'عبد الرحمن محمد'])));
     await page.reload();
@@ -453,7 +465,7 @@ async function check(browser, origin, language, width, height) {
     assert.equal(await page.locator('#hand button:enabled').count(), 13);
     for (const mode of ['fan', 'rows']) {
       await settings(async () => {
-        await layout.selectOption(mode);
+        await page.locator('#hand-layout input[value="' + mode + '"]').check();
         assert.deepEqual(await rows(), mode === 'rows' ? [7, 6] : [13]);
         await page.locator('#lift-playable').check();
       });
@@ -512,6 +524,7 @@ async function check(browser, origin, language, width, height) {
       await page.locator('#export-preferences').tap();
       const copy = JSON.parse(await readFile(await (await transfer).path(), 'utf8'));
       assert.equal(copy.configuration.options['hand-layout'], 'rows');
+      assert.equal(copy.configuration.options['play-pace'], 'slow');
       assert.equal(copy.configuration.options['auto-scorecard'], true);
       assert.equal(Object.hasOwn(copy.configuration.options, 'show-scores'), false);
       assert.equal(copy.configuration.options['show-avatars'], false);
@@ -524,6 +537,7 @@ async function check(browser, origin, language, width, height) {
       previous.configuration.options['show-scores'] = true;
       const legacy = structuredClone(previous);
       delete legacy.configuration.options['hand-layout'];
+      legacy.configuration.options['play-pace'] = 'fast';
       for (const [data, mode] of [[old, 'rows'], [previous, 'rows'], [legacy, 'fan'], [copy, 'rows']]) {
         await page.locator('#preferences-file').setInputFiles({
           name: 'backup.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(data))
@@ -533,6 +547,7 @@ async function check(browser, origin, language, width, height) {
         assert.equal(await page.locator('#auto-scorecard').isChecked(), data === copy || data === old);
         assert.equal(await page.locator('#show-avatars').isChecked(), data !== copy);
         assert.equal(await layout.inputValue(), mode);
+        assert.equal(await pace.inputValue(), data === legacy ? '3' : '1');
         assert.equal(await page.locator('#hand').getAttribute('data-layout'), mode);
         assert.deepEqual((await saved()).game, dealt);
       }

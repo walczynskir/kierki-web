@@ -1,6 +1,6 @@
 import { bindGamePageFullscreen } from './vendor/games-chest-ui/game-page.js?v=0.99.0';
 import { playingCard, positions as seatPositions, renderTable } from './table.js?v=1.31.3';
-import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.104.0';
+import { mountSettingsDialog, mountSettingsRadio } from './vendor/games-chest-ui/shared-settings.js?v=0.105.0';
 import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.79.0';
 import { mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=0.104.0';
 import { createTrumpPicker } from './vendor/games-chest-ui/trump-picker.js?v=0.39.0';
@@ -13,7 +13,7 @@ import { decideHardCard, decideHardPuzzleCard, decideHardTrump } from './hard-de
 import { newMatch, nextTrainingDealer, nextSeat, legacyMatch, matchLength, matchScores, nextMatchDeal, cycleLength, cycleTotals, nextCycleMatch } from './match.js?v=training-dealer-1';
 import { computerPuzzleCard, playPuzzle, puzzleCards } from './puzzle.js?v=puzzle-history-1';
 
-import { direction, gameName, languages, rankLabel, translate } from './locale.js?v=1.32.0';
+import { direction, gameName, languages, rankLabel, translate } from './locale.js?v=1.37.0';
 
 const seatNames = ['Ty', 'Zachód', 'Północ', 'Wschód'];
 const suitNames = { '♣': 'Trefle', '♦': 'Kara', '♠': 'Piki', '♥': 'Kiery' };
@@ -63,7 +63,7 @@ const playPaces = {
   normal: { move: 700, pass: 1700 },
   slow: { move: 1200, pass: 2400 }
 };
-const playPace = () => playPaces[$('play-pace').value];
+const playPace = () => playPaces[pace];
 let activeDifficulty = 'medium';
 const gameKey = 'games-chest-kierki-game-v1';
 const playerNamesKey = 'games-chest-kierki-player-names-v1';
@@ -166,12 +166,46 @@ const settings = mountSettingsDialog(settingsDialog, {
   backupScope: language => translate('Zakres kopii Kierek', language)
 });
 const backupControls = settings.backup;
+const layoutRadio = mountSettingsRadio($('hand-layout'), {
+  id: 'hand-layout', values: ['fan', 'rows'],
+  onChange(value) {
+    handLayout = value;
+    saveOptions();
+  }
+});
+const paceSlider = GamesChestLevelSlider.mount($('pace-setting'), { id: 'play-pace' });
+paceSlider.input.addEventListener('input', () => {
+  pace = paceSlider.value;
+  saveOptions();
+});
+
+function renderHandSettings() {
+  const timing = t('Działa od razu');
+  layoutRadio.render({
+    label: t('Układ kart w ręce'), timing, labels: [t('Wachlarz'), t('Dwa rzędy')], value: handLayout
+  });
+  const caption = document.createElement('span');
+  caption.className = 'setting-caption';
+  const when = document.createElement('small');
+  when.className = 'setting-timing';
+  when.textContent = timing;
+  caption.append(t('Tempo gry'), when);
+  paceSlider.set({
+    label: caption, helpLabel: t('Informacje o ustawieniu'), help: t('Opis tempa gry'),
+    levels: [
+      { value: 'slow', label: t('Wolne') },
+      { value: 'normal', label: t('Normalne') },
+      { value: 'fast', label: t('Szybkie') }
+    ],
+    value: pace
+  });
+}
 
 const profile = read(profileKey);
 const options = profile?.preferences ?? read(optionsKey);
 for (const id of optionIds) optionInput(id).checked = options?.[id] === true;
 $('show-avatars').checked = options?.['show-avatars'] !== false;
-$('hand-layout').value = options?.['hand-layout'] === 'rows' ? 'rows' : 'fan';
+let handLayout = options?.['hand-layout'] === 'rows' ? 'rows' : 'fan';
 const trainingModes = [...document.querySelectorAll('input[name="single-variant"]')].map(input => input.value.slice(7));
 const dealerChoices = ['', '0', '1', '2', '3'];
 // The form is a draft. Only this committed configuration is saved or repeated.
@@ -182,7 +216,7 @@ let nextGame = {
   dealer: dealerChoices.includes(options?.['training-dealer']) ? options['training-dealer'] : ''
 };
 $('language').value = languages.includes(options?.language) ? options.language : 'pl';
-$('play-pace').value = Object.hasOwn(playPaces, options?.['play-pace']) ? options['play-pace'] : 'normal';
+let pace = Object.hasOwn(playPaces, options?.['play-pace']) ? options['play-pace'] : 'normal';
 contrast = options?.contrast === true;
 let theme = Object.hasOwn(themes, options?.theme) ? options.theme : 'sage';
 results = profile?.progress?.results ?? read(progressKey) ?? {};
@@ -251,9 +285,9 @@ function freshSession({ variant, difficulty, training, dealer }, automaticDealer
 
 function currentPreferences({ variant, difficulty, training, dealer } = nextGame) {
   const settings = Object.fromEntries(optionIds.map(id => [id, optionInput(id).checked]));
-  return { ...settings, 'hand-layout': $('hand-layout').value, contrast, theme, language: $('language').value,
+  return { ...settings, 'hand-layout': handLayout, contrast, theme, language: $('language').value,
     difficulty, 'include-puzzle': includesPuzzle(variant), 'match-format': selectedFormat(variant),
-    'training-contract': training, 'training-dealer': dealer, 'play-pace': $('play-pace').value };
+    'training-contract': training, 'training-dealer': dealer, 'play-pace': pace };
 }
 
 function isCompleted(record) {
@@ -436,7 +470,7 @@ function renderShell() {
   renderProgress();
   renderBackup();
   if (!available(theme)) theme = 'sage';
-  const state = JSON.stringify([root.lang, completed, earned, theme, contrast, $('large').checked, $('game-area').classList.contains('game-fullscreen')]);
+  const state = JSON.stringify([root.lang, handLayout, pace, completed, earned, theme, contrast, $('large').checked, $('game-area').classList.contains('game-fullscreen')]);
   if (shellState === state) return;
   shellState = state;
   const palette = paletteOf(theme);
@@ -470,6 +504,7 @@ function renderShell() {
     item.append(title, ' · ' + t(rule));
     return item;
   }));
+  renderHandSettings();
   const settingsTitle = settings.render(language);
   settingsButton.title = settingsTitle;
   $('toolbar-settings-label').textContent = settingsTitle;
@@ -910,7 +945,7 @@ function render() {
     ...cardData(id), disabled: !legal.includes(id), selected: lift && legal.includes(id) ? true : undefined
   }));
   GamesChestCardHand.render(holder, cards, {
-    layout: $('hand-layout').value, capacity: choosingTrump ? 7 : 13,
+    layout: handLayout, capacity: choosingTrump ? 7 : 13,
     onChoose: choosingTrump ? undefined : id => layCard(id, holder.querySelector(`[data-card="${id}"]`))
   });
   renderMainScorecard(names, scores, totals);
@@ -1380,7 +1415,7 @@ function parseBackup(text) {
       candidate.preferences['training-dealer'] ??= nextGame.dealer;
       candidate.preferences['include-puzzle'] ??= includesPuzzle(nextGame.variant);
       candidate.preferences['match-format'] ??= 'robbers';
-      candidate.preferences['play-pace'] ??= $('play-pace').value;
+      candidate.preferences['play-pace'] ??= pace;
       candidate.preferences['lift-playable'] ??= $('lift-playable').checked;
       candidate.preferences['show-trick-history'] ??= $('show-trick-history').checked;
       candidate.preferences['auto-puzzle-pass'] ??= false;
@@ -1481,8 +1516,8 @@ function restoreBackup() {
   const preferences = imported.preferences;
   for (const id of optionIds) optionInput(id).checked = preferences[id];
   $('language').value = preferences.language;
-  $('hand-layout').value = preferences['hand-layout'];
-  $('play-pace').value = preferences['play-pace'];
+  handLayout = preferences['hand-layout'];
+  pace = preferences['play-pace'];
   nextGame = { variant: formatOption(preferences), difficulty: preferences.difficulty,
     training: preferences['training-contract'], dealer: preferences['training-dealer'] };
   contrast = preferences.contrast;
@@ -1497,8 +1532,6 @@ for (const id of optionIds) {
   if (id !== 'show-history') optionInput(id).onchange = saveOptions;
 }
 $('language').onchange = saveOptions;
-$('play-pace').onchange = saveOptions;
-$('hand-layout').onchange = saveOptions;
 const updateThemeTrigger = GamesChestThemeGallery.mountTrigger($('theme'), { dialog: $('theme-gallery'), open: openGallery });
 $('contrast').onclick = () => { contrast = !contrast; saveOptions(); };
 migrateThemes();

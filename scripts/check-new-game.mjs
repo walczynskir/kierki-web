@@ -191,6 +191,8 @@ await runInBrowser(async (browser, origin) => {
   }
 
   const older = await exportCopy();
+  // Backups predating training options also predate the avatar visibility setting.
+  delete older.configuration.options['show-avatars'];
   delete older.configuration.options['training-contract'];
   delete older.configuration.options['training-dealer'];
   older.configuration.options.difficulty = 'easy';

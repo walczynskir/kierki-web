@@ -1,4 +1,4 @@
-import { extraLanguages, extraTranslations } from './locale-extra.js?v=1.32.0';
+import { extraLanguages, extraTranslations } from './locale-extra.js?v=1.37.0';
 
 export const languages = ['pl', 'en', ...extraLanguages];
 const gameNames = { en: 'Barbu-King', de: 'Barbu', es: 'Barbu', fr: 'Barbu', it: 'Barbu', uk: 'Кєркі', ar: 'باربو كينغ', hi: 'क्येर्की', 'zh-Hans': '凯尔基' };
@@ -16,7 +16,7 @@ const english = {
   'Otwieraj punktację po rozdaniu': 'Open scores after each deal',
   'Opis automatycznej punktacji': 'Opens the score panel after each deal, including practice. You can always open it from the bottom bar.',
   'Układ kart w ręce': 'Hand layout',
-  'Jeden wachlarz': 'Single fan',
+  'Wachlarz': 'Fan',
   'Dwa rzędy': 'Two rows',
   'Powiększ Układankę': 'Enlarge Eights',
   'Ukończone główne warianty': 'Main formats completed',

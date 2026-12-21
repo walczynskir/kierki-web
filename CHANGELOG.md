@@ -1,3 +1,8 @@
+## 1.37.0
+
+- W Ustawieniach wybierzesz od razu „Wachlarz” lub „Dwa rzędy”. Suwak tempa ma trzy pozycje i zachowuje dotychczasowe tempo.
+- Wybór „Po lewej” lub „Po prawej” zastępuje listę z opcją „Domyślnie”. Wybrana strona pozostaje bez zmian po przełączeniu języka.
+
 ## 1.36.0
 
 - W Ustawieniach możesz wybrać stronę ręki w poziomym pełnym ekranie. Belka akcji i Punktacja przenoszą się razem z kartami.

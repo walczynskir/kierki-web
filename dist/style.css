@@ -141,17 +141,6 @@ dialog p { margin-block: 8px 12px; }
   padding-inline: .55em 1.8em;
   text-overflow: ellipsis;
 }
-.puzzle-choice-row select { max-width: none; }
-@media (max-width: 390px) {
-  .puzzle-choice-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 44px;
-    gap: 0 8px;
-    padding-block-end: 8px;
-  }
-  .puzzle-choice-row select { grid-area: 2 / 1 / 3 / -1; }
-}
-
 .game-toolbar, .game-toolbar > .game-tools { display: flex; align-items: center; gap: 4px; }
 .game-toolbar { justify-content: space-between; }
 :where([data-gc-page-fullscreen]) .game-toolbar { margin-block-end: 8px; }

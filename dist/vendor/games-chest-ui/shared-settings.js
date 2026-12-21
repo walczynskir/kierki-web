@@ -113,49 +113,94 @@ function fitSettingsSelects(dialog, body) {
   return refresh;
 }
 
+// Keep the same native inputs across translations, imports and renders.
+export function mountSettingsRadio(host, { id, values, onChange }) {
+  if (values.length < 2 || new Set(values).size !== values.length) {
+    throw new RangeError('Expected distinct settings options');
+  }
+  const doc = host.ownerDocument;
+  host.classList.add('setting-item', 'gc-settings-radio');
+  host.innerHTML = `<div class="setting-caption"><span></span><small class="setting-timing"></small></div>
+    <div class="gc-settings-radio__options" role="radiogroup"></div>`;
+  const label = host.querySelector('.setting-caption > span');
+  const timing = host.querySelector('.setting-timing');
+  const group = host.querySelector('[role="radiogroup"]');
+  label.id = id + '-label';
+  timing.id = id + '-timing';
+  group.setAttribute('aria-labelledby', label.id);
+  group.setAttribute('aria-describedby', timing.id);
+  const items = values.map(value => {
+    const option = doc.createElement('label');
+    const input = doc.createElement('input');
+    const text = doc.createElement('span');
+    input.type = 'radio';
+    input.name = id;
+    input.value = value;
+    input.addEventListener('change', () => onChange(value));
+    option.append(input, text);
+    group.append(option);
+    return { input, text };
+  });
+  return {
+    render({ label: title, timing: when, labels, value }) {
+      if (!values.includes(value) || labels.length !== items.length) {
+        throw new RangeError('Expected a matching value and one label per option');
+      }
+      label.textContent = title;
+      timing.textContent = when;
+      items.forEach(({ input, text }, i) => {
+        input.checked = input.value === value;
+        text.textContent = labels[i];
+      });
+    }
+  };
+}
+
 const landscapeCopy = {
-  pl: ['Sterowanie w poziomie', 'Domyślnie', 'Po lewej', 'Po prawej'],
-  en: ['Landscape controls', 'Default', 'Left', 'Right'],
-  de: ['Bedienung im Querformat', 'Standard', 'Links', 'Rechts'],
-  es: ['Controles en horizontal', 'Por defecto', 'Izquierda', 'Derecha'],
-  fr: ['Commandes en paysage', 'Par défaut', 'À gauche', 'À droite'],
-  it: ['Comandi in orizzontale', 'Predefinito', 'A sinistra', 'A destra'],
-  uk: ['Керування в альбомній орієнтації', 'Типово', 'Ліворуч', 'Праворуч'],
-  ar: ['التحكم في الوضع الأفقي', 'تلقائي', 'اليسار', 'اليمين'],
-  hi: ['लैंडस्केप में नियंत्रण', 'डिफ़ॉल्ट', 'बाईं ओर', 'दाईं ओर'],
-  'zh-Hans': ['横屏操作区', '默认', '左侧', '右侧']
+  pl: ['Sterowanie w poziomie', 'Po lewej', 'Po prawej'],
+  en: ['Landscape controls', 'Left', 'Right'],
+  de: ['Bedienung im Querformat', 'Links', 'Rechts'],
+  es: ['Controles en horizontal', 'Izquierda', 'Derecha'],
+  fr: ['Commandes en paysage', 'À gauche', 'À droite'],
+  it: ['Comandi in orizzontale', 'A sinistra', 'A destra'],
+  uk: ['Керування в альбомній орієнтації', 'Ліворуч', 'Праворуч'],
+  ar: ['التحكم في الوضع الأفقي', 'اليسار', 'اليمين'],
+  hi: ['लैंडस्केप में नियंत्रण', 'बाईं ओर', 'दाईं ओर'],
+  'zh-Hans': ['横屏操作区', '左侧', '右侧']
 };
 
-// A device preference. Do not let a saved deal or an imported profile move the controls.
+// Preserve the previous layout for a device without a preference. Once chosen,
+// left/right mean physical sides, even if the document direction changes.
 function mountLandscapeControls(host, onError) {
   if (!host) return;
   const doc = host.ownerDocument;
   const key = 'games-chest-landscape-controls';
-  host.classList.add('setting-item');
-  host.innerHTML = `<div class="setting-row">
-    <label for="gc-landscape-side"><span class="setting-caption"><span data-gc-side-label></span><small class="setting-timing"></small></span></label>
-  </div>
-  <div class="setting-select"><select id="gc-landscape-side">
-    <option value="auto"></option><option value="left"></option><option value="right"></option>
-  </select></div>`;
-  const select = host.querySelector('select');
-  const apply = () => { doc.documentElement.dataset.gcLandscapeControls = select.value; };
+  const values = ['left', 'right'];
+  let side;
   try {
     const saved = doc.defaultView.localStorage.getItem(key);
-    if (saved === 'left' || saved === 'right') select.value = saved;
-  } catch { /* Storage can be disabled. Keep the default for this session. */ }
-  apply();
-  select.addEventListener('change', () => {
-    apply();
+    if (values.includes(saved)) side = saved;
+  } catch { /* Storage can be disabled. Keep the choice in memory. */ }
+
+  function choose(value) {
+    side = value;
+    doc.documentElement.dataset.gcLandscapeControls = side;
     try {
-      doc.defaultView.localStorage.setItem(key, select.value);
+      doc.defaultView.localStorage.setItem(key, side);
     } catch { onError(); }
+  }
+  const controls = mountSettingsRadio(host, { id: 'gc-landscape-side', values, onChange: choose });
+  // A tap on the already selected side also makes the initial choice explicit.
+  host.addEventListener('click', event => {
+    if (!side && event.target.matches('input[type="radio"]') &&
+        event.target.value === doc.documentElement.dataset.gcLandscapeControls) choose(event.target.value);
   });
   return (language, timing) => {
-    const [label, ...options] = landscapeCopy[language] ?? landscapeCopy.en;
-    host.querySelector('[data-gc-side-label]').textContent = label;
-    host.querySelector('.setting-timing').textContent = timing;
-    options.forEach((text, index) => { select.options[index].textContent = text; });
+    const [label, ...labels] = landscapeCopy[language] ?? landscapeCopy.en;
+    const start = host.dataset.gcSettingsSide === 'start';
+    const value = side ?? (start !== (language === 'ar') ? 'left' : 'right');
+    doc.documentElement.dataset.gcLandscapeControls = value;
+    controls.render({ label, labels, timing, value });
   };
 }
 
