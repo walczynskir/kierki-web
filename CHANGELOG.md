@@ -1,3 +1,8 @@
+## 1.38.0
+
+- Imiona i awatary można zawsze zmienić w Ustawieniach, także po ukryciu portretów i wczytaniu starszej kopii z blokadą edycji. Usunęliśmy blokadę z Ustawień i z edytora.
+- W Punktacji wybór gracza rozwija punkty za rozdania i wyróżnia jego kolumnę. Edycję graczy znajdziesz w Ustawieniach.
+
 ## 1.37.0
 
 - W Ustawieniach wybierzesz od razu „Wachlarz” lub „Dwa rzędy”. Suwak tempa ma trzy pozycje i zachowuje dotychczasowe tempo.

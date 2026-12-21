@@ -1,6 +1,6 @@
 # Kierki
 
-- Od UI 0.103.0 używaj na kwadratowym stole `data-gc-seat-style="mini"` lub `"names"` i `avatarEditor.thumbnail(player)`. Opcję `show-avatars` domyślnie włączaj również dla starszych zapisów. Edycję obsługuj przez `avatarEditor.renderSettings` oraz ołówki w Punktacji. Zachowuj blokadę i powrót fokusu. Sprawdzaj oba warianty w Układance z A+ i RTL.
+- Od UI 0.103.0 używaj na kwadratowym stole `data-gc-seat-style="mini"` lub `"names"` i `avatarEditor.thumbnail(player)`. Opcję `show-avatars` domyślnie włączaj również dla starszych zapisów. Zachowuj powrót fokusu do przycisku gracza w Ustawieniach. Sprawdzaj oba warianty w Układance z A+ i RTL.
 
 - Od UI 0.85.0 profil `kierki-web` obsługuje kwadratowy stół. Ustaw `data-gc-card-shape="square"` na `.gc-card-table`, a w `.gc-card-table__seats` umieść sukno i miejsca z `createCardTableSeat` jako rodzeństwo. Zachowuj miejsca fizyczne także w RTL (4 graczy S/W/N/E, 3 S/W/E, 2 S/N). Przykład w `@games-chest/ui/examples/square-table/`. W Odgrywce umieść `trump-picker` nad ręką w wierszu akcji. Przy przełączeniu wachlarza na dwa rzędy sprawdź, czy sukno i portrety zachowują rozmiar i położenie.
 - W Układance oba końce każdej kolumny pozostają w całości widoczne, także przy skrajnej ósemce. Przed wydaniem sprawdzaj to w obu silnikach przez `npm run test:table -- chromium` i `npm run test:table -- webkit`.
@@ -8,7 +8,7 @@
 Obowiązują [wspólne zasady Games Chest](../projekt/AGENTS.md).
 
 - Za źródło zasad wariantu przyjmuj kod użytkownika w repozytorium Kierki. Rozbieżności z opisami zewnętrznymi dokumentuj i nie zmieniaj reguł bez uzgodnienia.
-- Edytor awatara z modułu `players` używa wspólnej bazy `dialog-window`. Sprawdzaj zapis, anulowanie, powrót fokusu oraz blokadę edycji.
+- Edytor awatara z modułu `players` używa wspólnej bazy `dialog-window`. Sprawdzaj zapis, anulowanie, powrót fokusu oraz edycję po ukryciu portretów.
 
 - Zachowaj rozdział silnika, decyzji graczy komputerowych i interfejsu. Gracz komputerowy korzysta wyłącznie z własnej ręki i informacji publicznych.
 - Dla każdego kontraktu zaimplementuj dwa poziomy komputera. Łatwy korzysta z prostych heurystyk wersji webowej. Średni korzysta z adaptacji odpowiedniej klasy Decider z oryginalnego silnika użytkownika.
@@ -73,7 +73,6 @@ Obowiązują [wspólne zasady Games Chest](../projekt/AGENTS.md).
 
 - Etykiety aktywnych pól w Ustawieniach, ich wartości i tekst terminu zastosowania opcji korzystają z głównego koloru tekstu aktywnego motywu. Termin wyróżnia mniejsza czcionka. Arkusz `shared-settings.css` pochodzi z modułu `settings` w `@games-chest/ui`.
 
-- Moduł `players` dostarcza portrety i edytor. Ustawienia i edytor udostępniają blokadę edycji awatarów i imion. Po włączeniu ukrywaj ołówki we wszystkich widokach i zachowuj portrety bez akcji. Edycję można przywrócić w Ustawieniach.
 
 - Przy wyborze wariantu w „Nowej grze” włącz `data-gc-dialog-fixed-height`. Lista każdej zakładki przewija się osobno. Położenie zakładek i stopki, wraz z widocznym ostrzeżeniem, jest wspólne także na niskim ekranie poziomym. Krótkie potwierdzenie rozpoczęcia partii zachowuje wysokość dopasowaną do treści.
 
@@ -119,3 +118,5 @@ Obowiązują [wspólne zasady Games Chest](../projekt/AGENTS.md).
 
 - Od Games Chest UI 0.105.0 w Ustawieniach dla dwóch lub trzech odrębnych wariantów stosuj `mountSettingsRadio` z modułu `settings`. Dla uporządkowanej skali, np. tempa, użyj `level-slider`. Zapisuj identyfikator wartości po zdarzeniu `input`. Sprawdź odtworzenie ustawień po imporcie starszej kopii.
 - Pole „Sterowanie w poziomie” montuj przez `<div data-gc-settings-side></div>` w Ustawieniach. Po lewej i po prawej oznaczają fizyczną stronę obsługi także w RTL. Bez zapisu lub przy dawnym `auto` zaznacz faktyczną stronę. Użyj `data-gc-settings-side="start"` dla ręki w Kierkach, a pustego atrybutu dla stosów w pasjansach. Po ręcznym wyborze zachowaj fizyczną stronę także po zmianie języka. Ustawienie pozostaje na urządzeniu w obrębie gry. Sprawdź zmianę stron i obrót z A+ przez `npm run check:ui`. Na `.gc-card-panel` zachowaj `data-gc-split-hand`. W niskim pełnym ekranie ręka i obie belki zmieniają stronę razem. Punktacja i historia otwierają się w górę.
+
+- Od UI 0.108.0 w Kierkach, 3–5–8, Tysiącu i Panu edycja graczy jest dostępna wyłącznie w Ustawieniach. Przed `mountSettingsDialog` użyj `mountSeatSettings` z kontenerem `[data-gc-settings-seats]` i funkcją `onVisible`. Przekaż `saveName(player, name)` do `createAvatarEditor`. Pomiń `editing` i `onLocked`. Wywołuj `seatSettings.render({ language, showAvatars }, playerIds)`. Na stole używaj `editor.thumbnail(player)`. Ukrycie portretów 24 px zachowuje zdjęcia i dostęp do edycji. Zapisuj widoczność portretów w profilu i kopii. Przy imporcie starszej kopii pomijaj dawną blokadę po sprawdzeniu jej typu i zachowuj bieżącą widoczność, gdy w kopii brakuje tej opcji. Sprawdź zapis, anulowanie, powrót fokusu i edycję po imporcie z dawną blokadą.

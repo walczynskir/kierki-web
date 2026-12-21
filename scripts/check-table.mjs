@@ -507,9 +507,7 @@ async function check(browser, origin, language, width, height) {
       await settle();
       assert.equal(await west.locator('.gc-player-name > :first-child').textContent(), 'Jan');
       assert.ok(await editors.nth(1).evaluate(b => b === document.activeElement));
-      await page.locator('#lock-avatar-editing').check();
-      assert.equal(await editors.count(), 0);
-      await page.locator('#lock-avatar-editing').uncheck();
+      assert.equal(await page.locator('#lock-avatar-editing, #avatar-editing-lock, [id^="score-edit-player-"]').count(), 0);
       assert.equal(await editors.count(), 4);
     });
     await checkSurface();
@@ -528,7 +526,10 @@ async function check(browser, origin, language, width, height) {
       assert.equal(copy.configuration.options['auto-scorecard'], true);
       assert.equal(Object.hasOwn(copy.configuration.options, 'show-scores'), false);
       assert.equal(copy.configuration.options['show-avatars'], false);
-      const old = structuredClone(copy);
+      assert.ok(!Object.hasOwn(copy.configuration.options, 'lock-avatar-editing'));
+      const locked = structuredClone(copy);
+      locked.configuration.options['lock-avatar-editing'] = true;
+      const old = structuredClone(locked);
       delete old.configuration.options['show-avatars'];
       const previous = structuredClone(old);
       delete previous.configuration.options['training-contract'];
@@ -538,14 +539,15 @@ async function check(browser, origin, language, width, height) {
       const legacy = structuredClone(previous);
       delete legacy.configuration.options['hand-layout'];
       legacy.configuration.options['play-pace'] = 'fast';
-      for (const [data, mode] of [[old, 'rows'], [previous, 'rows'], [legacy, 'fan'], [copy, 'rows']]) {
+      for (const [data, mode] of [[locked, 'rows'], [old, 'rows'], [previous, 'rows'], [legacy, 'fan'], [copy, 'rows']]) {
         await page.locator('#preferences-file').setInputFiles({
           name: 'backup.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(data))
         });
         await page.locator('#restore-progress').tap();
         await settle();
-        assert.equal(await page.locator('#auto-scorecard').isChecked(), data === copy || data === old);
-        assert.equal(await page.locator('#show-avatars').isChecked(), data !== copy);
+        assert.equal(await page.locator('#auto-scorecard').isChecked(), data === copy || data === locked || data === old);
+        assert.equal(await page.locator('#show-avatars').isChecked(), false);
+        assert.equal(await page.locator('#seat-editors button').count(), 4);
         assert.equal(await layout.inputValue(), mode);
         assert.equal(await pace.inputValue(), data === legacy ? '3' : '1');
         assert.equal(await page.locator('#hand').getAttribute('data-layout'), mode);

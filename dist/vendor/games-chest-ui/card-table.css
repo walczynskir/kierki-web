@@ -439,6 +439,24 @@
   }
 }
 
+/* The hand and its toolbar move together. Grid tracks follow the language,
+   while a saved left/right preference always names a physical side. */
+@media (orientation: landscape) and (max-height: 520px) {
+  :root:is([data-gc-landscape-controls="left"]:dir(ltr), [data-gc-landscape-controls="right"]:dir(rtl))
+    [data-gc-page-fullscreen]:where(:not([data-gc-page-orientation="portrait"])) .gc-card-panel[data-gc-split-toolbar] {
+    grid-template-columns: var(--gc-controls-width, minmax(0, 1fr)) minmax(0, 1fr);
+    & > .gc-card-table { grid-column: 2; }
+    & > :is(.gc-card-panel__header, .gc-card-panel__controls) { grid-column: 1; }
+  }
+}
+@media (orientation: landscape) and (min-width: 540px) and (max-height: 420px) {
+  :root:is([data-gc-landscape-controls="left"]:dir(ltr), [data-gc-landscape-controls="right"]:dir(rtl))
+    [data-gc-page-fullscreen]:where(:not([data-gc-page-orientation="portrait"]))
+    [data-gc-page-part="toolbar"]:has(+ .gc-card-panel[data-gc-split-toolbar]) {
+    justify-self: start;
+  }
+}
+
 /* A three-digit meld must clear the edit affordance on the side seats. */
 @container gc-trick (width < 160px) {
   [data-gc-card-shape="square"] .gc-card-trick[data-seats="3"] [data-note]::before {
@@ -504,6 +522,13 @@
     --gc-distance: calc(var(--gc-edge) / 2 + clamp(var(--gc-end-space) / 2, (100cqh - var(--gc-edge)) / 4, 36px));
     --gc-offset: min((var(--gc-edge) + var(--gc-side)) / 2, (100cqw - var(--gc-side)) / 2 - 3px);
   }
+  /* Some games group players in display:contents wrappers. Use the same
+     offsets as direct children instead of reverting to full portrait seats. */
+  & > .gc-card-table__players > [data-gc-card-seat] {
+    --gc-offset: inherit;
+    --gc-distance: inherit;
+  }
+  & .gc-player-seat__badge { position: static; flex: none; }
   & [data-gc-card-seat] {
     display: flex;
     justify-content: center;
@@ -587,6 +612,16 @@
     & .gc-player-seat__status { max-inline-size: calc(100% + 4px); }
     & .gc-card-table__rack { align-self: center; order: 1; }
     & .gc-player-seat__status { order: 2; }
+  }
+}
+
+/* On very low split screens the empty north seat can be used by the felt.
+   Keep the south label inside the table, with clearance on both edges. */
+@container gc-places (height < 218px) {
+  [data-gc-split-toolbar] [data-gc-seat-style] .gc-card-table__seats:not(:has([data-gc-card-seat="north"])) > * {
+    --gc-edge: min(100cqw - 2 * var(--gc-gutter), 100cqh - var(--gc-end-space) - 8px);
+    --gc-origin: calc((6px - var(--gc-end-space)) / 2);
+    --gc-distance: calc((var(--gc-edge) + var(--gc-end-space)) / 2);
   }
 }
 

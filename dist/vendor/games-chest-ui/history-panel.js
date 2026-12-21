@@ -120,7 +120,16 @@ export function mountHistoryPanel(root, { layout, onCommit } = {}) {
       root.style.setProperty('--gc-history-available', Math.max(100, Math.floor(bar.top - 6)) + 'px');
     }
   }
-  const sizes = new view.ResizeObserver(measure);
+  // Rotation can resize both the toolbar and the history bar. Writing the
+  // reserved space during delivery can resize an already observed sibling.
+  let measureFrame;
+  const sizes = new view.ResizeObserver(() => {
+    if (measureFrame !== undefined) return;
+    measureFrame = view.requestAnimationFrame(() => {
+      measureFrame = undefined;
+      measure();
+    });
+  });
   sizes.observe(triggers, { box: 'border-box' });
   sizes.observe(root, { box: 'border-box' });
   if (toolbar) sizes.observe(toolbar, { box: 'border-box' });

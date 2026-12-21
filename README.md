@@ -50,7 +50,7 @@ Ten sam pakiet dostarcza `game-toolbar` i `new-game-button`. Belka dopasowuje et
 
 Wprowadzenie zachowuje treść Kierek i korzysta ze wspólnego wyglądu okna oraz przycisku × z modułu `welcome`. Można je ponownie otworzyć w Ustawieniach.
 
-Główna punktacja i „Punkty za rozdania” korzystają z modułu `scorecard` biblioteki UI. Gdy brakuje miejsca, nagłówki mają krótsze nazwy. Po poszerzeniu okna wracają pełne nazwy. Kliknięcie nazwy gracza lub jego wiersza rozwija punkty za rozdania i wyróżnia jego kolumnę. Osobny ołówek otwiera edytor, gdy edycja awatarów jest włączona.
+Główna punktacja i „Punkty za rozdania” korzystają z modułu `scorecard` biblioteki UI. Gdy brakuje miejsca, nagłówki mają krótsze nazwy. Po poszerzeniu okna wracają pełne nazwy. Kliknięcie nazwy gracza lub jego wiersza rozwija punkty za rozdania i wyróżnia jego kolumnę.
 
 ## Punktacja i historia
 
@@ -79,11 +79,11 @@ Test stołu używa dotyku i A+ przy 393 × 852 px po polsku i 320 × 640 px po a
 
 Powtarzalne rozdania w [table-scenarios.mjs](scripts/table-scenarios.mjs) korzystają z normalnego silnika gry. Przykładowe zapisy w [test/fixtures](test/fixtures) powstały z silników wersji 0.1.0 (pełna partia bez pola `format`) i 1.10.8 (trening Układanki bez `moves` i `lastMoves`). Zachowaj te dane przy zmianie formatu zapisu. Testy korzystają z osobnej pamięci przeglądarki i zatrzymują zegar między ruchami komputera.
 
-Test stołu zawsze sprawdza widoczność obu końców kolumny, także gdy jednym jest ósemka. Dotychczasowy parametr `--full-eights` można pominąć. Próba w pełnym ekranie obejmuje obrót do 568 × 300 px i z powrotem, długie imiona, kontrast, edycję i blokadę awatarów, klawiaturę, dostęp do kart oraz przywrócenie bieżących i starszych kopii ustawień.
+Test stołu zawsze sprawdza widoczność obu końców kolumny, także gdy jednym jest ósemka. Dotychczasowy parametr `--full-eights` można pominąć. Próba w pełnym ekranie obejmuje obrót do 568 × 300 px i z powrotem, długie imiona, kontrast, edycję przy ukrytych awatarach, klawiaturę, dostęp do kart oraz przywrócenie bieżących i starszych kopii ustawień.
 
 ## Kwadratowy stół
 
-Od wersji 1.35.0 przy większym stole widać małe portrety. W Ustawieniach wyłącz „Pokazuj awatary przy stole”, aby zostawić imiona i liczniki. Wybór działa od razu i zapisuje się w kopii konfiguracji. Zdjęcia zostają na urządzeniu. Gracza możesz edytować w Ustawieniach i w Punktacji, jeśli edycja jest odblokowana.
+Od wersji 1.35.0 przy większym stole widać małe portrety. W Ustawieniach wyłącz „Pokazuj awatary przy stole”, aby zostawić imiona i liczniki. Wybór działa od razu i zapisuje się w kopii konfiguracji. Zdjęcia zostają na urządzeniu. Aby zmienić imię lub zdjęcie, wybierz gracza w Ustawieniach. Edycja działa również po ukryciu portretów.
 
 Wszystkie rozdania używają tego samego stołu. W Odgrywce wybierasz atu nad pierwszymi siedmioma kartami. W Układance na obu końcach kolumny widać rangę i symbol koloru. Dotknij sukna, aby powiększyć kolumny. Gdy stół służy do pasowania lub przejścia dalej, użyj przycisku „Powiększ Układankę”.
 

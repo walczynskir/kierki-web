@@ -71,6 +71,8 @@ dialog.shared-settings:not(.gc-dialog-window)[open] { display: flex; }
 .shared-settings :is(legend, h3) { padding: 0; margin: 0 0 6px; color: var(--ink); font-size: 1em; font-weight: 700; }
 .shared-settings .setting-item + .setting-item { border-block-start: 1px solid var(--line); }
 .shared-settings .gc-settings-radio { padding-block: 9px 12px; }
+.shared-settings [data-gc-settings-hand] > .setting-row { min-block-size: 44px; justify-content: space-between; }
+.shared-settings [data-gc-settings-hand] > .setting-description { margin-block: 8px 0; }
 .shared-settings .gc-settings-radio__options {
   display: grid;
   grid-auto-columns: minmax(0, 1fr);
