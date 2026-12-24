@@ -1,3 +1,7 @@
+## 1.40.1
+
+- Uzupełniono tłumaczenia wygranych w galerii motywów i starszych wyników bez zapisanej punktacji w Moich postępach.
+
 ## 1.40.0
 
 - Belka gry w pełnym ekranie domyślnie chowa się w poziomie. Przycisk ☰ udostępnia akcje gry. Widoczność belki można zmienić w Ustawieniach.

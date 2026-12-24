@@ -2,6 +2,17 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { earnedThemes, previousThemeRewards, rewardProgress } from '../dist/theme-rewards.js';
 
+import { languages, translate } from '../dist/locale.js';
+
+test('reward and legacy score labels are translated in all supported languages', () => {
+  for (const key of ['Wygrane', 'Ukończone partie', 'Ukończone główne warianty', 'W tym bez zapisanej punktacji']) {
+    for (const language of languages.filter(code => code !== 'pl' && code !== 'en')) {
+      assert.notEqual(translate(key, language), translate(key, 'en'), language + ' ' + key);
+      assert.notEqual(translate(key, language), key, language + ' ' + key);
+    }
+  }
+});
+
 const result = (variant, outcome = 'completed-loss', extra) => ({ variant, outcome, difficulty: 'hard', points: 0, ...extra });
 
 test('completing one or three games and winning have separate rewards', () => {

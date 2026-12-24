@@ -10,6 +10,7 @@ Dwa rzędy|Zwei Reihen|Dos filas|Deux rangées|Due file|Два ряди|صفّا
 Powiększ Układankę|Achter vergrößern|Ampliar Ochos|Agrandir les Huit|Ingrandisci gli Otto|Збільшити Вісімки|تكبير الثمانيات|आठों का खेल बड़ा करें|放大接龙
 Pomoc Kierek przenoszenie|Wähle in den Einstellungen „Sicherung exportieren“ und speichere die Datei. Wähle auf dem anderen Gerät „Sicherung importieren“ und öffne diese Datei.|En Configuración, elige «Exportar copia» y guarda el archivo. En el otro dispositivo, elige «Importar copia» y selecciona ese archivo.|Dans les paramètres, choisissez « Exporter une copie » et enregistrez le fichier. Sur l’autre appareil, choisissez « Importer une copie » et sélectionnez ce fichier.|Nelle impostazioni, scegli «Esporta copia» e salva il file. Sull’altro dispositivo, scegli «Importa copia» e seleziona quel file.|У налаштуваннях виберіть «Експортувати копію» та збережіть файл. На іншому пристрої виберіть «Імпортувати копію» й укажіть цей файл.|في الإعدادات، اختر «تصدير نسخة احتياطية» واحفظ الملف. على الجهاز الآخر، اختر «استيراد نسخة احتياطية» وحدد الملف.|सेटिंग में “बैकअप निर्यात करें” चुनें और फ़ाइल सहेजें। दूसरे डिवाइस पर “बैकअप आयात करें” चुनें और वही फ़ाइल खोलें।|在设置中选择“导出备份”并保存文件。在另一台设备上选择“导入备份”并选取该文件。
 Ukończone główne warianty|Abgeschlossene Hauptvarianten|Modalidades principales completadas|Variantes principales terminées|Varianti principali completate|Завершені основні варіанти|الأنماط الرئيسية المكتملة|पूरे किए गए मुख्य प्रारूप|已完成的主要玩法
+W tym bez zapisanej punktacji|Davon ohne gespeicherten Punktestand|De ellas, sin puntuación guardada|Dont parties sans score enregistré|Di cui senza punteggio salvato|З них без збереженого рахунку|منها مباريات بلا نتيجة محفوظة|इनमें से बिना सहेजे गए स्कोर वाले खेल|其中未保存分数的对局
 Ukończone cykle|Abgeschlossene Serien|Series completadas|Séries terminées|Serie completate|Завершені цикли|السلاسل المكتملة|पूरी हुई शृंखलाएँ|已完成系列赛
 Ukończ wszystkie warianty|Schließe alle Varianten ab|Completa todas las variantes|Terminez toutes les variantes|Completa tutte le varianti|Завершіть усі варіанти|أكمل جميع الأنماط|सभी प्रकार पूरे करें|完成所有玩法
 Kliknij stół, aby spasować|Tippe zum Passen auf den Tisch|Toca la mesa para pasar|Touchez la table pour passer|Tocca il tavolo per passare|Торкніться столу, щоб пасувати|اضغط على الطاولة لتمرير الدور|पास करने के लिए मेज़ पर टैप करें|点击牌桌跳过
@@ -176,6 +177,7 @@ Remis|Unentschieden|Empate|Égalité|Parità|Нічия|تعادل|बराब�
 Lewa|Stich|Baza|Pli|Presa|Взятка|لمّة|चाल|墩
 pkt|Pkt.|pts|pts|pt|оч.|نقطة|अंक|分
 Zagraj ponownie|Erneut spielen|Volver a jugar|Rejouer|Gioca ancora|Зіграти ще раз|العب مجددًا|फिर खेलें|再玩一局
+Wygrane|Siege|Victorias|Victoires|Vittorie|Перемоги|الانتصارات|जीतें|获胜局数
 Ukończone partie|Abgeschlossene Partien|Partidas completadas|Parties terminées|Partite completate|Завершені партії|المباريات المكتملة|पूरे हुए खेल|已完成的对局
 Liczba wziętych lew|Gewonnene Stiche|Bazas ganadas|Plis remportés|Prese vinte|Узяті взятки|اللمّات المربوحة|जीती हुई चालें|赢得的墩数
 Karty w ręce|Handkarten|Cartas en mano|Cartes en main|Carte in mano|Карти в руці|البطاقات في اليد|हाथ में पत्ते|手牌
