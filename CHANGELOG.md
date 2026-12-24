@@ -1,3 +1,7 @@
+## 1.40.2
+
+- Ujednolicono zwroty do gracza w zasadach rozgrywki i we wprowadzeniu. Ujednolicono nazwy gier w menu „Inne gry” także przy pierwszym otwarciu offline.
+
 ## 1.40.1
 
 - Uzupełniono tłumaczenia wygranych w galerii motywów i starszych wyników bez zapisanej punktacji w Moich postępach.
