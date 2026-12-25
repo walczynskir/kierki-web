@@ -1,3 +1,7 @@
+## 1.40.7
+
+- Dodano do `check:ui` test wolnej i przerwanej aktualizacji, ponowienia oraz odtworzenia zapisu offline.
+
 ## 1.40.6
 
 - Przycisk aktualizacji pokazuje postęp. Po wolnym pobieraniu gra sama otwiera nową wersję. W razie błędu możesz ponowić próbę.
