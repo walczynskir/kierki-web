@@ -1,10 +1,10 @@
-import { bindGamePageFullscreen } from './vendor/games-chest-ui/game-page.js?v=1.22.0-f903801fd7fa';
-import { playingCard, positions as seatPositions, renderTable } from './table.js?v=1.39.3';
-import { mountSeatSettings, mountSettingsDialog, mountSettingsRadio } from './vendor/games-chest-ui/shared-settings.js?v=1.22.0-f903801fd7fa';
-import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.22.0-f903801fd7fa';
-import { mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=1.22.0-f903801fd7fa';
-import { createTrumpPicker } from './vendor/games-chest-ui/trump-picker.js?v=1.22.0-f903801fd7fa';
-import { avatarEditingText, createAvatarEditor } from './vendor/games-chest-ui/shared-player-editor.js?v=1.22.0-f903801fd7fa';
+import { bindGamePageFullscreen } from './vendor/games-chest-ui/game-page.js?v=1.23.0-ba5bb0c3d61c';
+import { playingCard, positions as seatPositions, renderTable } from './table.js?v=1.41.0';
+import { mountSeatSettings, mountSettingsDialog, mountSettingsRadio } from './vendor/games-chest-ui/shared-settings.js?v=1.23.0-ba5bb0c3d61c';
+import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.23.0-ba5bb0c3d61c';
+import { createTrickHistoryCards, mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=1.23.0-ba5bb0c3d61c';
+import { createTrumpPicker } from './vendor/games-chest-ui/trump-picker.js?v=1.23.0-ba5bb0c3d61c';
+import { avatarEditingText, createAvatarEditor } from './vendor/games-chest-ui/shared-player-editor.js?v=1.23.0-ba5bb0c3d61c';
 import { pointsRecord, completionOutcome, validPointsRecord, summarizePoints, completedMatchWeight, cyclePartRecords } from './points-statistics.js?v=variant-rewards-1';
 import { earnedThemes, previousThemeRewards, rewardProgress, themeRewards } from './theme-rewards.js?v=1.20.0';
 import { suits, suit, rank, setTrump, legalCards, play, advance, computerTrump, computerView, computerCard, dealFinished } from './engine.js?v=training-contracts-2';
@@ -725,18 +725,10 @@ function renderHistoryTricks(tricks, key) {
     row.dataset.gcHistoryAnchor = `${key}/trick/${number}`;
     const summary = document.createElement('p');
     summary.textContent = t('Lewa') + ' ' + number + ' · ' + t('Lewę bierze {player}', playerName(trick.taker));
-    const cards = document.createElement('ul');
-    cards.className = 'history-trick-cards';
-    for (const { player, card } of trick.cards) {
-      const item = document.createElement('li');
-      const name = document.createElement('span');
-      name.textContent = playerName(player);
-      const played = GamesChestPlayingCard.face(cardData(card));
-      item.classList.toggle('took-trick', player === trick.taker);
-      item.append(name, played);
-      cards.append(item);
-    }
-    row.append(summary, cards);
+    const plays = trick.cards.map(({ player, card }) => ({
+      player, name: playerName(player), card: cardData(card)
+    }));
+    row.append(summary, createTrickHistoryCards(plays, trick.taker));
     list.append(row);
   }
   return list;

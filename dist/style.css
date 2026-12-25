@@ -216,6 +216,11 @@ dialog p { margin-block: 8px 12px; }
   place-items: center;
 }
 #trick-history-list > details {
+  margin-block-start: 6px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
   border-block-start: 1px solid var(--line);
 }
 #trick-history-list > details > summary {
@@ -223,12 +228,12 @@ dialog p { margin-block: 8px 12px; }
   cursor: pointer;
   font-weight: 700;
 }
-#trick-history-list ol, .history-trick-cards {
+#trick-history-list > details > ol {
   padding: 0;
   margin: 0;
   list-style: none;
 }
-#trick-history-list ol > li {
+#trick-history-list > details > ol > li {
   padding-block: 6px;
   border-block-end: 1px solid var(--line);
 }
@@ -239,20 +244,6 @@ dialog p { margin-block: 8px 12px; }
   overflow-wrap: anywhere;
 }
 #trick-history-list li p { margin: 0 0 4px; }
-.history-trick-cards {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 4px;
-}
-.history-trick-cards li {
-  display: grid;
-  justify-items: center;
-  align-content: end;
-  gap: 3px;
-  font-size: .75rem;
-  overflow-wrap: anywhere;
-}
-.history-trick-cards .took-trick { font-weight: 750; }
 :root[data-theme="contrast"] {
   & button:focus-visible, & summary:focus-visible, & select:focus-visible {
     outline-color: #111;
@@ -382,7 +373,6 @@ dialog p { margin-block: 8px 12px; }
 #contract-rule { max-block-size: 44px; overflow: auto; line-height: 1.18; text-align: center; }
 #actions > button { min-block-size: 44px; padding: 3px 6px; }
 #next-trick[hidden] { display: none; }
-.history-trick-cards { --gc-card-size: 38px; }
 .theme-preview__trick { max-inline-size: 90%; max-block-size: 85%; }
 
 /* The game supplies only the positions of the four Eights columns. */

@@ -54,6 +54,8 @@ Główna punktacja i „Punkty za rozdania” korzystają z modułu `scorecard` 
 
 ## Punktacja i historia
 
+W historii każda lewa zaczyna się od osoby, która wyszła. Kolejne karty widać w kolejności zagrań, od prawej w językach RTL. Nad kartą jest imię gracza, a ✓ oznacza zwycięzcę.
+
 Pod stołem wykres otwiera punktację, a zegar pokazuje panel „Historia lew i ruchów”. Historię można włączyć w Ustawieniach. Gdy jest wyłączona, punktacja zajmuje całą belkę.
 
 Domyślnie po zakończeniu rozdania stół pozostaje widoczny. W Ustawieniach w sekcji „Wygląd i informacje” możesz włączyć „Otwieraj punktację po rozdaniu”. Panel otworzy się wtedy po każdym rozdaniu, również na końcu partii i w treningu. Gra pamięta ręczne otwarcie lub zamknięcie panelu po odświeżeniu.

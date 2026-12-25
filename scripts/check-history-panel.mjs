@@ -190,7 +190,29 @@ async function check(browser, origin, language) {
 
     await historyButton.tap();
     await score.waitFor({ state: 'hidden' });
+    const savedTricks = match.dealHistory[0].tricks.slice().reverse();
+    const checkPlayOrder = async () => {
+      const plays = await oldDeal.locator('.gc-history-trick').evaluateAll(rows => rows.map(row =>
+        Array.from(row.children, item => {
+          const card = item.querySelector('.gc-pc-mini');
+          const rect = card.getBoundingClientRect();
+          const cell = item.getBoundingClientRect();
+          return {
+            player: Number(item.dataset.player), won: card.dataset.state === 'winner',
+            x: rect.x, fits: rect.left >= cell.left - 1 && rect.right <= cell.right + 1
+          };
+        })));
+      assert.equal(plays.length, savedTricks.length);
+      for (const [i, trick] of savedTricks.entries()) {
+        assert.deepEqual(plays[i].map(play => play.player), trick.cards.map(play => play.player));
+        assert.deepEqual(plays[i].filter(play => play.won).map(play => play.player), [trick.taker]);
+        assert.ok(plays[i].every((play, j) => play.fits &&
+          (!j || (language === 'ar' ? play.x < plays[i][j - 1].x : play.x > plays[i][j - 1].x))), JSON.stringify(plays[i]));
+      }
+    };
     await oldDeal.locator('summary').tap();
+    await anchor.waitFor();
+    await checkPlayOrder();
     const offset = await positionHistory();
     assert.ok(Math.abs(offset + 8) <= 2);
     await toolbarAction(page, 'fullscreen');
@@ -201,6 +223,7 @@ async function check(browser, origin, language) {
     await page.setViewportSize({ width: 568, height: 310 });
     await waitForOffset(offset);
     assert.ok(await oldDeal.evaluate(deal => deal.open));
+    await checkPlayOrder();
     const landscapeShelf = await shelf.boundingBox();
     assert.ok(Math.abs(landscapeShelf.y + landscapeShelf.height - 310) <= 1);
     const landscapeHistory = await history.boundingBox();

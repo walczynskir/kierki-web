@@ -1,4 +1,4 @@
-import { createCardTableSeat } from './vendor/games-chest-ui/card-table.js?v=1.22.0-f903801fd7fa';
+import { createCardTableSeat } from './vendor/games-chest-ui/card-table.js?v=1.23.0-ba5bb0c3d61c';
 import { suits, suit, rank } from './engine.js?v=training-contracts-2';
 import { rankLabel } from './locale.js?v=1.31.0';
 
