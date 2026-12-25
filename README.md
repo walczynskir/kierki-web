@@ -93,7 +93,7 @@ Test stołu zawsze sprawdza widoczność obu końców kolumny, także gdy jednym
 
 Od wersji 1.35.0 przy większym stole widać małe portrety. W Ustawieniach wyłącz „Pokazuj awatary przy stole”, aby zostawić imiona i liczniki. Wybór działa od razu i zapisuje się w kopii konfiguracji. Zdjęcia zostają na urządzeniu. Aby zmienić imię lub zdjęcie, wybierz gracza w Ustawieniach. Edycja działa również po ukryciu portretów.
 
-Wszystkie rozdania używają tego samego stołu. W Odgrywce wybierasz atu nad pierwszymi siedmioma kartami. W Układance na obu końcach kolumny widać rangę i symbol koloru. Dotknij sukna, aby powiększyć kolumny. Gdy stół służy do pasowania lub przejścia dalej, użyj przycisku „Powiększ Układankę”.
+Wszystkie rozdania używają tego samego stołu. W Odgrywce wybierasz atu nad pierwszymi siedmioma kartami. W Układance na obu końcach kolumny widać rangę i symbol koloru. Gdy gra prosi o zebranie lewy, pas lub przejście dalej, możesz dotknąć sukna albo dowolnego miejsca na panelu stołu, także wskazówki. Gdy masz kartę do zagrania, dotknięcie stołu nie wykonuje ruchu.
 
 W Ustawieniach wybierz „Układ kart w ręce”. Domyślny jest jeden wachlarz. „Dwa rzędy” dzielą 13 kart na 7 i 6. Zmiana działa od razu i zapisuje się w kopii konfiguracji. Starsze kopie przywracają wachlarz.
 

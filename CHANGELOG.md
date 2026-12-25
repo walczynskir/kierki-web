@@ -1,3 +1,7 @@
+## 1.40.5
+
+- Lewę możesz zebrać, dotykając stołu lub otaczającego go panelu. Tak samo możesz spasować w Układance i przejść do następnego rozdania lub partii cyklu. Usunęliśmy okno powiększenia Układanki.
+
 ## 1.40.4
 
 - Przypięta belka w pionowym pełnym ekranie pokazuje kolor każdego przycisku na tle motywu gry.

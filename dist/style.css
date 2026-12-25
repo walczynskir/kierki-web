@@ -381,7 +381,7 @@ dialog p { margin-block: 8px 12px; }
 #actions { font-size: .92em; }
 #contract-rule { max-block-size: 44px; overflow: auto; line-height: 1.18; text-align: center; }
 #actions > button { min-block-size: 44px; padding: 3px 6px; }
-#next-trick[hidden], #magnify[hidden] { display: none; }
+#next-trick[hidden] { display: none; }
 .history-trick-cards { --gc-card-size: 38px; }
 .theme-preview__trick { max-inline-size: 90%; max-block-size: 85%; }
 
@@ -416,15 +416,6 @@ dialog p { margin-block: 8px 12px; }
   background: var(--palette-ink);
   font-size: min(7cqh, var(--hint-size));
 }
-#puzzle-zoom { --gc-dialog-window-width: min(540px, 100dvh - 82px); }
-#puzzle-zoom .gc-dialog-window__body { padding: 0; }
-#expanded-puzzle {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  background: var(--gc-theme-panel);
-}
-#expanded-puzzle .puzzle-columns { width: 96%; height: 96%; }
 @media (orientation: landscape) and (max-height: 520px) {
   .gc-game-page__main { --gc-history-joined-max-width: 450px; }
   .gc-game-page { --gc-page-fullscreen-inset: 2px; --gc-page-fullscreen-inline-inset: 3px; }

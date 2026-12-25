@@ -1,4 +1,4 @@
-import { extraLanguages, extraTranslations } from './locale-extra.js?v=1.40.2';
+import { extraLanguages, extraTranslations } from './locale-extra.js?v=1.40.5';
 
 export const languages = ['pl', 'en', ...extraLanguages];
 const gameNames = { en: 'Barbu-King', de: 'Barbu', es: 'Barbu', fr: 'Barbu', it: 'Barbu', uk: 'Кєркі', ar: 'باربو كينغ', hi: 'क्येर्की', 'zh-Hans': '凯尔基' };
@@ -18,7 +18,6 @@ const english = {
   'Układ kart w ręce': 'Hand layout',
   'Wachlarz': 'Fan',
   'Dwa rzędy': 'Two rows',
-  'Powiększ Układankę': 'Enlarge Eights',
   'Ukończone główne warianty': 'Main formats completed',
   'Kto rozdaje?': 'Who deals?',
   'Pierwszy ruch': 'First to play',

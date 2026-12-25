@@ -89,11 +89,33 @@ async function check(browser, origin, language, width, height) {
     assert.deepEqual(errors, []);
   }
 
-  async function tapFelt(selector) {
-    const action = page.locator(selector);
+  async function tapTable(target) {
+    const action = page.locator('#next-trick');
+    await action.scrollIntoViewIfNeeded();
     assert.equal(await action.evaluate(el => getComputedStyle(el).webkitTapHighlightColor),
-      'rgba(0, 0, 0, 0)', 'touch must not tint the entire felt');
-    await action.tap();
+      'rgba(0, 0, 0, 0)', 'touch must not tint the table panel');
+    const table = await page.locator('#table').boundingBox();
+    const felt = await page.locator('#felt').boundingBox();
+    const cue = await page.locator('#play-card-cue').boundingBox();
+    const y = felt.y + felt.height / 2;
+    const points = {
+      felt: [felt.x + felt.width / 2, y],
+      left: [(table.x + felt.x) / 2, y],
+      right: [(felt.x + felt.width + table.x + table.width) / 2, y],
+      cue: [cue.x + cue.width / 2, cue.y + cue.height / 2]
+    };
+    assert.deepEqual(await action.evaluate((el, points) => Object.keys(points).filter(key =>
+      document.elementFromPoint(...points[key]) !== el), points), [], 'blocked table targets');
+    await page.touchscreen.tap(...points[target]);
+  }
+
+  async function checkInactiveTable() {
+    const before = await saved();
+    assert.ok(await page.locator('#next-trick').isHidden());
+    await page.locator('#table').tap();
+    await page.locator('#table').click({ position: { x: 15, y: 30 } });
+    assert.equal(await page.locator('dialog[open]').count(), 0);
+    assert.deepEqual(await saved(), before);
   }
 
   async function checkTricks() {
@@ -121,7 +143,7 @@ async function check(browser, origin, language, width, height) {
       await page.reload();
       await page.clock.runFor(64);
       assert.equal(await page.locator('.gc-pc-trick[data-state=winner]').getAttribute('data-place'), positions[taker]);
-      await tapFelt('#next-trick');
+      await tapTable(['felt', 'left', 'right', 'cue'][taker]);
       assert.equal(await played.count(), 0);
       assert.equal((await saved()).game.turn, taker);
       const seat = page.locator(`[data-gc-card-seat="${positions[taker]}"]`);
@@ -257,7 +279,8 @@ async function check(browser, origin, language, width, height) {
     await checkSeats(start.game);
     await checkColumns(start.game);
     assert.equal(await page.locator('.puzzle-column > .puzzle-hint').count(), 4);
-    await tapFelt('#next-trick');
+    assert.equal(await page.locator('#actions button').count(), 0);
+    await tapTable('left');
     await checkSeats(puzzleAfter(1, 12023).game);
     await page.clock.runFor(2500); // exactly one computer move after a pass at slow pace
     await checkSeats(puzzleAfter(2, 12023).game);
@@ -276,6 +299,7 @@ async function check(browser, origin, language, width, height) {
       await load(middle);
       await checkSeats(middle.game);
       await checkColumns(middle.game);
+      await checkInactiveTable();
       assert.deepEqual(await faces(page.locator('#hand button:enabled')), ['9♦', '6♠', '10♠']);
       await tapCard(page, label(card));
       const { game } = await saved();
@@ -307,15 +331,8 @@ async function check(browser, origin, language, width, height) {
     assert.equal(await page.locator('#places .player-avatar-thumbnail:visible').count(), 0);
     await checkSeats(end);
     await checkColumns(end);
-    await tapFelt('#magnify');
-    const expanded = page.locator('#puzzle-zoom[open] .puzzle-columns');
-    assert.equal(await expanded.locator('.gc-playing-card').count(), 52);
-    assert.equal(await expanded.locator('.gc-pc-mini').count(), 8);
-    assert.deepEqual(await faces(expanded.locator('.gc-pc-mini')), await faces(page.locator('#middle .gc-pc-mini')));
-    assert.ok((await expanded.boundingBox()).width > (await page.locator('#middle').boundingBox()).width);
-    await page.keyboard.press('Escape');
-    await page.locator('#puzzle-zoom').waitFor({ state: 'hidden' });
-    await page.clock.runFor(64);
+    await checkInactiveTable();
+    assert.equal(await page.locator('#middle .gc-pc-mini').count(), 8);
     assert.equal(await page.locator('#middle .puzzle-column > .gc-playing-card').count(), 52);
     assert.equal(await hand.count(), 0);
     assert.equal(await page.locator('.gc-card-table__back').count(), 0);
@@ -354,7 +371,7 @@ async function check(browser, origin, language, width, height) {
       await score.locator('[data-gc-history-close]').tap();
       await score.waitFor({ state: 'hidden' });
       if (!last) {
-        await next.tap();
+        await tapTable('cue');
         assert.equal((await saved()).match.number, 2);
         assert.ok(await score.isHidden());
       }
@@ -482,7 +499,7 @@ async function check(browser, origin, language, width, height) {
         const card = Number(await hand.nth(index).getAttribute('data-card'));
         await tapCard(page, label(card));
         assert.deepEqual((await saved()).game.trick, [{ player: 0, card }]);
-        await page.locator('#undo').tap();
+        await toolbarAction(page, 'undo');
         assert.deepEqual((await saved()).game, dealt);
       }
       await page.setViewportSize({ width, height });
@@ -564,12 +581,10 @@ async function check(browser, origin, language, width, height) {
     await page.setViewportSize({ width: 568, height: 300 });
     await checkSurface();
     await checkColumns((await saved()).game);
-    await tapFelt('#magnify');
-    const zoom = page.locator('#expanded-puzzle .puzzle-columns');
-    assert.ok((await zoom.boundingBox()).width > (await felt.boundingBox()).width);
+    await checkInactiveTable();
     await page.setViewportSize({ width, height });
     await settle();
-    await page.keyboard.press('Escape');
+    await checkInactiveTable();
     await checkSurface();
   }
 

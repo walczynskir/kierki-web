@@ -156,8 +156,8 @@ async function check(browser, origin, language) {
       await page.waitForFunction(() => window.batches.length > 0);
       await expect('move', 1, 'play');
       await settled();
-      await tap('#magnify');
-      assert.equal(await page.locator('#expanded-puzzle [data-gc-motion-pending]').count(), 0);
+      assert.equal(await page.locator('#middle [data-gc-motion-pending]').count(), 0);
+      assert.equal(await page.locator('#felt button[aria-haspopup="dialog"]').count(), 0);
       assert.deepEqual(errors, []);
       console.log(browserName, language, viewport, 'A+ deal, tricks, counters, undo, redo, trump, puzzle OK');
     }

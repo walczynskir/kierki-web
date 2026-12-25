@@ -13,7 +13,7 @@ import { decideHardCard, decideHardPuzzleCard, decideHardTrump } from './hard-de
 import { newMatch, nextTrainingDealer, nextSeat, legacyMatch, matchLength, matchScores, nextMatchDeal, cycleLength, cycleTotals, nextCycleMatch } from './match.js?v=training-dealer-1';
 import { computerPuzzleCard, playPuzzle, puzzleCards } from './puzzle.js?v=puzzle-history-1';
 
-import { direction, gameName, languages, rankLabel, translate } from './locale.js?v=1.40.2';
+import { direction, gameName, languages, rankLabel, translate } from './locale.js?v=1.40.5';
 
 const seatNames = ['Ty', 'Zachód', 'Północ', 'Wschód'];
 const suitNames = { '♣': 'Trefle', '♦': 'Kara', '♠': 'Piki', '♥': 'Kiery' };
@@ -23,24 +23,6 @@ const tableFelt = $('felt');
 const motion = GamesChestCardMotion.mount(document.querySelector('.gc-card-panel'));
 let pendingMotion;
 let initialDeal = false;
-const zoom = GamesChestDialogWindow.mount($('puzzle-zoom'), {
-  accentHeader: true,
-  restoreFocus: () => ($('magnify').hidden ? $('zoom-action') : $('magnify'))?.focus({ preventScroll: true })
-});
-function magnify() {
-  motion.cancel();
-  clearTimeout(timer);
-  zoom.render({ heading: t('Układanka'), closeLabel: t('Zamknij') });
-  const copy = $('middle').cloneNode(true);
-  copy.removeAttribute('id');
-  $('expanded-puzzle').replaceChildren(copy);
-  zoom.open();
-}
-$('magnify').onclick = magnify;
-$('puzzle-zoom').addEventListener('close', () => {
-  $('expanded-puzzle').replaceChildren();
-  render();
-});
 const historyPanel = mountHistoryPanel($('game-history'), {
   layout: document.body,
   onCommit(id) {
@@ -881,14 +863,6 @@ function paint() {
   cue.textContent = choosingTrump ? t('Wybierz atu') :
     game.phase === 'play' && game.turn === 0 && legal.length
       ? t(puzzle ? 'Dołóż kartę' : 'Zagraj kartę') : '';
-  $('magnify').hidden = !puzzle || !tableAction.hidden;
-  $('magnify').setAttribute('aria-label', t('Powiększ Układankę'));
-  if (puzzle && !tableAction.hidden) {
-    const expand = button(t('Powiększ Układankę'), magnify);
-    expand.id = 'zoom-action';
-    expand.setAttribute('aria-haspopup', 'dialog');
-    actions.append(expand);
-  }
   $('round').textContent = (cyclePart ? t('Partia') + ' ' + cyclePart + '/' + cycleLength + ' · ' : '')
     + (match.single ? t('Trening') : match.number + ' / ' + matchLength(match))
     + ' · ' + t(dealTitle(game.mode));
@@ -991,7 +965,7 @@ function paint() {
 }
 
 function scheduleTurn(next, elapsed = 0) {
-  if (!next || introduction?.open || $('restart').open || $('puzzle-zoom').open || $('theme-gallery').open) return;
+  if (!next || introduction?.open || $('restart').open || $('theme-gallery').open) return;
   timer = setTimeout(next.move, Math.max(0, next.delay - elapsed));
 }
 

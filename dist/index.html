@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-settings.css?v=1.18.3-1d8489ef9f27">
 <link rel="stylesheet" href="./progress-bar.css?v=1.27.0">
 
-<link rel="stylesheet" href="./style.css?v=1.37.0">
+<link rel="stylesheet" href="./style.css?v=1.40.5">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=1.18.3-1d8489ef9f27">
 <link rel="stylesheet" href="vendor/games-chest-ui/level-slider.css?v=1.18.3-1d8489ef9f27">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-button.css?v=1.18.3-1d8489ef9f27">
@@ -70,7 +70,7 @@
 <script defer src="vendor/games-chest-ui/card-hand.js?v=1.18.3-1d8489ef9f27"></script>
 <script defer src="vendor/games-chest-ui/card-trick.js?v=1.18.3-1d8489ef9f27"></script>
 <script defer src="vendor/games-chest-ui/card-motion.js?v=1.18.3-1d8489ef9f27"></script>
-<script type="module" src="app.js?v=1.40.2"></script>
+<script type="module" src="app.js?v=1.40.5"></script>
 </head>
 <body class="gc-game-page" data-gc-page-scroll="main" data-gc-page-theme>
 <header data-gc-page-part="header" class="masthead gc-theme-header" data-gc-game-header>
@@ -105,11 +105,10 @@
       <div id="places" class="gc-card-table__seats" dir="ltr">
         <div id="felt" class="gc-card-table__felt gc-theme-panel gc-theme-felt">
           <div id="middle"></div>
-          <button type="button" class="gc-card-table__action" id="next-trick" aria-labelledby="play-card-cue" hidden></button>
-          <button type="button" class="gc-card-table__action" id="magnify" aria-haspopup="dialog" aria-controls="puzzle-zoom" hidden></button>
         </div>
       </div>
       <p class="gc-game-prompt" id="play-card-cue" role="status"></p>
+      <button type="button" class="gc-card-table__action" id="next-trick" aria-labelledby="play-card-cue" hidden></button>
     </div>
     <div class="gc-card-panel__controls">
       <div id="actions" class="gc-card-panel__actions" data-gc-button-frames></div>
@@ -206,7 +205,6 @@
     </section>
   </dialog>
 
-<dialog id="puzzle-zoom"><div id="expanded-puzzle" dir="ltr"></div></dialog>
 <dialog id="theme-gallery"></dialog>
 <dialog id="progress-dialog" aria-labelledby="progress-title" translate="no">
   <dl id="progress-metrics"></dl>
@@ -351,7 +349,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.40.4</span>
+    <span id="footer-version" translate="no">v1.40.5</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>

@@ -40,6 +40,8 @@ export async function runInBrowser(check) {
 }
 
 export async function toolbarAction(page, id) {
+  const menu = page.locator('.gc-toolbar-toggle[aria-expanded="false"]');
+  if (await menu.isVisible()) await menu.tap();
   const button = page.locator('#' + id);
   if (await button.isVisible()) return button.tap();
   const label = await button.getAttribute('aria-label');
