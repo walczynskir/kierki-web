@@ -1,3 +1,7 @@
+## 1.40.6
+
+- Przycisk aktualizacji pokazuje postęp. Po wolnym pobieraniu gra sama otwiera nową wersję. W razie błędu możesz ponowić próbę.
+
 ## 1.40.5
 
 - Lewę możesz zebrać, dotykając stołu lub otaczającego go panelu. Tak samo możesz spasować w Układance i przejść do następnego rozdania lub partii cyklu. Usunęliśmy okno powiększenia Układanki.
