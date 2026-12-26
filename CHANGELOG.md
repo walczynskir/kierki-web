@@ -1,3 +1,7 @@
+## 1.44.0
+
+- W oknie „Inne gry” można filtrować gry według kategorii także offline. Zmiana kategorii zachowuje rozmiar okna.
+
 ## 1.43.0
 
 - Edytor gracza oferuje dziewięć domyślnych portretów i sześć ilustracji z modułu `players`. Zachowuje zapisane zdjęcia, ilustracje i inicjały.
