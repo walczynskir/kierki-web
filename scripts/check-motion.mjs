@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { browserName, runInBrowser, toolbarAction } from './browser-site.mjs';
-import { beforeFourthCard, beforeTrump, finalTrick, puzzleAfter, tricks } from './table-scenarios.mjs';
+import { beforeFourthCard, beforeTrump, finalTrick, puzzleAfter, shortHand, tricks } from './table-scenarios.mjs';
 
 const portrait = { width: 320, height: 640 };
 const landscape = { width: 568, height: 300 };
@@ -50,6 +50,7 @@ async function check(browser, origin, language) {
   const batches = () => page.evaluate(() => window.batches);
   const tap = selector => page.locator(selector).tap();
   async function expect(mode, count, phase, faces = count) {
+    await page.waitForFunction(() => window.batches.length > 0);
     const batch = await page.evaluate(() => window.batches.shift());
     assert.deepEqual(batch, { mode, count, phase, faces, active: true });
     assert.deepEqual(errors, []);
@@ -81,9 +82,12 @@ async function check(browser, origin, language) {
     const point = await page.locator(`#hand button[data-card="${id}"]:enabled`).evaluate(button => {
       const r = button.getBoundingClientRect();
       const y = r.top + r.height / 2;
+      // Tap the middle of the visible strip, clear of the rotated edges.
+      const hits = [];
       for (let x = r.left + 2; x < r.right; x += 2) {
-        if (document.elementFromPoint(x, y)?.closest('button') === button) return { x, y };
+        if (document.elementFromPoint(x, y)?.closest('button') === button) hits.push(x);
       }
+      if (hits.length) return { x: hits[Math.floor(hits.length / 2)], y };
     });
     assert.ok(point, 'unreachable card ' + id);
     await page.touchscreen.tap(point.x, point.y);
@@ -117,6 +121,22 @@ async function check(browser, origin, language) {
         await expect('redo', 4, 'play');
         await settled();
         assert.deepEqual(await state(), collected);
+      }
+      for (const n of [4, 3, 2]) {
+        const start = shortHand(n);
+        await load(start, viewport);
+        const faces = page.locator('#hand .gc-pc-full');
+        assert.equal(await faces.count(), n === 4 ? 0 : n);
+        const id = await page.locator('#hand button:enabled').first().getAttribute('data-card');
+        await play(id);
+        await expect('move', 1, 'review');
+        await settled();
+        assert.equal(await faces.count(), n === 2 ? 0 : n - 1);
+        await toolbarAction(page, 'undo');
+        await expect('undo', 1, 'play');
+        await settled();
+        assert.deepEqual((await state()).hands, start.game.hands);
+        assert.equal(await faces.count(), n === 4 ? 0 : n);
       }
       await load(finalTrick(), viewport);
       await tap('#next-trick');

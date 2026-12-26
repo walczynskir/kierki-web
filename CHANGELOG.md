@@ -1,3 +1,7 @@
+## 1.42.0
+
+- Gdy zostają dwie lub trzy karty, na każdej widać pełny awers. Działa to w wachlarzu i w dwóch rzędach, również po cofnięciu ruchu.
+
 ## 1.41.0
 
 - W historii każda lewa zaczyna się od osoby, która wyszła. Kolejne karty widać w kolejności zagrań, od prawej w językach RTL. Nad kartą jest imię gracza, a ✓ oznacza zwycięzcę.

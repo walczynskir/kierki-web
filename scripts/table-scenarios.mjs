@@ -23,6 +23,18 @@ export function beforeFourthCard({ seed, cards }) {
   return state;
 }
 
+// South plays last in the tricks starting with four, three and two cards.
+export function shortHand(count) {
+  const state = newMatch(random(5), false);
+  const { game } = state;
+  while (game.phase !== 'play' || game.turn !== 0 || game.hands[0].length !== count) {
+    if (game.phase === 'review') assert.ok(advance(game));
+    else assert.ok(play(game, legalCards(game)[0]));
+  }
+  assert.equal(game.trick.length, 3);
+  return state;
+}
+
 // Stop at the last trick, before the player taps to finish the deal.
 export function finalTrick(lastDeal = false) {
   const draw = random(57);

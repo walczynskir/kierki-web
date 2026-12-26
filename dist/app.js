@@ -1,10 +1,10 @@
-import { bindGamePageFullscreen } from './vendor/games-chest-ui/game-page.js?v=1.23.0-ba5bb0c3d61c';
-import { playingCard, positions as seatPositions, renderTable } from './table.js?v=1.41.0';
-import { mountSeatSettings, mountSettingsDialog, mountSettingsRadio } from './vendor/games-chest-ui/shared-settings.js?v=1.23.0-ba5bb0c3d61c';
-import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.23.0-ba5bb0c3d61c';
-import { createTrickHistoryCards, mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=1.23.0-ba5bb0c3d61c';
-import { createTrumpPicker } from './vendor/games-chest-ui/trump-picker.js?v=1.23.0-ba5bb0c3d61c';
-import { avatarEditingText, createAvatarEditor } from './vendor/games-chest-ui/shared-player-editor.js?v=1.23.0-ba5bb0c3d61c';
+import { bindGamePageFullscreen } from './vendor/games-chest-ui/game-page.js?v=1.25.0-a25e1c8dd196';
+import { playingCard, positions as seatPositions, renderTable } from './table.js?v=1.42.0';
+import { mountSeatSettings, mountSettingsDialog, mountSettingsRadio } from './vendor/games-chest-ui/shared-settings.js?v=1.25.0-a25e1c8dd196';
+import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.25.0-a25e1c8dd196';
+import { createTrickHistoryCards, mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=1.25.0-a25e1c8dd196';
+import { createTrumpPicker } from './vendor/games-chest-ui/trump-picker.js?v=1.25.0-a25e1c8dd196';
+import { avatarEditingText, createAvatarEditor } from './vendor/games-chest-ui/shared-player-editor.js?v=1.25.0-a25e1c8dd196';
 import { pointsRecord, completionOutcome, validPointsRecord, summarizePoints, completedMatchWeight, cyclePartRecords } from './points-statistics.js?v=variant-rewards-1';
 import { earnedThemes, previousThemeRewards, rewardProgress, themeRewards } from './theme-rewards.js?v=1.20.0';
 import { suits, suit, rank, setTrump, legalCards, play, advance, computerTrump, computerView, computerCard, dealFinished } from './engine.js?v=training-contracts-2';
@@ -542,7 +542,7 @@ function cardZones(dealing = false) {
     const player = (match.dealer + i) % 4;
     zones.push({
       id: 'hand-' + player, cards: player ? [...game.hands[player]] : visibleHand(), back: player !== 0,
-      nodes: () => player ? seat(player).querySelectorAll('.gc-card-table__back') : $('hand').querySelectorAll('.gc-pc-hand')
+      nodes: () => player ? seat(player).querySelectorAll('.gc-card-table__back') : $('hand').querySelectorAll('.gc-hand-slot .gc-playing-card')
     });
   }
   if (!dealing && game.phase === 'trump' && game.leader === 0) {
@@ -947,7 +947,7 @@ function paint() {
     ...cardData(id), disabled: !legal.includes(id), selected: lift && legal.includes(id) ? true : undefined
   }));
   GamesChestCardHand.render(holder, cards, {
-    layout: handLayout, capacity: choosingTrump ? 7 : 13,
+    layout: handLayout, face: 'auto', capacity: choosingTrump ? 7 : 13,
     onChoose: choosingTrump ? undefined : id => layCard(id, true)
   });
   renderMainScorecard(names, scores, totals);
