@@ -1,3 +1,7 @@
+## 1.43.0
+
+- Edytor gracza oferuje dziewięć domyślnych portretów i sześć ilustracji z modułu `players`. Zachowuje zapisane zdjęcia, ilustracje i inicjały.
+
 ## 1.42.0
 
 - Gdy zostają dwie lub trzy karty, na każdej widać pełny awers. Działa to w wachlarzu i w dwóch rzędach, również po cofnięciu ruchu.
