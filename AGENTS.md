@@ -1,5 +1,7 @@
 # Kierki
 
+- Od Games Chest UI 1.34.0 `bindGamePageFullscreen` włącza Screen Wake Lock w widoku gry na pełnym ekranie. `mountSettingsDialog` dodaje lokalną opcję „Nie wygaszaj ekranu podczas gry” na obsługiwanych urządzeniach. Pauzę i koniec pomiaru zgłasza `game-clock`. Sprawdź zmianę opcji, pauzę, wznowienie, powrót z tła i wyjście z pełnego ekranu. Nie ponawiaj automatycznie żądania odrzuconego przez system.
+
 - Animacje kart obsługuje wspólny `card-motion`. W `dist/app.js` pobierz strefy przed zmianą stanu, zapisz zatwierdzony ruch i wywołaj `motion.transition`. W fazie `review` karty należą do stołu aż do zebrania lewy. W Układance zachowaj kolejność kart z `puzzleColumns`. Przed wydaniem sprawdzaj `npm run test:motion -- chromium` i `npm run test:motion -- webkit`, także po zmianach w ręce, na stole i w licznikach graczy.
 
 - [Games Chest UI 1.x](https://github.com/walczynskir/games-chest-ui/blob/v1.0.0/COMPATIBILITY.md) zachowuje udokumentowane interfejsy i sposób użycia komponentów. Wersję gry ustalaj niezależnie. Przypnij pełny SHA wydania UI w `package.json` i `package-lock.json`. Przy aktualizacji zachowaj profil, odtwórz zasoby z pakietu i uruchom `npm run check:ui` oraz testy gry i galerii. Sprawdź odczyt starszego zapisu i kopii, A+, RTL, obrót oraz tryb offline w PWA. Wspólne poprawki wprowadzaj w bibliotece. Wygenerowanych plików `vendor` nie edytuj ręcznie.

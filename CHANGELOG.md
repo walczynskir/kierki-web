@@ -1,3 +1,7 @@
+## 1.47.0
+
+- W pełnym ekranie gra domyślnie utrzymuje włączony ekran na obsługiwanych urządzeniach. Możesz to wyłączyć w Ustawieniach.
+
 ## 1.46.0
 
 - Pięć szybkich dotknięć numeru wersji w stopce pozwala sprawdzić aktualizację i uruchomić grę ponownie z gotowym wydaniem. Automatyczne aktualizacje nadal działają w tle.
