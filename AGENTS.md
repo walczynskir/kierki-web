@@ -1,5 +1,7 @@
 # Kierki
 
+- Od Games Chest UI 1.35.0 moduł `dialog-window` automatycznie pokazuje przycisk ↓ do przewijania, gdy poniżej pozostała treść. Przycisk mieści się w wolnym miejscu stopki lub przy tytule. Używaj wspólnego obszaru treści, a niezależnie przewijaną listę oznaczaj `data-gc-dialog-scroll`. Zachowaj widoczność akcji. Sprawdź znikanie strzałki na końcu, powrót po przewinięciu w górę, obrót, A+ i RTL.
+
 - Od Games Chest UI 1.34.0 `bindGamePageFullscreen` włącza Screen Wake Lock w widoku gry na pełnym ekranie. `mountSettingsDialog` dodaje lokalną opcję „Nie wygaszaj ekranu podczas gry” na obsługiwanych urządzeniach. Pauzę i koniec pomiaru zgłasza `game-clock`. Sprawdź zmianę opcji, pauzę, wznowienie, powrót z tła i wyjście z pełnego ekranu. Nie ponawiaj automatycznie żądania odrzuconego przez system.
 
 - Animacje kart obsługuje wspólny `card-motion`. W `dist/app.js` pobierz strefy przed zmianą stanu, zapisz zatwierdzony ruch i wywołaj `motion.transition`. W fazie `review` karty należą do stołu aż do zebrania lewy. W Układance zachowaj kolejność kart z `puzzleColumns`. Przed wydaniem sprawdzaj `npm run test:motion -- chromium` i `npm run test:motion -- webkit`, także po zmianach w ręce, na stole i w licznikach graczy.
