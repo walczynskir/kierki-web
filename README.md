@@ -24,13 +24,17 @@ Porównanie uruchomisz poleceniem `node scripts/compare-deciders.mjs` w katalogu
 
 W bieżącym podglądzie partia i historia wznawiają się po odświeżeniu, a preferencje i postępy mają osobne klucze zapisu. Dostępnych jest dziesięć języków Games Chest, w tym arabski z układem RTL, oraz wspólny pasek, wybór motywu, galeria i trzy motywy za 3, 5 i 10 ukończonych partii. Okno Ustawień korzysta z modułu `settings` biblioteki UI. Biblioteka dostarcza przełącznik Cofnij i Przywróć, kontrolki kopii i komunikat błędu zapisu. Kierki zachowują własne opcje, format zapisu oraz treść wprowadzenia. Kopia JSON zawiera preferencje, statystyki i odblokowania. Import łączy dorobek po identyfikatorach partii, z pierwszeństwem wyników lokalnych. Trening i przerwane partie nie zwiększają licznika. Dawne rekordy przegranych mogą obejmować porzucone partie, więc wliczane są tylko wtedy, gdy zapis bieżącej partii potwierdza jej ukończenie. Zerowanie statystyk zmienia punkt odniesienia licznika, zachowując dorobek do nagród. W nagłówku nazwa to Kierki po polsku, 凯尔基 w uproszczonym chińskim, Кєркі po ukraińsku, क्येर्की w hindi, Barbu po francusku, niemiecku, hiszpańsku i włosku oraz Barbu-King po angielsku i باربو كينغ po arabsku. Nazwy ukraińska, chińska i hindi są transkrypcjami polskiej, a arabska jest zapisem nazwy Barbu-King alfabetem arabskim. Nazwy Barbu i Barbu-King są stosowane dla Kierek w [Kurniku](https://www.kurnik.pl/kierki/zasady.phtml) i [PlayOK](https://www.playok.com/en/barbu/). Palety i animację zwycięstwa skopiowano z Sudoku, ikonę i selektor gier z Garibaldki, a ilustracje z Ośmiu Asów.
 
-## Ikona podglądu
+## Ikona gry
 
-Plik `dist/kierki-icon-proposal.png` pochodzi z wbudowanego ImageGen. Prompt użyty do wygenerowania propozycji.
+Od wydania 1.48.0 nagłówek korzysta z `dist/icon-192.png`. Rysunek źródłowy to `dist/logo.svg`, a kadr Androida to `dist/maskable.svg`. Historyczne nazwy plików wskazują teraz wersję 3 dla zgodności ze starszymi odnośnikami.
+
+### Historia wcześniejszych projektów
+
+Pierwsza wersja `dist/kierki-icon-proposal.png` pochodziła z wbudowanego ImageGen. Prompt użyty do wygenerowania propozycji.
 
 > Create one square app icon for Kierki, a Polish trick-taking card game, matching the classic tactile mood of a family of traditional card and board games. An emerald-green felt tabletop with a subtle cloth texture fills the entire square, brighter in the middle and deeper at the corners. Center exactly two large overlapping ivory playing cards, almost upright: a rear card rotated a little to the left with one visible muted black spade, and a front card rotated a little to the right with one oversized clear vermilion heart in the middle. Convincing paper thickness, warm cream edges, delicate gold highlights, soft cast shadows. Readable at 32px with big simple silhouettes. Leave an even safe margin of about 15% for app icon rounding. No words, numbers, letters, extra cards, people, badges, border, or transparency. Square edge-to-edge image, illustrated like a premium traditional board-game box.
 
-Wariant z literą K i kierem w suknie jest w `dist/kierki-icon-proposal-v2.png`. Prompt do edycji w ImageGen.
+Wariant z literą K i kierem w suknie był w `dist/kierki-icon-proposal-v2.png`. Prompt do edycji w ImageGen.
 
 > Edit this existing square Kierki game icon. Preserve its emerald textured felt, two overlapping ivory playing cards, exact composition, black spade on the rear card, dominant red heart on the front card, gold paper edges and lighting. Make only these two additions. Add one tastefully sized burgundy serif capital K in the upper left corner of the FRONT heart card, like a Polish playing-card index and a compact monogram of the original name Kierki. Below it, add a tiny red heart pip only if there is breathing room. Add a single large faint tonal heart embossed into the green felt behind the cards, with only its upper arcs visible in the free green area above them. The embossed mark is subtle, the big red heart stays the main focus. No other letters, no wordmark, no extra objects, no transparency. Maintain readability as a 32 px app icon.
 
