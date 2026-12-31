@@ -13,7 +13,7 @@
     "game": "kierki-web",
     "site": "dist",
     "output": "dist/vendor/games-chest-ui",
-    "modules": "theme-gallery,contrast-control,game-toolbar,new-game-dialog,level-slider,game-panel,game-header,pwa,welcome,scorecard,settings,players,card-table,game-prompt,playing-card,card-hand,card-trick,card-motion,footer,trump-picker,game-page,credits-page,credits-notices,victory,backup,progress-overview,help-dialog,catalog,history-panel",
+    "modules": "theme-gallery,contrast-control,game-toolbar,new-game-dialog,level-slider,game-panel,game-header,pwa,welcome,scorecard,settings,players,card-table,game-prompt,playing-card,card-hand,card-trick,card-motion,footer,trump-picker,game-page,credits-page,credits-notices,victory,backup,progress-overview,help-dialog,catalog,history-panel,chest-coins",
     "footer": {}
   },
   "scripts": {
@@ -29,8 +29,8 @@
     "test:new-game": "node scripts/check-new-game.mjs"
   },
   "devDependencies": {
-    "@games-chest/ui": "github:walczynskir/games-chest-ui#8b713c00dcc458f744012990604c1d5570bd1624",
+    "@games-chest/ui": "github:walczynskir/games-chest-ui#f63d7ffc3d5a2f547d4ada03bb095ed6bfa503e3",
     "playwright": "1.58.2"
   },
-  "version": "1.48.0"
+  "version": "1.49.0"
 }

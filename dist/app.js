@@ -1,10 +1,10 @@
-import { bindGamePageFullscreen } from './vendor/games-chest-ui/game-page.js?v=1.38.0-8b713c00dcc4';
+import { bindGamePageFullscreen } from './vendor/games-chest-ui/game-page.js?v=1.47.0-f63d7ffc3d5a';
 import { playingCard, positions as seatPositions, renderTable } from './table.js?v=1.42.0';
-import { mountSeatSettings, mountSettingsDialog, mountSettingsRadio } from './vendor/games-chest-ui/shared-settings.js?v=1.38.0-8b713c00dcc4';
-import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.38.0-8b713c00dcc4';
-import { createTrickHistoryCards, mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=1.38.0-8b713c00dcc4';
-import { createTrumpPicker } from './vendor/games-chest-ui/trump-picker.js?v=1.38.0-8b713c00dcc4';
-import { avatarEditingText, createAvatarEditor } from './vendor/games-chest-ui/shared-player-editor.js?v=1.38.0-8b713c00dcc4';
+import { mountSeatSettings, mountSettingsDialog, mountSettingsRadio } from './vendor/games-chest-ui/shared-settings.js?v=1.47.0-f63d7ffc3d5a';
+import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.47.0-f63d7ffc3d5a';
+import { createTrickHistoryCards, mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=1.47.0-f63d7ffc3d5a';
+import { createTrumpPicker } from './vendor/games-chest-ui/trump-picker.js?v=1.47.0-f63d7ffc3d5a';
+import { avatarEditingText, createAvatarEditor } from './vendor/games-chest-ui/shared-player-editor.js?v=1.47.0-f63d7ffc3d5a';
 import { pointsRecord, completionOutcome, validPointsRecord, summarizePoints, completedMatchWeight, cyclePartRecords } from './points-statistics.js?v=variant-rewards-1';
 import { earnedThemes, previousThemeRewards, rewardProgress, themeRewards } from './theme-rewards.js?v=1.20.0';
 import { suits, suit, rank, setTrump, legalCards, play, advance, computerTrump, computerView, computerCard, dealFinished } from './engine.js?v=training-contracts-2';
@@ -745,6 +745,12 @@ function update(move, human = false) {
     future.length = 0;
   }
   const finishedDeal = previousPhase !== 'done' && game.phase === 'done';
+  if (finishedDeal && !match.single && match.number === matchLength(match)) {
+    const scores = matchScores(match, game);
+    const totals = scores.negative.map((v,i)=>v+scores.positive[i]+scores.puzzle[i]);
+    const receipt = match.cycle ? gameId+':part:'+(match.cycle.results.length+1) : gameId;
+    window.GamesChestCoins?.submit(receipt,{result:'natural',won:outcomeFor(totals)==='win'});
+  }
   if (finishedDeal && historyPanel.active !== 'scorecard') {
     scorecardOpen = undefined;
     applySavedScorecard();
@@ -1552,4 +1558,11 @@ introduction = GamesChestWelcome.mount({
   showTips: false,
   onOpen: () => clearTimeout(timer),
   onClose: render,
+});
+
+window.GamesChestCoins?.configure({
+  sky:()=>({available:earnedThemes(results,unlockedThemes).includes('night-sky'),reward:themeRewardDetail('night-sky',rewardProgress(results))}),
+  saved:()=>read(profileKey)?.progress?.unlockedThemes?.includes('night-sky'),
+  grant() { if (!unlockedThemes.includes('night-sky')) { unlockedThemes.push('night-sky'); saveOptions(); } },
+  use() { theme='night-sky'; contrast=false; saveOptions(); }
 });

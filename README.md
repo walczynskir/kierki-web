@@ -106,3 +106,9 @@ W Ustawieniach wybierz „Układ kart w ręce”. Domyślny jest jeden wachlarz.
 ## Kolory kart
 
 Kolor atu w Odgrywce odpowiada kolorowi w selektorze. Symbole w opisie ruchu i historii Układanki korzystają z tej samej palety, także w ciemnych motywach i w wysokim kontraście. Barwy symboli dobiera Games Chest UI 0.88.0. Testy rozdań uruchom przez `npm run test:suits -- chromium` i `npm run test:suits -- webkit`.
+
+## Chest Coins
+
+W oknie „Moje postępy” znajdziesz saldo Chest Coins (GC), zasady i pięć ostatnich operacji. Za ukończenie partii otrzymasz 200 GC, a za wygraną dodatkowe 100 GC. Każda partia cyklu jest rozliczana oddzielnie. Rozdania treningowe nie dają monet.
+
+Ramka „Szmaragd” kosztuje 500 GC, a „Północ” 1500 GC. Nocne niebo można odblokować za 1000 GC lub zdobyć za osiągnięcie w grze. Saldo jest lokalne i oddzielne dla każdej gry. Monety działają offline. Odtworzenie kopii postępów nie przyznaje monet. Wyczyszczenie danych witryny może usunąć saldo.
