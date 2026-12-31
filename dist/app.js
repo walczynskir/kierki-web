@@ -1,10 +1,10 @@
-import { bindGamePageFullscreen } from './vendor/games-chest-ui/game-page.js?v=1.47.0-f63d7ffc3d5a';
+import { bindGamePageFullscreen } from './vendor/games-chest-ui/game-page.js?v=1.49.0-504ced2603ab';
 import { playingCard, positions as seatPositions, renderTable } from './table.js?v=1.42.0';
-import { mountSeatSettings, mountSettingsDialog, mountSettingsRadio } from './vendor/games-chest-ui/shared-settings.js?v=1.47.0-f63d7ffc3d5a';
-import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.47.0-f63d7ffc3d5a';
-import { createTrickHistoryCards, mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=1.47.0-f63d7ffc3d5a';
-import { createTrumpPicker } from './vendor/games-chest-ui/trump-picker.js?v=1.47.0-f63d7ffc3d5a';
-import { avatarEditingText, createAvatarEditor } from './vendor/games-chest-ui/shared-player-editor.js?v=1.47.0-f63d7ffc3d5a';
+import { mountSeatSettings, mountSettingsDialog, mountSettingsRadio } from './vendor/games-chest-ui/shared-settings.js?v=1.49.0-504ced2603ab';
+import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.49.0-504ced2603ab';
+import { createTrickHistoryCards, mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=1.49.0-504ced2603ab';
+import { createTrumpPicker } from './vendor/games-chest-ui/trump-picker.js?v=1.49.0-504ced2603ab';
+import { avatarEditingText, createAvatarEditor } from './vendor/games-chest-ui/shared-player-editor.js?v=1.49.0-504ced2603ab';
 import { pointsRecord, completionOutcome, validPointsRecord, summarizePoints, completedMatchWeight, cyclePartRecords } from './points-statistics.js?v=variant-rewards-1';
 import { earnedThemes, previousThemeRewards, rewardProgress, themeRewards } from './theme-rewards.js?v=1.20.0';
 import { suits, suit, rank, setTrump, legalCards, play, advance, computerTrump, computerView, computerCard, dealFinished } from './engine.js?v=training-contracts-2';
