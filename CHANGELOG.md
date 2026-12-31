@@ -1,3 +1,7 @@
+## 1.52.0
+
+- W oknie „Inne gry” lista sięga do dolnej krawędzi. Pełny katalog gier pozostaje pod filtrem „Wszystkie”.
+
 ## 1.51.0
 
 - Gdy przeglądarka na Androidzie nie proponuje instalacji, gra pokazuje instrukcję i pozwala skopiować link.
