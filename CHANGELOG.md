@@ -1,3 +1,7 @@
+## 1.52.4
+
+- Ujednolicono wygląd pól wyboru oraz odstępy w opcjach. Przyciski ⓘ mają przezroczyste tło i obramowanie w spoczynku, również przy suwakach.
+
 ## 1.52.3
 
 - W oknach „Nowa gra” i „Ustawienia” przycisk ⓘ przy nazwie grupy wyraźniej wskazuje, których opcji dotyczy opis.
